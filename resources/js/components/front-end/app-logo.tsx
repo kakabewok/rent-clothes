@@ -5,11 +5,12 @@ interface AppLogoProps {
     setting: AppSetting;
     logoSize?: number;
     className?: string;
+    href?: string;
 }
 
-const AppLogo = ({ setting, logoSize = 50, className }: AppLogoProps) => {
+const AppLogo = ({ setting, logoSize = 50, className, href = '/' }: AppLogoProps) => {
     return (
-        <Link href="/" className={`${className}`}>
+        <Link href={href} className={`${className}`}>
             <div className="flex-shrink-0">
                 {setting.app_logo ? (
                     <img src={`/storage/${setting.app_logo}`} width={logoSize} height={logoSize} alt="App Logo" className="rounded object-cover" />

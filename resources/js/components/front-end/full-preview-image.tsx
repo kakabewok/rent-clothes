@@ -37,17 +37,23 @@ const FullPreviewImage = ({ setPreviewImage, setApi, images, showHint }: FullPre
                         </CarouselItem>
                     ))}
                 </CarouselContent>
-                <CarouselPrevious
-                    className="absolute top-1/2 z-[80] hidden h-14 w-14 -translate-y-1/2 cursor-pointer bg-second text-black hover:bg-first md:left-5 md:flex"
-                    variant="default"
-                />
-                <CarouselNext
-                    className="absolute top-1/2 z-[80] hidden h-14 w-14 -translate-y-1/2 cursor-pointer bg-second text-black hover:bg-first md:right-5 md:flex"
-                    variant="default"
-                />
+                {
+                    images.length > 1 && (
+                        <>
+                            <CarouselPrevious
+                                className="absolute top-1/2 z-[80] hidden h-14 w-14 -translate-y-1/2 cursor-pointer bg-second text-black hover:bg-first md:left-5 md:flex"
+                                variant="default"
+                            />
+                            <CarouselNext
+                                className="absolute top-1/2 z-[80] hidden h-14 w-14 -translate-y-1/2 cursor-pointer bg-second text-black hover:bg-first md:right-5 md:flex"
+                                variant="default"
+                            />
+                        </>
+                    )
+                }
             </Carousel>
 
-            {showHint && (
+            {showHint && images.length > 1 && (
                 <div className="animate-fade-out absolute inset-0 z-[90] flex items-center justify-end bg-black/5 text-white md:hidden">
                     <SwipeHandIcon />
                 </div>

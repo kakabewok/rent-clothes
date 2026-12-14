@@ -1,26 +1,23 @@
-import { Product } from '@/types/models';
+import { buildProductDetailUrl, saveCatalogQuery } from '@/lib/catalog-navigation';
+import { Filter, Product } from '@/types/models';
+import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 import ProductCardContent from './product-card-content';
 
 interface ProductProps {
     product: Product;
-    onOpen: (id: number) => void;
+    baseFilters: Filter;
 }
 
-const ProductCard = ({ product, onOpen }: ProductProps) => {
+const ProductCard = ({ product, baseFilters }: ProductProps) => {
     const [isImageLoaded, setIsImageLoaded] = useState<boolean>(false);
-    const isAvailable = product.sizes?.some((size) => size.availability === '1') || false;
+    const isAvailable = product.sizes?.some((size) => String(size.availability) === '1') || false;
     const ribbon = product.additional_ribbon;
+    const detailUrl = buildProductDetailUrl(product.code || String(product.id), baseFilters);
 
     return (
         <div key={product.id} className="group relative">
-            <div
-                role="button"
-                tabIndex={0}
-                onClick={() => onOpen(product.id)}
-                onKeyDown={(e) => e.key === 'Enter' && onOpen(product.id)}
-                className="cursor-pointer"
-            >
+            <Link href={detailUrl} onClick={() => saveCatalogQuery()} className="block cursor-pointer">
                 {/* Ribbon badge */}
                 {ribbon && !product.is_out_of_stock && (
                     <div className={`absolute top-0 left-0 z-10 rounded-br-xs px-1.5 py-0.5 ${ribbon == 'Promo' ? 'bg-[#A8493D]' : 'bg-[#BAAE9E]'}`}>
@@ -54,7 +51,7 @@ const ProductCard = ({ product, onOpen }: ProductProps) => {
 
                 {/* Product info */}
                 <ProductCardContent product={product} />
-            </div>
+            </Link>
         </div>
     );
 };

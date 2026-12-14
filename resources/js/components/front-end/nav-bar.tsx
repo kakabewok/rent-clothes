@@ -1,41 +1,48 @@
+import { saveCatalogQuery } from '@/lib/catalog-navigation';
 import { AppSetting } from '@/types/models';
 import { formatWhatsAppNumber } from '@/utils/format';
+import { Link } from '@inertiajs/react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { useState } from 'react';
 import AppLogo from '../front-end/app-logo';
 
 interface navBarProps {
     setting: AppSetting;
-    setModalInfo: (param: string[] | null) => void;
     setShowScheduleModal: (param: boolean) => void;
+    catalogHref?: string;
 }
 
-const NavBar = ({ setting, setModalInfo, setShowScheduleModal }: navBarProps) => {
+const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProps) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-    const { tnc_image, instruction_image, whatsapp_number } = setting;
+    const { whatsapp_number } = setting;
 
     const message = 'Hai Kak! Aku mau sewa dress nih. Boleh dibantu proses selanjutnya? Terima kasih.';
+
+    const handleInfoNavigation = () => {
+        if (typeof window !== 'undefined' && window.location.pathname === '/') {
+            saveCatalogQuery();
+        }
+        setIsMenuOpen(false);
+    };
 
     return (
         <nav className="sticky top-0 z-40 bg-white">
             {/* <div className="mx-auto flex h-fit w-full items-center px-4 py-2"> */}
             <div className="mx-auto flex h-fit w-full items-center justify-between px-4 py-2">
                 <div className="hidden md:flex">
-                    <AppLogo setting={setting} logoSize={127} />
+                    <AppLogo setting={setting} logoSize={127} href={catalogHref} />
                 </div>
 
                 {/* mobile menu button */}
                 <div className="cursor-pointer md:hidden">
                     <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="relative flex h-6 w-6 items-center justify-center text-gray-700">
                         <Menu
-                            className={`absolute h-6 w-6 transform transition-all duration-300 ${
-                                isMenuOpen ? 'scale-0 rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'
-                            }`}
+                            className={`absolute h-6 w-6 transform transition-all duration-300 ${isMenuOpen ? 'scale-0 rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'
+                                }`}
                         />
                         <X
-                            className={`absolute h-6 w-6 transform transition-all duration-300 ${
-                                isMenuOpen ? 'scale-100 rotate-0 opacity-100' : 'scale-0 -rotate-90 opacity-0'
-                            }`}
+                            className={`absolute h-6 w-6 transform transition-all duration-300 ${isMenuOpen ? 'scale-100 rotate-0 opacity-100' : 'scale-0 -rotate-90 opacity-0'
+                                }`}
                         />
                     </button>
                 </div>
@@ -51,18 +58,20 @@ const NavBar = ({ setting, setModalInfo, setShowScheduleModal }: navBarProps) =>
                         Cek Jadwal
                     </button>
 
-                    <button
-                        onClick={() => setModalInfo(instruction_image ?? null)}
+                    <Link
+                        href="/cara-pemesanan"
+                        onClick={handleInfoNavigation}
                         className="cursor-pointer text-sm font-medium text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Cara Pemesanan
-                    </button>
-                    <button
-                        onClick={() => setModalInfo(tnc_image ?? null)}
+                    </Link>
+                    <Link
+                        href="/syarat-ketentuan"
+                        onClick={handleInfoNavigation}
                         className="cursor-pointer text-sm font-medium text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Syarat & Ketentuan
-                    </button>
+                    </Link>
                     <a
                         href={`https://wa.me/${formatWhatsAppNumber(whatsapp_number ?? '628877935678')}?text=${encodeURIComponent(message)}`}
                         target="_blank"
@@ -85,38 +94,40 @@ const NavBar = ({ setting, setModalInfo, setShowScheduleModal }: navBarProps) =>
                 </div>
 
                 <div className="ml-auto block md:hidden">
-                    <AppLogo setting={setting} logoSize={100} />
+                    <AppLogo setting={setting} logoSize={100} href={catalogHref} />
                 </div>
             </div>
 
             {/* nav: mobile */}
             <div
-                className={`transform transition-all duration-300 ease-in-out md:hidden ${
-                    isMenuOpen ? 'max-h-96 scale-100 opacity-100' : 'max-h-0 scale-95 opacity-0'
-                } overflow-hidden`}
+                className={`transform transition-all duration-300 ease-in-out md:hidden ${isMenuOpen ? 'max-h-96 scale-100 opacity-100' : 'max-h-0 scale-95 opacity-0'
+                    } overflow-hidden`}
             >
                 <div className="space-y-1 bg-[#FFFBF4] px-2 py-3 sm:px-3">
                     <button
                         onClick={() => {
                             setShowScheduleModal(true);
+                            setIsMenuOpen(false);
                         }}
                         className="block cursor-pointer px-3 py-2 text-sm font-medium text-slate-600 hover:text-first"
                     >
                         Cek Jadwal
                     </button>
 
-                    <button
-                        onClick={() => setModalInfo(instruction_image ?? null)}
+                    <Link
+                        href="/cara-pemesanan"
+                        onClick={handleInfoNavigation}
                         className="block cursor-pointer px-3 py-2 text-sm font-medium text-slate-600 hover:text-first"
                     >
                         Cara Pemesanan
-                    </button>
-                    <button
-                        onClick={() => setModalInfo(tnc_image ?? null)}
+                    </Link>
+                    <Link
+                        href="/syarat-ketentuan"
+                        onClick={handleInfoNavigation}
                         className="block cursor-pointer px-3 py-2 text-sm font-medium text-slate-600 hover:text-first"
                     >
                         Syarat & Ketentuan
-                    </button>
+                    </Link>
                     <a
                         href={`https://wa.me/${formatWhatsAppNumber(whatsapp_number ?? '628877935678')}?text=${encodeURIComponent(message)}`}
                         target="_blank"

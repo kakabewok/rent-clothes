@@ -1,6 +1,7 @@
+import { getSavedCatalogQuery, syncScheduleToSavedCatalogQuery } from '@/lib/catalog-navigation';
 import { Branch, Filter } from '@/types/models';
 import { router } from '@inertiajs/react';
-import { format, parse } from 'date-fns';
+import { format, isValid, parse } from 'date-fns';
 import { useEffect, useState } from 'react';
 
 interface ScheduleModalProps {
@@ -8,9 +9,10 @@ interface ScheduleModalProps {
     onClose: () => void;
     baseFilters: Filter;
     branchs: Branch[];
+    redirectPath?: string;
 }
 
-const ScheduleModal = ({ isUnclose, onClose, baseFilters, branchs }: ScheduleModalProps) => {
+const ScheduleModal = ({ isUnclose, onClose, baseFilters, branchs, redirectPath }: ScheduleModalProps) => {
     const [form, setForm] = useState<Filter>({
         ...baseFilters,
         useByDate: normalizeDate(baseFilters.useByDate),
@@ -51,11 +53,13 @@ const ScheduleModal = ({ isUnclose, onClose, baseFilters, branchs }: ScheduleMod
     }
 
     function normalizeDate(dateStr: string): string {
-        return format(parse(dateStr, 'dd-MM-yyyy', new Date()), 'yyyy-MM-dd');
+        const parsed = parse(dateStr, 'dd-MM-yyyy', new Date());
+        return format(isValid(parsed) ? parsed : new Date(), 'yyyy-MM-dd');
     }
 
     function toDDMMYYYY(dateStr: string): string {
-        return format(new Date(dateStr), 'dd-MM-yyyy');
+        const parsed = parse(dateStr, 'yyyy-MM-dd', new Date());
+        return format(isValid(parsed) ? parsed : new Date(), 'dd-MM-yyyy');
     }
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -65,12 +69,20 @@ const ScheduleModal = ({ isUnclose, onClose, baseFilters, branchs }: ScheduleMod
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
-        const params = new URLSearchParams(window.location.search);
+        const formattedUseByDate = toDDMMYYYY(form.useByDate);
+        const targetPath = redirectPath ?? window.location.pathname;
+        const baseSearch =
+            targetPath === '/' && window.location.pathname !== '/'
+                ? (getSavedCatalogQuery() ?? '')
+                : window.location.search;
+        const params = new URLSearchParams(baseSearch);
 
-        Object.entries({
+        const nextSchedule = {
             ...form,
-            useByDate: toDDMMYYYY(form.useByDate),
-        }).forEach(([key, value]) => {
+            useByDate: formattedUseByDate,
+        };
+
+        Object.entries(nextSchedule).forEach(([key, value]) => {
             if (value !== null && value !== undefined && value !== '') {
                 params.set(key, String(value));
             } else {
@@ -78,14 +90,21 @@ const ScheduleModal = ({ isUnclose, onClose, baseFilters, branchs }: ScheduleMod
             }
         });
 
-        const url = `${window.location.pathname}?${params.toString()}`;
+        syncScheduleToSavedCatalogQuery({
+            useByDate: formattedUseByDate,
+            duration: Number(form.duration),
+            city: String(form.city ?? ''),
+            shippingType: form.shippingType,
+        });
+
+        const url = `${targetPath}?${params.toString()}`;
 
         router.get(
             url,
             {},
             {
                 preserveScroll: true,
-                preserveState: true,
+                preserveState: targetPath === window.location.pathname,
                 replace: true,
             },
         );

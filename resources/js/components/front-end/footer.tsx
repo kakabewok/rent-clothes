@@ -1,18 +1,25 @@
+import { saveCatalogQuery } from '@/lib/catalog-navigation';
 import { AppSetting } from '@/types/models';
 import { formatWhatsAppNumber } from '@/utils/format';
+import { Link } from '@inertiajs/react';
 import { Instagram, Mail, MapPin, MessageCircle, ShoppingBag } from 'lucide-react';
 import AppLogo from './app-logo';
 import InstallPwaButton from './install-pwa-button';
 
 interface FooterProps {
     setting: AppSetting;
-    setModalInfo: (param: string[] | null) => void;
     setShowScheduleModal: (param: boolean) => void;
 }
 
-const Footer = ({ setting, setModalInfo, setShowScheduleModal }: FooterProps) => {
-    const { address, description, instagram, app_name, whatsapp_number, email, instruction_image, tnc_image } = setting;
+const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
+    const { address, description, instagram, app_name, whatsapp_number, email } = setting;
     const message = 'Hai Kak! Aku mau sewa dress. Boleh dibantu proses selanjutnya? Terima kasih.';
+
+    const handleInfoNavigation = () => {
+        if (typeof window !== 'undefined' && window.location.pathname === '/') {
+            saveCatalogQuery();
+        }
+    };
 
     return (
         <footer className="mt-24 bg-white py-4 text-slate-700">
@@ -46,20 +53,22 @@ const Footer = ({ setting, setModalInfo, setShowScheduleModal }: FooterProps) =>
                                 </button>
                             </li>
                             <li>
-                                <button
-                                    onClick={() => setModalInfo(instruction_image ?? null)}
+                                <Link
+                                    href="/cara-pemesanan"
+                                    onClick={handleInfoNavigation}
                                     className="cursor-pointer text-slate-400 transition duration-300 hover:text-first"
                                 >
                                     Cara Pemesanan
-                                </button>
+                                </Link>
                             </li>
                             <li>
-                                <button
-                                    onClick={() => setModalInfo(tnc_image ?? null)}
+                                <Link
+                                    href="/syarat-ketentuan"
+                                    onClick={handleInfoNavigation}
                                     className="cursor-pointer text-slate-400 transition duration-300 hover:text-first"
                                 >
                                     Syarat & Ketentuan
-                                </button>
+                                </Link>
                             </li>
                             <li>
                                 <InstallPwaButton />

@@ -1,13 +1,13 @@
-import { PaginatedProducts, Product } from '@/types/models';
+import { Filter, PaginatedProducts, Product } from '@/types/models';
 import PaginationView from './pagination';
 import ProductCard from './product-card';
 
 interface ProductListProps {
     products: PaginatedProducts;
-    onOpen: (id: number) => void;
+    baseFilters: Filter;
 }
 
-const ProductList = ({ products, onOpen }: ProductListProps) => {
+const ProductList = ({ products, baseFilters }: ProductListProps) => {
     const { data, meta } = products;
 
     return (
@@ -16,7 +16,7 @@ const ProductList = ({ products, onOpen }: ProductListProps) => {
                 <h2 className="text-2xl font-bold tracking-tight text-slate-900">Your Style Pick</h2>
                 <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4 xl:gap-x-8">
                     {data.length > 0 ? (
-                        data.map((product: Product) => <ProductCard key={product.id} product={product} onOpen={onOpen} />)
+                        data.map((product: Product) => <ProductCard key={product.id} product={product} baseFilters={baseFilters} />)
                     ) : (
                         <div className="col-span-full grid h-100 place-items-center">
                             <p className="text-center text-sm text-slate-700">No products available at the moment.</p>

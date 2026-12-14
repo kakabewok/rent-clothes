@@ -1,6 +1,5 @@
 import { Product } from '@/types/models';
 import { formatRupiah, formatWhatsAppNumber } from '@/utils/format';
-import { Link } from '@inertiajs/react';
 import { format, isValid, parse } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { MessageCircle, ShoppingCart } from 'lucide-react';
@@ -8,18 +7,24 @@ import React from 'react';
 import { Button } from '../ui/button';
 import CalendarToggle from './calendar-toggle';
 
-const ProductModalDetails = ({ product, contact }: { product: Product; contact: string }) => {
+interface ProductModalDetailsProps {
+    product: Product;
+    contact: string;
+    useByDate?: string;
+    isPage?: boolean;
+}
+
+const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: ProductModalDetailsProps) => {
     const { brand, price_detail, code, name: productName, description, sizes, types, additional_ribbon, color } = product;
     const getTypeList = () => types?.map((type) => type.name).join(', ');
     const getSizeList = () => sizes?.map((size) => size.size).join(', ');
-    const allSizesUnavailable = sizes?.every((size) => size.availability !== '1' || size.quantity === 0) ?? false;
-
-    const queryParams = new URLSearchParams(window.location.search);
+    const allSizesUnavailable = sizes?.every((size) => String(size.availability) !== '1' || size.quantity === 0) ?? false;
 
     const createMessage = () => {
-        const useByDate = queryParams.get('useByDate') || '';
+        const searchUseByDate =
+            useByDate || (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('useByDate') || '' : '');
 
-        const parsedUseByDate = parse(useByDate, 'dd-MM-yyyy', new Date());
+        const parsedUseByDate = parse(searchUseByDate, 'dd-MM-yyyy', new Date());
         const validUseByDate = isValid(parsedUseByDate) ? parsedUseByDate : new Date();
         const completeUseByDate = format(validUseByDate, 'd MMMM yyyy', { locale: id });
 
@@ -30,9 +35,9 @@ const ProductModalDetails = ({ product, contact }: { product: Product; contact: 
     const message = createMessage();
 
     return (
-        <div className="mt-auto flex h-1/2 w-full flex-col pl-0 md:mt-0 md:h-full md:w-1/2 md:pl-8">
+        <div className={isPage ? 'flex w-full flex-col' : 'mt-auto flex h-1/2 w-full flex-col pl-0 md:mt-0 md:h-full md:w-1/2 md:pl-8'}>
             {/* Scrollable content */}
-            <div className="mt-3 flex-1 overflow-y-auto pr-1">
+            <div className={isPage ? 'flex-1' : 'mt-3 flex-1 overflow-y-auto pr-1'}>
                 {/* Header info */}
                 <div className="mb-1 md:mt-0 md:mb-0">
                     <h2 className="mb-1 text-lg font-semibold text-slate-700 md:mb-2 md:text-xl">{productName}</h2>
@@ -192,14 +197,14 @@ const ProductModalDetails = ({ product, contact }: { product: Product; contact: 
                     </Button>
                 </a>
                 {product.stock_breakdown && product.stock_breakdown.length > 0 && (
-                    <Link href="/form" target="_blank" rel="noopener noreferrer" className="w-full md:w-1/2">
+                    <a href="/form" target="_blank" rel="noopener noreferrer" className="w-full md:w-1/2">
                         <Button
                             className={`w-full cursor-pointer rounded-none bg-[#A27163] text-white transition-all duration-300 hover:bg-[#976456]`}
                         >
                             <ShoppingCart className="h-6 w-6" />
                             Rent Now
                         </Button>
-                    </Link>
+                    </a>
                 )}
             </div>
         </div>

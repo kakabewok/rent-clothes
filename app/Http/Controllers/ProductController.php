@@ -3,12 +3,49 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
+use App\Models\Branch;
 use App\Models\Product;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class ProductController extends Controller
 {
+    public function detail(string $code, Request $request)
+    {
+        $baseFilters = HomeController::resolveScheduleFilters($request);
+        $appSetting = AppSetting::first();
+        $branchs = Branch::all();
+
+        $product = Product::with(['brand', 'types', 'color', 'branch', 'priceDetail', 'sizes'])
+            ->where('code', $code)
+            ->first();
+
+        if (!$product) {
+            return Inertia::render('front-end/product-detail-page', [
+                'product'     => null,
+                'appSetting'  => $appSetting,
+                'branchs'     => $branchs,
+                'baseFilters' => $baseFilters,
+            ])->toResponse($request)->setStatusCode(404);
+        }
+
+        $params = $this->constructParamsFromRequest($request);
+        $availabilityData = $product->getAvailabilityForPeriod($params['startDate'], $params['endDate']);
+
+        $productData = $product->toArray();
+        $productData['stock_breakdown'] = $availabilityData['stock_breakdown'];
+        $productData['booked_dates'] = $availabilityData['booked_dates'];
+
+        return Inertia::render('front-end/product-detail-page', [
+            'product'     => $productData,
+            'appSetting'  => $appSetting,
+            'branchs'     => $branchs,
+            'baseFilters' => $baseFilters,
+        ]);
+    }
+
     // for details product page
     public function showStockAvailable(Product $product, Request $request)
     {
@@ -80,9 +117,10 @@ class ProductController extends Controller
 
     private function constructParamsFromRequest(Request $request)
     {
-        $useByDateStr = $request->query('useByDate', now()->addDays(2)->format('d-m-Y'));
-        $duration = (int) $request->query('duration', 1);
-        $shippingType = $request->query('shippingType');
+        $scheduleFilters = HomeController::resolveScheduleFilters($request);
+        $useByDateStr = $scheduleFilters['useByDate'];
+        $duration = (int) $scheduleFilters['duration'];
+        $shippingType = $scheduleFilters['shippingType'];
 
         $useByDate = Carbon::createFromFormat('d-m-Y', $useByDateStr);
         $startDate = $useByDate->copy();

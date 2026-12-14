@@ -33,6 +33,9 @@ Route::get('/generate-sitemap', function () {
     return 'Sitemap generated!';
 });
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
+Route::get('/detail/{code}', [ProductController::class, 'detail'])->name('products.detail');
+Route::get('/cara-pemesanan', [HomeController::class, 'howToOrder'])->name('how-to-order');
+Route::get('/syarat-ketentuan', [HomeController::class, 'termsAndConditions'])->name('terms-and-conditions');
 Route::get('/form', [OrderController::class, 'show'])->name('order.form.show');
 
 //api

@@ -60,6 +60,58 @@ class HomeController extends Controller
         );
     }
 
+    public function howToOrder(Request $request)
+    {
+        return $this->renderInfoPage('front-end/how-to-order-page', $request);
+    }
+
+    public function termsAndConditions(Request $request)
+    {
+        return $this->renderInfoPage('front-end/terms-and-conditions-page', $request);
+    }
+
+    public static function resolveScheduleFilters(Request $request): array
+    {
+        $firstBranch = Branch::first();
+        $defaultDate = Carbon::now()->addDays(2)->format('d-m-Y');
+
+        $useByDate = $request->query('useByDate');
+        if (
+            !is_string($useByDate) ||
+            !preg_match('/^\d{2}-\d{2}-\d{4}$/', $useByDate) ||
+            !Carbon::canBeCreatedFromFormat($useByDate, 'd-m-Y')
+        ) {
+            $useByDate = $defaultDate;
+        }
+
+        $duration = max(1, (int) $request->query('duration', 1));
+        $city = $request->query('city');
+        $resolvedCity = ($city !== null && $city !== '')
+            ? (string) $city
+            : ($firstBranch ? (string) $firstBranch->id : '');
+
+        $shippingType = $request->query('shippingType', 'Next day');
+        if (!in_array($shippingType, ['Next day', 'Same day'], true)) {
+            $shippingType = 'Next day';
+        }
+
+        return [
+            'useByDate'    => $useByDate,
+            'duration'     => $duration,
+            'city'         => $resolvedCity,
+            'shippingType' => $shippingType,
+        ];
+    }
+
+    private function renderInfoPage(string $component, Request $request)
+    {
+        return Inertia::render($component, [
+            'appSetting'  => AppSetting::first(),
+            'branchs'     => Branch::all(),
+            'baseFilters' => self::resolveScheduleFilters($request),
+        ]);
+    }
+
     private function getProductsByFilters(array $filters, array $extraFilters = [], $isAvailable)
     {
         $params = $this->constructPrams($filters);
