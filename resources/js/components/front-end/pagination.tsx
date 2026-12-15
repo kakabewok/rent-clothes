@@ -10,8 +10,8 @@ const PaginationView = ({ meta }: { meta: PaginationMeta }) => {
         return `${window.location.pathname}?${params.toString()}`;
     };
 
-    // const from = (meta.current_page - 1) * meta.per_page + 1;
-    // const to = Math.min(meta.current_page * meta.per_page, meta.total);
+    const from = (meta.current_page - 1) * meta.per_page + 1;
+    const to = Math.min(meta.current_page * meta.per_page, meta.total);
 
     return (
         <div className="mt-10 flex flex-col items-center gap-4">
@@ -48,11 +48,10 @@ const PaginationView = ({ meta }: { meta: PaginationMeta }) => {
                                             <PaginationLink
                                                 isActive={meta.current_page === page}
                                                 size={undefined}
-                                                className={`w-full rounded-none border-none bg-[#A27163] px-3 py-2 text-xs text-white hover:bg-[#8d5f54] md:text-sm ${
-                                                    meta.current_page === page
-                                                        ? 'pointer-events-none bg-[#A27163] text-white opacity-70'
-                                                        : 'bg-[#A27163] text-white hover:bg-[#8d5f54]'
-                                                }`}
+                                                className={`w-full rounded-none border-none bg-[#A27163] px-3 py-2 text-xs text-white hover:bg-[#8d5f54] md:text-sm ${meta.current_page === page
+                                                    ? 'pointer-events-none bg-[#A27163] text-white opacity-70'
+                                                    : 'bg-[#A27163] text-white hover:bg-[#8d5f54]'
+                                                    }`}
                                             >
                                                 {page}
                                             </PaginationLink>
@@ -75,9 +74,9 @@ const PaginationView = ({ meta }: { meta: PaginationMeta }) => {
                     )}
                 </PaginationContent>
             </Pagination>
-            {/* <p className="text-xs text-gray-500 md:text-sm">
+            <p className="text-xs text-gray-500 md:text-sm">
                 Showing {from} to {to} of {meta.total} results
-            </p> */}
+            </p>
         </div>
     );
 };
