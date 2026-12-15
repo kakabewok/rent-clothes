@@ -14,11 +14,11 @@
 - [x] Replace the main slider banner with a layout of up to **4 category banner cards**.
 
 ## Milestone 3: Multi-Select Filters + Search + A–Z Sort & Catalog Cards 
-- [ ] Implement A–Z sorting, per-filter search inputs, and multi-select checkboxes for **Brand**, **Color**, **Type**, and **Size**.
-- [ ] Test multi-attribute filter combinations (e.g., multiple brands + multiple sizes + availability filter).
-- [ ] Update category badge styling (such as *"New Arrival"*) on product cards for stronger visual highlight.
-- [ ] Increase the font size of product type labels (such as *"Hijab Friendly"*) on product cards.
-- [ ] Remove the *"showing 25 to 48 of 231 result"* text below product pagination.
+- [x] Implement A–Z sorting, per-filter search inputs, and multi-select checkboxes for **Brand**, **Color**, **Type**, and **Size**.
+- [x] Test multi-attribute filter combinations (e.g., multiple brands + multiple sizes + availability filter).
+- [x] Update category badge styling (such as *"New Arrival"*) on product cards for stronger visual highlight.
+- [x] Increase the font size of product type labels (such as *"Hijab Friendly"*) on product cards.
+- [x] Remove the *"showing 25 to 48 of 231 result"* text below product pagination.
 
 ## Milestone 4: Desktop Fit Layout, Typography & Final QA 
 - [ ] Tune container max-widths/grids so desktop screens fit cleanly with balanced side margins.

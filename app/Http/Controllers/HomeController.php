@@ -55,9 +55,9 @@ class HomeController extends Controller
         $appSetting = AppSetting::first();
         $branchs = Branch::all();
         $showModal = session('showModal', false);
-        $brands = Brand::all();
-        $colors = Color::all();
-        $types = Type::all();
+        $brands = Brand::orderBy('name', 'asc')->get();
+        $colors = Color::orderBy('name', 'asc')->get();
+        $types = Type::orderBy('name', 'asc')->get();
 
         return Inertia::render('front-end/home-page', 
             compact('branchs', 'products', 'banners', 'appSetting', 'showModal', 'baseFilters', 'brands', 'colors', 'types')
@@ -168,7 +168,7 @@ class HomeController extends Controller
             ->orderBy('upload_at', 'desc');
 
         // additional filter
-        $this->getExtraFilters($query, $extraFilters, $isAvailable);
+        $this->getExtraFilters($query, $extraFilters, $isAvailable, $startDate, $endDate);
 
         // Pagination
         $products = $query->paginate(24);
@@ -191,7 +191,7 @@ class HomeController extends Controller
         ];
     }
 
-    private function getExtraFilters($query, array $extraFilters = [], $isAvailable)
+    private function getExtraFilters($query, array $extraFilters = [], $isAvailable = false, ?string $startDate = null, ?string $endDate = null)
     {
         //  Apply extra filters
         if (!empty($extraFilters['search'])) {
@@ -204,36 +204,27 @@ class HomeController extends Controller
                     });
             });
         }
-        if (!empty($extraFilters['brand'])) {
-            $query->where('brand_id', $extraFilters['brand']);
+        $brands = $this->parseMultiFilter($extraFilters['brand'] ?? null);
+        if (!empty($brands)) {
+            $query->whereIn('brand_id', $brands);
         }
-        if (!empty($extraFilters['color'])) {
-            $colors = is_array($extraFilters['color'])
-                ? $extraFilters['color']
-                : explode(',', $extraFilters['color']);
 
+        $colors = $this->parseMultiFilter($extraFilters['color'] ?? null);
+        if (!empty($colors)) {
             $query->whereIn('color_id', $colors);
         }
-        // OLD
-        if (!empty($extraFilters['type'])) {
-            $types = is_array($extraFilters['type'])
-                ? $extraFilters['type']
-                : explode(',', $extraFilters['type']);
 
-            // OLD
-            // $query->whereHas('types', function ($q) use ($types) {
-            //     $q->whereIn('types.id', $types);
-            // });
-
-            $typeCount = count($types);
-
+        $types = $this->parseMultiFilter($extraFilters['type'] ?? null);
+        if (!empty($types)) {
             $query->whereHas('types', function ($q) use ($types) {
                 $q->whereIn('types.id', $types);
-            }, '=', $typeCount);
+            });
         }
-        if (!empty($extraFilters['size'])) {
-            $query->whereHas('sizes', function ($q) use ($extraFilters) {
-                $q->where('sizes.size', $extraFilters['size']);
+
+        $sizes = $this->parseMultiFilter($extraFilters['size'] ?? null);
+        if (!empty($sizes)) {
+            $query->whereHas('sizes', function ($q) use ($sizes) {
+                $q->whereIn('sizes.size', $sizes);
             });
         }
         if (!empty($extraFilters['minPrice']) || !empty($extraFilters['maxPrice'])) {
@@ -247,11 +238,35 @@ class HomeController extends Controller
             });
         }
         if ($isAvailable) {
-            $query
-                ->having('available_stock', '>', 0)
-                ->whereHas('sizes', function ($q) {
-                     $q->where('availability', true);
+            // new
+            if ($startDate && $endDate) {
+                $query->whereRaw('
+                    (
+                        (SELECT COALESCE(SUM(sz.quantity), 0)
+                        FROM sizes sz
+                        WHERE sz.product_id = products.id)
+                        -
+                        (SELECT COALESCE(SUM(oi.quantity), 0)
+                        FROM order_items oi
+                        JOIN orders o ON o.id = oi.order_id
+                        WHERE oi.product_id = products.id
+                        AND o.status IN (?, ?)
+                        AND DATE(oi.estimated_delivery_date) <= DATE(?)
+                        AND DATE(oi.estimated_return_date) >= DATE(?))
+                    ) > 0
+                ', ['process', 'shipped', $endDate, $startDate]);
+            }
+
+            $query->whereHas('sizes', function ($q) {
+                $q->where('availability', true);
             });
+
+            //old
+            //  $query
+            //     ->having('available_stock', '>', 0)
+            //     ->whereHas('sizes', function ($q) {
+            //          $q->where('availability', true);
+            // });
         }
         // sorting
         if (!empty($extraFilters['sortBy'])) {
@@ -281,6 +296,23 @@ class HomeController extends Controller
         } else {
             $query->reorder()->orderByDesc('products.upload_at'); // default
         }
+    }
+
+    private function parseMultiFilter(mixed $value): array
+    {
+        if (is_array($value)) {
+            return array_values(array_filter(array_map('trim', array_map('strval', $value)), fn($v) => $v !== ''));
+        }
+
+        if (is_string($value) && trim($value) !== '') {
+            return array_values(array_filter(array_map('trim', explode(',', $value)), fn($v) => $v !== ''));
+        }
+
+        if (is_numeric($value)) {
+            return [(string) $value];
+        }
+
+        return [];
     }
 
     private function constructPrams(array $filters){

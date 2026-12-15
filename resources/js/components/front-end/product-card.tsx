@@ -15,13 +15,16 @@ const ProductCard = ({ product, baseFilters }: ProductProps) => {
     const ribbon = product.additional_ribbon;
     const detailUrl = buildProductDetailUrl(product.code || String(product.id), baseFilters);
 
+    const ribbonColorClass =
+        ribbon === 'Promo' ? 'bg-rose-600' : ribbon === 'New arrival' ? 'bg-teal-400' : 'bg-teal-500';
+
     return (
         <div key={product.id} className="group relative">
             <Link href={detailUrl} onClick={() => saveCatalogQuery()} className="block cursor-pointer">
                 {/* Ribbon badge */}
                 {ribbon && !product.is_out_of_stock && (
-                    <div className={`absolute top-0 left-0 z-10 rounded-br-xs px-1.5 py-0.5 ${ribbon == 'Promo' ? 'bg-[#A8493D]' : 'bg-[#BAAE9E]'}`}>
-                        <p className="text-[10px] font-normal tracking-wide text-white md:text-[12px]">{ribbon}</p>
+                    <div className={`absolute top-0 left-0 z-10 rounded-br-xs px-2 py-0.5 shadow-sm ${ribbonColorClass}`}>
+                        <p className="text-[11px] font-semibold tracking-wide text-white md:text-sm">{ribbon}</p>
                     </div>
                 )}
 

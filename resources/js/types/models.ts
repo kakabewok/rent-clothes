@@ -199,8 +199,8 @@ export interface User {
 
 export interface ExtraFilter {
     search?: string;
-    brand?: number | null;
-    size?: string;
+    brand?: number[];
+    size?: string[];
     color?: number[];
     type?: number[];
     available?: boolean | null;

@@ -11,9 +11,9 @@ class AdminUserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'noprizal@unida.com'],
+            ['email' => 'su@admin.com'],
             [
-                'name' => 'Noprizal',
+                'name' => 'Super User',
                 'password' => Hash::make('yurichancancie123@'),
                 'email_verified_at' => now(),
             ]

@@ -53,9 +53,8 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
                             type="button"
                             onClick={() => handleBannerClick(banner.type_id)}
                             aria-pressed={isActive}
-                            className={`group relative cursor-pointer overflow-hidden border-2 bg-slate-100 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A27163] ${
-                                isActive ? 'border-[#A27163] ring-2 ring-[#A27163]/30' : 'border-transparent hover:shadow-md'
-                            }`}
+                            className={`group relative cursor-pointer overflow-hidden border-2 bg-slate-100 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A27163] ${isActive ? 'border-[#43be1a] ring-2 ring-[#43be1a]/10' : 'border-transparent hover:shadow-md'
+                                }`}
                         >
                             <div className="aspect-[4/3] w-full overflow-hidden">
                                 {primaryImage ? (
@@ -76,7 +75,7 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
                             {isActive && (
                                 <span
                                     aria-label="Kategori terpilih"
-                                    className="absolute top-2 right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#A27163] text-white shadow-sm"
+                                    className="absolute top-2 right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#43be1a] text-white shadow-sm"
                                 >
                                     <Check className="h-3.5 w-3.5 stroke-[3]" />
                                 </span>

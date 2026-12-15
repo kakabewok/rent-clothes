@@ -1,11 +1,9 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Input } from '@/components/ui/input';
 import { Brand, Color, ExtraFilter, Filter as filterType, Product, Type } from '@/types/models';
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import axios from 'axios';
 import { Filter, Search, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { BrandSelect } from './brand-select';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import FilterWithChip from './filter-with-chip';
 
 interface ProductFilterProps {
@@ -15,7 +13,23 @@ interface ProductFilterProps {
     baseFilters: filterType;
 }
 
+const FILTER_KEYS = ['brand', 'color', 'size', 'type', 'minPrice', 'maxPrice', 'sortBy', 'direction'] as const;
+
+const SIZE_LIST = [
+    'Fit L',
+    'Fit L-XL',
+    'Fit M',
+    'Fit M-L',
+    'Fit S',
+    'Fit S-M',
+    'Fit XL',
+    'Fit XL-XXL',
+    'Fit XS',
+    'Fit XS-S',
+];
+
 const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProps) => {
+    const { url } = usePage();
     const [extraFilters, setExtraFilters] = useState<ExtraFilter | null>(null);
     const [showSearch, setShowSearch] = useState<boolean>(false);
     const [showFilter, setShowFilter] = useState<boolean>(false);
@@ -23,6 +37,11 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
     const [suggestions, setSuggestions] = useState<Product[]>([]);
     const searchContainerRef = useRef<HTMLDivElement>(null);
     const [allProductsAvailable, setAllProductsAvailable] = useState<Product[]>([]);
+
+    const sizeOptions = useMemo(
+        () => [...SIZE_LIST].sort((a, b) => a.localeCompare(b)).map((size) => ({ id: size, name: size })),
+        [],
+    );
 
     useEffect(() => {
         const fetchProductsAvail = async () => {
@@ -37,38 +56,70 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
         };
 
         fetchProductsAvail();
-    }, []);
+    }, [baseFilters]);
 
     useEffect(() => {
-        const params = new URLSearchParams(window.location.search);
-        const filters: Record<string, any> = {};
+        const queryString = url.includes('?') ? url.split('?')[1] : typeof window !== 'undefined' ? window.location.search : '';
+        const params = new URLSearchParams(queryString);
+        const filters: ExtraFilter = {};
 
-        const ARRAY_KEYS = ['color', 'type'];
+        const numericArrayKeys = ['brand', 'color', 'type'] as const;
 
-        FILTER_KEYS.forEach((key) => {
+        numericArrayKeys.forEach((key) => {
             if (params.has(key)) {
-                const value = params.get(key)!;
-
-                if (ARRAY_KEYS.includes(key)) {
-                    filters[key] = value.split(',').map((v) => Number(v.trim()));
-                } else if (!isNaN(Number(value)) && value.trim() !== '') {
-                    filters[key] = Number(value);
-                } else {
-                    filters[key] = value;
+                const raw = params.get(key) ?? '';
+                const parsed = raw
+                    .split(',')
+                    .map((v) => Number(v.trim()))
+                    .filter((n) => !Number.isNaN(n) && n > 0);
+                if (parsed.length > 0) {
+                    filters[key] = parsed;
                 }
             }
         });
 
+        if (params.has('size')) {
+            const rawSize = params.get('size') ?? '';
+            const parsedSizes = rawSize
+                .split(',')
+                .map((v) => v.trim())
+                .filter(Boolean);
+            if (parsedSizes.length > 0) {
+                filters.size = parsedSizes;
+            }
+        }
+
+        if (params.has('minPrice')) {
+            const val = Number(params.get('minPrice'));
+            if (!Number.isNaN(val)) filters.minPrice = val;
+        }
+
+        if (params.has('maxPrice')) {
+            const val = Number(params.get('maxPrice'));
+            if (!Number.isNaN(val)) filters.maxPrice = val;
+        }
+
+        if (params.has('sortBy')) {
+            filters.sortBy = params.get('sortBy') ?? undefined;
+        }
+
+        if (params.has('direction')) {
+            const dir = params.get('direction');
+            if (dir === 'asc' || dir === 'desc') {
+                filters.direction = dir;
+            }
+        }
+
         if (params.get('available') === 'true') {
-            filters['available'] = true;
+            filters.available = true;
         }
 
         if (params.has('search')) {
-            filters['search'] = params.get('search');
+            filters.search = params.get('search') ?? '';
         }
 
         setExtraFilters(filters);
-    }, []);
+    }, [url]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const query = e.target.value;
@@ -87,7 +138,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
         setSuggestions([]);
     };
 
-    const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>, key: string) => {
+    const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>, key: 'minPrice' | 'maxPrice') => {
         const rawValue = e.target.value;
 
         if (rawValue === '') {
@@ -95,7 +146,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
             return;
         }
 
-        const numberValue = parseInt(rawValue);
+        const numberValue = parseInt(rawValue, 10);
 
         if (isNaN(numberValue)) {
             setExtraFilters({ ...extraFilters, [key]: null });
@@ -106,20 +157,6 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
             ...extraFilters,
             [key]: Math.max(numberValue, 0),
         });
-    };
-
-    const FILTER_KEYS = ['brand', 'color', 'size', 'type', 'minPrice', 'maxPrice', 'sortBy', 'direction']; // 'stock'
-    const sizes = {
-        'Fit XS': 'Fit XS',
-        'Fit S': 'Fit S',
-        'Fit M': 'Fit M',
-        'Fit L': 'Fit L',
-        'Fit XL': 'Fit XL',
-        'Fit XS-S': 'Fit XS-S',
-        'Fit S-M': 'Fit S-M',
-        'Fit M-L': 'Fit M-L',
-        'Fit L-XL': 'Fit L-XL',
-        'Fit XL-XXL': 'Fit XL-XXL',
     };
 
     const applyFilter = () => {
@@ -141,10 +178,10 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
 
         currentParams.set('page', '1');
 
-        const url = `${window.location.pathname}?${currentParams.toString()}`;
+        const nextUrl = `${window.location.pathname}?${currentParams.toString()}`;
 
         router.get(
-            url,
+            nextUrl,
             {},
             {
                 preserveScroll: true,
@@ -187,8 +224,8 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
     };
 
     const isFilterActive = !!(
-        extraFilters?.brand ||
-        (extraFilters?.size && extraFilters.size !== '') ||
+        (extraFilters?.brand && extraFilters.brand.length > 0) ||
+        (extraFilters?.size && extraFilters.size.length > 0) ||
         (extraFilters?.color && extraFilters.color.length > 0) ||
         (extraFilters?.type && extraFilters.type.length > 0) ||
         extraFilters?.minPrice != null ||
@@ -225,6 +262,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                     </div>
 
                     <button
+                        type="button"
                         onClick={() => setShowFilter((prev) => !prev)}
                         className={`cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d] ${
                             isFilterActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
@@ -237,6 +275,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                     </button>
 
                     <button
+                        type="button"
                         onClick={() => setShowSearch((prev) => !prev)}
                         className={`${
                             isSearchActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
@@ -276,6 +315,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                         )}
 
                         <button
+                            type="button"
                             onClick={() => {
                                 applyFilter();
                             }}
@@ -302,7 +342,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
 
                 {/* Filter panel */}
                 <div
-                    className={`grid grid-cols-3 gap-2 overflow-hidden transition-all duration-500 md:grid-cols-3 ${
+                    className={`grid grid-cols-2 gap-2 overflow-hidden transition-all duration-500 md:grid-cols-3 ${
                         showFilter ? 'my-4 max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
                     }`}
                 >
@@ -311,7 +351,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                         type="number"
                         placeholder="Min. Price"
                         value={extraFilters?.minPrice != null ? Math.max(extraFilters.minPrice, 0) : ''}
-                        onChange={(e) => setExtraFilters({ ...extraFilters, minPrice: e.target.value ? parseInt(e.target.value) : null })}
+                        onChange={(e) => handlePriceChange(e, 'minPrice')}
                         className={`${extraFilters?.minPrice || extraFilters?.minPrice == 0 ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none transition-all duration-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none md:hidden`}
                     />
 
@@ -319,11 +359,11 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                         type="number"
                         placeholder="Max. Price"
                         value={extraFilters?.maxPrice != null ? Math.max(extraFilters.maxPrice, 0) : ''}
-                        onChange={(e) => setExtraFilters({ ...extraFilters, maxPrice: e.target.value ? parseInt(e.target.value) : null })}
+                        onChange={(e) => handlePriceChange(e, 'maxPrice')}
                         className={`${extraFilters?.maxPrice || extraFilters?.maxPrice == 0 ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none transition-all duration-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none md:hidden`}
                     />
 
-                    {/* price */}
+                    {/* price desktop */}
                     <div className="hidden grid-cols-1 gap-2 md:grid md:grid-cols-2">
                         <Input
                             type="number"
@@ -342,66 +382,54 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                         />
                     </div>
 
-                    {/* Brand */}
-                    <BrandSelect
-                        value={extraFilters?.brand ?? null}
-                        onChange={(val) =>
-                            setExtraFilters({
-                                ...extraFilters,
-                                brand: val,
-                            })
-                        }
-                        brands={brands}
-                        placeholder="All Brands"
+                    {/* Brands (Multi-select + Search + A-Z) */}
+                    <FilterWithChip<number>
+                        label="All Brands"
+                        searchPlaceholder="Cari brand..."
+                        options={brands}
+                        value={extraFilters?.brand ?? []}
+                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, brand: val }))}
                     />
 
-                    {/* Colors */}
-                    <FilterWithChip
+                    {/* Colors (Multi-select + Search + A-Z) */}
+                    <FilterWithChip<number>
                         label="All Colour"
+                        searchPlaceholder="Cari warna..."
                         options={colors}
                         value={extraFilters?.color ?? []}
-                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, color: val as number[] }))}
+                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, color: val }))}
                     />
 
-                    {/* Types */}
-                    <FilterWithChip
+                    {/* Types (Multi-select + Search + A-Z) */}
+                    <FilterWithChip<number>
                         label="All Types"
+                        searchPlaceholder="Cari tipe..."
                         options={types}
                         value={extraFilters?.type ?? []}
-                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, type: val as number[] }))}
+                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, type: val }))}
                     />
 
-                    {/* Sizes */}
-                    <select
-                        value={extraFilters?.size || ''}
-                        onChange={(e) =>
-                            setExtraFilters({
-                                ...extraFilters,
-                                size: e.target.value,
-                            })
-                        }
-                        className={`${extraFilters?.size ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none transition-all duration-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none`}
-                    >
-                        <option value="">All Sizes</option>
-                        {Object.entries(sizes).map(([key, label]) => (
-                            <option key={key} value={key}>
-                                {label}
-                            </option>
-                        ))}
-                    </select>
+                    {/* Sizes (Multi-select + Search + A-Z) */}
+                    <FilterWithChip<string>
+                        label="All Sizes"
+                        searchPlaceholder="Cari ukuran..."
+                        options={sizeOptions}
+                        value={extraFilters?.size ?? []}
+                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, size: val }))}
+                    />
 
-                    {/* Sort*/}
+                    {/* Sort */}
                     <select
-                        value={`${extraFilters?.sortBy || ''}:${extraFilters?.direction || ''}`}
+                        value={extraFilters?.sortBy ? `${extraFilters.sortBy}:${extraFilters.direction || ''}` : ''}
                         onChange={(e) => {
                             const [sortBy, direction] = e.target.value.split(':');
                             setExtraFilters({
                                 ...extraFilters,
-                                sortBy,
-                                direction: direction as any,
+                                sortBy: sortBy || undefined,
+                                direction: direction === 'asc' || direction === 'desc' ? direction : undefined,
                             });
                         }}
-                        className={`${extraFilters?.sortBy ? 'border-[#A27163]' : 'border-white'} scrollbar-hide w-full overflow-x-auto rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none transition-all duration-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none`}
+                        className={`${extraFilters?.sortBy ? 'border-[#A27163]' : 'border-white'} scrollbar-hide col-span-2 w-full overflow-x-auto rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none transition-all duration-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none md:col-span-1`}
                     >
                         <option value="">Sort By</option>
                         <option value="price_after_discount:asc">Price: Low-High</option>
@@ -412,12 +440,14 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
 
                     <div className={`col-span-full mt-3 flex w-full items-center justify-center gap-2 transition-all duration-500`}>
                         <button
+                            type="button"
                             onClick={applyFilter}
                             className="w-full cursor-pointer bg-[#A27163] px-3 py-2 text-white transition duration-300 hover:bg-[#905e51]"
                         >
                             Apply
                         </button>
                         <button
+                            type="button"
                             onClick={clearFilter}
                             className="w-full cursor-pointer bg-[#bc8f83] px-3 py-2 text-white transition duration-300 hover:bg-[#c19386]"
                         >
@@ -431,51 +461,3 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
 };
 
 export default ProductFilter;
-
-{
-    /* Stock (blocked) */
-}
-{
-    /* <select
-                        value={extraFilters?.stock || ''}
-                        onChange={(e) =>
-                            setExtraFilters({
-                                ...extraFilters,
-                                stock: e.target.value ? parseInt(e.target.value) : null,
-                            })
-                        }
-                        className={`${extraFilters?.stock ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none transition-all duration-400 focus:border-[#484f8f] focus:ring-1 focus:ring-[#484f8f]`}
-                    >
-                        <option value="">All Stock</option>
-                        <option value="1">1 Pcs++ (Available Only)</option>
-                        <option value="2">2 Pcs++ (Available Only)</option>
-                        <option value="3">3 Pcs++ (Available Only)</option>
-                        <option value="4">4 Pcs++ (Available Only)</option>
-                        <option value="5">5 Pcs++ (Available Only)</option>
-                    </select> */
-}
-
-{
-    /* old Sort*/
-}
-// <select
-//     value={`${extraFilters?.sortBy || ''}:${extraFilters?.direction || ''}`}
-//     onChange={(e) => {
-//         const [sortBy, direction] = e.target.value.split(':');
-//         setExtraFilters({
-//             ...extraFilters,
-//             sortBy,
-//             direction: direction as 'asc' | 'desc',
-//         });
-//     }}
-//     className={`${extraFilters?.sortBy ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none transition-all duration-400 focus:border-[#484f8f] focus:ring-1 focus:ring-[#484f8f]`}
-// >
-//     <option value="">Sort By</option>
-//     <option value="price_after_discount:asc">Price: Low-High</option>
-//     <option value="price_after_discount:desc">Price: High-Low</option>
-//     <option value="name:asc">Name: A-Z</option>
-//     <option value="stock:2">Stock: 2 Pcs ++ (Available Only)</option>
-//     <option value="name:desc">Name: Z-A</option>
-//     <option value="upload_at:desc">Newest First</option>
-//     <option value="upload_at:asc">Oldest First</option>
-// </select>
