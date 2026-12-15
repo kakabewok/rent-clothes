@@ -69,7 +69,7 @@ export default function InfoImageGallery({ title, images, baseFilters, emptyMess
                     className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-first"
                 >
                     <ArrowLeft className="h-4 w-4" />
-                    <span>Kembali ke Katalog</span>
+                    <span>Kembali</span>
                 </Link>
                 <h1 className="text-xl font-bold tracking-tight text-slate-900 md:text-2xl">{title}</h1>
             </div>

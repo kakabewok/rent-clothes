@@ -1,36 +1,33 @@
-import { Carousel, CarouselApi, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import { Banner } from '@/types/models';
-import { router } from '@inertiajs/react';
-import Autoplay from 'embla-carousel-autoplay';
-import { useEffect, useState } from 'react';
+import { router, usePage } from '@inertiajs/react';
+import { Check } from 'lucide-react';
 import BannerImage from './banner-image';
 
 const Hero = ({ banners }: { banners: Banner[] }) => {
-    const [api, setApi] = useState<CarouselApi>();
-    const [current, setCurrent] = useState<number>(0);
-    const slides =
-        banners?.flatMap((banner) =>
-            (banner.images ?? []).map((imagePath, idx) => ({
-                key: `${banner.id}-${idx}`,
-                image: imagePath,
-                title: banner.title ?? '',
-                type_id: banner.type_id,
-                created_at: banner.created_at,
-            })),
-        ) ?? [];
+    const { url } = usePage();
+    const cards = (banners ?? []).slice(0, 4);
 
-    const sortedSlides = slides.sort((a, b) => new Date(b.created_at!).getTime() - new Date(a.created_at!).getTime());
+    if (cards.length === 0) {
+        return null;
+    }
 
-    const handleBannerClick = (typeId?: number) => {
-        if (!typeId) return;
+    const queryString = url.includes('?') ? url.split('?')[1] : '';
+    const activeTypeParam = new URLSearchParams(queryString).get('type') ?? '';
+    const activeTypeIds = activeTypeParam
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean);
+
+    const handleBannerClick = (typeId?: number | null) => {
+        if (!typeId || typeof window === 'undefined') return;
 
         const params = new URLSearchParams(window.location.search);
-        const currentType = params.get('type');
+        const typeKey = String(typeId);
 
-        if (currentType === String(typeId)) {
+        if (activeTypeIds.length === 1 && activeTypeIds[0] === typeKey) {
             params.delete('type');
         } else {
-            params.set('type', String(typeId));
+            params.set('type', typeKey);
         }
 
         params.set('page', '1');
@@ -42,54 +39,57 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
         });
     };
 
-    useEffect(() => {
-        if (!api) return;
-        const update = () => setCurrent(api.selectedScrollSnap());
-        update();
-        api.on('select', update);
-        return () => {
-            api.off('select', update);
-        };
-    }, [api]);
-
     return (
-        <div className="relative w-full md:px-4">
-            <Carousel
-                className="w-full bg-white"
-                setApi={setApi}
-                opts={{ loop: true }}
-                plugins={[Autoplay({ delay: 3000, stopOnInteraction: false })]}
-            >
-                <CarouselContent>
-                    {sortedSlides.map((slide) => {
-                        // const isActive = currentType === String(slide.type_id);
-                        return (
-                            <CarouselItem key={slide.key}>
-                                <div className="w-full flex-shrink-0 cursor-pointer" onClick={() => handleBannerClick(slide.type_id)}>
+        <section aria-label="Kategori Pilihan" className="w-full px-4 pt-3 pb-2 md:pt-5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+                {cards.map((banner) => {
+                    const primaryImage = banner.images?.[0];
+                    const label = banner.title?.trim() || banner.type?.name || 'Kategori';
+                    const isActive = Boolean(banner.type_id) && activeTypeIds.includes(String(banner.type_id));
+
+                    return (
+                        <button
+                            key={banner.id}
+                            type="button"
+                            onClick={() => handleBannerClick(banner.type_id)}
+                            aria-pressed={isActive}
+                            className={`group relative cursor-pointer overflow-hidden border-2 bg-slate-100 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A27163] ${
+                                isActive ? 'border-[#A27163] ring-2 ring-[#A27163]/30' : 'border-transparent hover:shadow-md'
+                            }`}
+                        >
+                            <div className="aspect-[4/3] w-full overflow-hidden">
+                                {primaryImage ? (
                                     <BannerImage
-                                        src={`/storage/${slide.image}`}
-                                        alt={slide.title}
-                                        className={`h-[300px] md:h-[400px]`}
+                                        src={`/storage/${primaryImage}`}
+                                        alt={label}
+                                        className="h-full w-full"
+                                        imageClassName="object-cover transition-transform duration-500 group-hover:scale-105"
                                         loading="eager"
                                     />
-                                </div>
-                            </CarouselItem>
-                        );
-                    })}
-                </CarouselContent>
-            </Carousel>
+                                ) : (
+                                    <div className="flex h-full w-full items-center justify-center bg-slate-200 text-xs text-slate-500">
+                                        No Image
+                                    </div>
+                                )}
+                            </div>
 
-            {/* Dot Indicators */}
-            <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 space-x-2">
-                {slides.map((_, index) => (
-                    <button
-                        key={index}
-                        onClick={() => api?.scrollTo(index)}
-                        className={`h-1 w-1 rounded-full transition-all duration-500 md:h-2 md:w-2 ${current === index ? 'bg-white' : 'bg-gray-500'}`}
-                    />
-                ))}
+                            {isActive && (
+                                <span
+                                    aria-label="Kategori terpilih"
+                                    className="absolute top-2 right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#A27163] text-white shadow-sm"
+                                >
+                                    <Check className="h-3.5 w-3.5 stroke-[3]" />
+                                </span>
+                            )}
+
+                            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pt-8 pb-3">
+                                <p className="truncate text-sm font-semibold tracking-wide text-white md:text-base">{label}</p>
+                            </div>
+                        </button>
+                    );
+                })}
             </div>
-        </div>
+        </section>
     );
 };
 

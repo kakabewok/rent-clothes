@@ -2,7 +2,7 @@ import { saveCatalogQuery } from '@/lib/catalog-navigation';
 import { AppSetting } from '@/types/models';
 import { formatWhatsAppNumber } from '@/utils/format';
 import { Link } from '@inertiajs/react';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { CalendarCheck, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import AppLogo from '../front-end/app-logo';
 
@@ -48,27 +48,27 @@ const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProp
                 </div>
 
                 {/* nav: tablet & desktop */}
-                <div className="mx-auto hidden space-x-8 md:flex">
-                    <button
-                        onClick={() => {
-                            setShowScheduleModal(true);
-                        }}
-                        className="cursor-pointer text-sm font-medium text-slate-700 transition-colors duration-300 hover:text-first"
+                <div className="mx-auto hidden items-center md:flex md:space-x-5 lg:space-x-8">
+                    <a
+                        href={`/form`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
                     >
-                        Cek Jadwal
-                    </button>
+                        Order Form
+                    </a>
 
                     <Link
                         href="/cara-pemesanan"
                         onClick={handleInfoNavigation}
-                        className="cursor-pointer text-sm font-medium text-slate-700 transition-colors duration-300 hover:text-first"
+                        className="cursor-pointer text-sm font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Cara Pemesanan
                     </Link>
                     <Link
                         href="/syarat-ketentuan"
                         onClick={handleInfoNavigation}
-                        className="cursor-pointer text-sm font-medium text-slate-700 transition-colors duration-300 hover:text-first"
+                        className="cursor-pointer text-sm font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Syarat & Ketentuan
                     </Link>
@@ -76,21 +76,23 @@ const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProp
                         href={`https://wa.me/${formatWhatsAppNumber(whatsapp_number ?? '628877935678')}?text=${encodeURIComponent(message)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-medium text-slate-700 transition-colors duration-300 hover:text-first"
+                        className="text-sm font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Kontak
                     </a>
                 </div>
 
                 <div className="hidden md:flex">
-                    <a
-                        href={`/form`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-medium text-slate-700 transition-colors duration-300 hover:text-first"
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setShowScheduleModal(true);
+                        }}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#A27163] px-4 py-1.5 text-sm font-semibold whitespace-nowrap text-white shadow-xs transition-all duration-300 hover:bg-[#8d5a4d]"
                     >
-                        <ShoppingBag className="-mt-1 inline-block h-6 w-6" />
-                    </a>
+                        <CalendarCheck className="h-4 w-4" />
+                        <span>Cek Jadwal</span>
+                    </button>
                 </div>
 
                 <div className="ml-auto block md:hidden">
@@ -103,16 +105,16 @@ const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProp
                 className={`transform transition-all duration-300 ease-in-out md:hidden ${isMenuOpen ? 'max-h-96 scale-100 opacity-100' : 'max-h-0 scale-95 opacity-0'
                     } overflow-hidden`}
             >
-                <div className="space-y-1 bg-[#FFFBF4] px-2 py-3 sm:px-3">
-                    <button
-                        onClick={() => {
-                            setShowScheduleModal(true);
-                            setIsMenuOpen(false);
-                        }}
+                <div className="space-y-1.5 bg-[#FFFBF4] px-3 py-3">
+                    <a
+                        href={`/form`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setIsMenuOpen(false)}
                         className="block cursor-pointer px-3 py-2 text-sm font-medium text-slate-600 hover:text-first"
                     >
-                        Cek Jadwal
-                    </button>
+                        Order Form
+                    </a>
 
                     <Link
                         href="/cara-pemesanan"
@@ -136,14 +138,17 @@ const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProp
                     >
                         Kontak
                     </a>
-                    <a
-                        href={`/form`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block cursor-pointer px-3 py-2 text-sm font-medium text-slate-600 hover:text-first"
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setShowScheduleModal(true);
+                            setIsMenuOpen(false);
+                        }}
+                        className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-md bg-[#A27163] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8d5a4d]"
                     >
-                        <ShoppingBag className="-mt-1 inline-block h-5 w-5" />
-                    </a>
+                        <CalendarCheck className="h-4 w-4" />
+                        <span>Cek Jadwal</span>
+                    </button>
                 </div>
             </div>
         </nav>

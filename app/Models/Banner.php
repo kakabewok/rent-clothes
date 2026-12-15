@@ -17,7 +17,8 @@ class Banner extends Model
     protected $fillable = ['title', 'is_active', 'images', 'type_id'];
 
     protected $casts = [
-        'images' => 'array',
+        'images'    => 'array',
+        'is_active' => 'boolean',
     ];
 
     public function type()

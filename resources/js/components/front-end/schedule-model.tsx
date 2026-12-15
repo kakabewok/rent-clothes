@@ -117,7 +117,7 @@ const ScheduleModal = ({ isUnclose, onClose, baseFilters, branchs, redirectPath 
             <div className="relative z-50 mx-2 w-full max-w-md bg-white p-5 shadow-sm md:mx-0" onClick={(e) => e.stopPropagation()}>
                 {/* header */}
                 <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-semibold text-slate-800">Cek Jadwal</h2>
+                    <h2 className="text-xl font-semibold text-slate-800">Cek Jadwal Ketersediaan</h2>
                     {!isUnclose && (
                         <button type="button" onClick={onClose} className="cursor-pointer p-1.5 text-slate-700 hover:text-slate-800">
                             ✕

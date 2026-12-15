@@ -1,19 +1,42 @@
-import { Filter, PaginatedProducts, Product } from '@/types/models';
+import { Banner, Filter, PaginatedProducts, Product, Type } from '@/types/models';
+import { usePage } from '@inertiajs/react';
 import PaginationView from './pagination';
 import ProductCard from './product-card';
 
 interface ProductListProps {
     products: PaginatedProducts;
     baseFilters: Filter;
+    types?: Type[];
+    banners?: Banner[];
 }
 
-const ProductList = ({ products, baseFilters }: ProductListProps) => {
+const ProductList = ({ products, baseFilters, types = [], banners = [] }: ProductListProps) => {
     const { data, meta } = products;
+    const { url } = usePage();
+
+    const queryString = url.includes('?') ? url.split('?')[1] : '';
+    const activeTypeParam = new URLSearchParams(queryString).get('type') ?? '';
+    const activeTypeIds = activeTypeParam
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean);
+
+    const selectedTypeNames = activeTypeIds
+        .map((id) => {
+            const matchedType = types.find((t) => String(t.id) === id);
+            if (matchedType) return matchedType.name;
+            const matchedBanner = banners.find((b) => String(b.type_id) === id);
+            return matchedBanner?.title?.trim() || matchedBanner?.type?.name || null;
+        })
+        .filter((name): name is string => Boolean(name));
 
     return (
         <div className="w-full">
             <div className="mx-auto px-4 py-4 md:px-6 md:py-6">
-                <h2 className="text-2xl font-bold tracking-tight text-slate-900">Your Style Pick</h2>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                    Your Style Pick <br />
+                    {selectedTypeNames.length > 0 && <span className="text-[#A27163]"> {selectedTypeNames.join(', ')}</span>}
+                </h2>
                 <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4 xl:gap-x-8">
                     {data.length > 0 ? (
                         data.map((product: Product) => <ProductCard key={product.id} product={product} baseFilters={baseFilters} />)

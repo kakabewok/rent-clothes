@@ -4,10 +4,11 @@ type BannerImageProps = {
     src: string;
     alt: string;
     className?: string;
+    imageClassName?: string;
     loading?: 'lazy' | 'eager';
 };
 
-const BannerImage: React.FC<BannerImageProps> = ({ src, alt, className, loading = 'lazy' }) => {
+const BannerImage: React.FC<BannerImageProps> = ({ src, alt, className, imageClassName = 'object-contain', loading = 'lazy' }) => {
     const [loaded, setLoaded] = useState<boolean>(false);
 
     return (
@@ -19,7 +20,8 @@ const BannerImage: React.FC<BannerImageProps> = ({ src, alt, className, loading 
                 alt={alt}
                 loading={loading}
                 onLoad={() => setLoaded(true)}
-                className={`h-full w-full object-contain object-center transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+                onError={() => setLoaded(true)}
+                className={`h-full w-full ${imageClassName} object-center transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
                 style={!loaded ? { visibility: 'hidden' } : {}}
             />
         </div>

@@ -7,11 +7,11 @@
 - [x] Verify back-navigation and catalog query/filter state retention.
 
 ## Milestone 2: Navbar, Schedule Modal Header & Category Banner + Filament 
-- [ ] Highlight the **Cek Jadwal** button in the navbar (desktop and mobile menus).
-- [ ] Replace the **Order** icon in the navbar with an **Order Form** button wired to the intended booking destination.
-- [ ] Update the **Cek Jadwal** modal header title to **Cek Jadwal Ketersediaan**.
-- [ ] Create the model/migration (if needed) and **Filament Resource/Page** to manage category banner cards (enforce/handle a maximum of 4 items).
-- [ ] Replace the main slider banner with a layout of up to **4 category banner cards**.
+- [x] Highlight the **Cek Jadwal** button in the navbar (desktop and mobile menus).
+- [x] Replace the **Order** icon in the navbar with an **Order Form** button wired to the intended booking destination.
+- [x] Update the **Cek Jadwal** modal header title to **Cek Jadwal Ketersediaan**.
+- [x] Create the model/migration (if needed) and **Filament Resource/Page** to manage category banner cards (enforce/handle a maximum of 4 items).
+- [x] Replace the main slider banner with a layout of up to **4 category banner cards**.
 
 ## Milestone 3: Multi-Select Filters + Search + A–Z Sort & Catalog Cards 
 - [ ] Implement A–Z sorting, per-filter search inputs, and multi-select checkboxes for **Brand**, **Color**, **Type**, and **Size**.

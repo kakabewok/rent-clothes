@@ -47,7 +47,11 @@ class HomeController extends Controller
         ]);
 
         $products = $this->getProductsByFilters($baseFilters, $extraFilters, $request->boolean('available'));
-        $banners = Banner::where('is_active', true)->get();
+        $banners = Banner::with('type')
+            ->where('is_active', true)
+            ->orderBy('id')
+            ->take(4)
+            ->get();
         $appSetting = AppSetting::first();
         $branchs = Branch::all();
         $showModal = session('showModal', false);

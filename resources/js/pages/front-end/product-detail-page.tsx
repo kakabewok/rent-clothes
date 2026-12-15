@@ -75,7 +75,7 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                         className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-first"
                     >
                         <ArrowLeft className="h-4 w-4" />
-                        <span>Kembali ke Katalog</span>
+                        <span>Kembali</span>
                     </Link>
                 </div>
 
@@ -88,7 +88,7 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                         </p>
                         <Link href={backUrl}>
                             <Button className="cursor-pointer rounded-none bg-[#A27163] px-6 text-white hover:bg-[#976456]">
-                                Kembali ke Katalog
+                                Kembali
                             </Button>
                         </Link>
                     </div>

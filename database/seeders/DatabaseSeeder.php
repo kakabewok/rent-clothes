@@ -34,8 +34,8 @@ class DatabaseSeeder extends Seeder
         $types = Type::factory(5)->create();
         Branch::factory(3)->create();
 
-        // Banner + BannerImage
-        Banner::factory(5)->create();
+        // Category Banners (max 4 default cards)
+        $this->call(CategoryBannerSeeder::class);
 
         $products = Product::factory(10)->create();
 

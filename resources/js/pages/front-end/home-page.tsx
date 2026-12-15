@@ -23,7 +23,7 @@ function HomePage({ branchs, products, banners, appSetting, showModal, baseFilte
             <Hero banners={banners} />
             <ProductFilter baseFilters={baseFilters} brands={brands} colors={colors} types={types} />
             <NoteBox branchs={branchs} />
-            <ProductList products={products} baseFilters={baseFilters} />
+            <ProductList products={products} baseFilters={baseFilters} types={types} banners={banners} />
         </FrontEndLayout>
     );
 }

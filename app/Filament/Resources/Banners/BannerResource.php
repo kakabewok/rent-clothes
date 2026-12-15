@@ -23,7 +23,16 @@ class BannerResource extends Resource
 
     protected static string | UnitEnum | null $navigationGroup = 'Master Data';
 
-    protected static ?string $pluralModelLabel = 'Banner';
+    protected static ?string $navigationLabel = 'Category Banners';
+
+    protected static ?string $modelLabel = 'Category Banner';
+
+    protected static ?string $pluralModelLabel = 'Category Banners';
+
+    public static function canCreate(): bool
+    {
+        return parent::canCreate() && Banner::count() < 4;
+    }
 
     public static function form(Schema $schema): Schema
     {

@@ -18,16 +18,16 @@ class BannersTable
         return $table
             ->columns([
                 ImageColumn::make('images')
-                    ->label('Banners ')
+                    ->label('Card Image')
                     ->disk('public')
-                    ->getStateUsing(fn($record) => collect($record->images)->take(5)->toArray())
-                    ->circular()
-                    ->imageSize(110)
-                    ->stacked()
-                    ->ring(2),
-                TextColumn::make('title'),
+                    ->getStateUsing(fn($record) => collect($record->images)->take(1)->toArray())
+                    ->imageSize(80),
+                TextColumn::make('title')
+                    ->label('Card Title')
+                    ->placeholder('—'),
                 TextColumn::make('type.name')
-                    ->label('Product Type'),
+                    ->label('Product Type')
+                    ->badge(),
                 TextColumn::make('is_active')
                     ->label('Status')
                     ->badge()
