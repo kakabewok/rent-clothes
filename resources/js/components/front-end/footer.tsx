@@ -70,9 +70,9 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
                                     Syarat & Ketentuan
                                 </Link>
                             </li>
-                            <li>
+                            {/* <li>
                                 <InstallPwaButton />
-                            </li>
+                            </li> */}
                             <li>
                                 <a
                                     href={`/form`}
