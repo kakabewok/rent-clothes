@@ -4,7 +4,7 @@ import { formatWhatsAppNumber } from '@/utils/format';
 import { Link } from '@inertiajs/react';
 import { Instagram, Mail, MapPin, MessageCircle, ShoppingBag } from 'lucide-react';
 import AppLogo from './app-logo';
-import InstallPwaButton from './install-pwa-button';
+// import InstallPwaButton from './install-pwa-button';
 
 interface FooterProps {
     setting: AppSetting;
@@ -23,7 +23,7 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
 
     return (
         <footer className="mt-24 bg-white py-4 text-slate-700">
-            <div className="container mx-auto px-4 md:px-8">
+            <div className="mx-auto w-full px-4 md:px-12 lg:px-16 border border-red-500">
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
                     {/* general info */}
                     <div className="">

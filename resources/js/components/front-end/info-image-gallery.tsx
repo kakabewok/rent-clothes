@@ -62,7 +62,7 @@ export default function InfoImageGallery({ title, images, baseFilters, emptyMess
     }, [previewImage]);
 
     return (
-        <div className="mx-auto w-full max-w-4xl px-4 py-6 md:px-6 md:py-10">
+        <div className="mx-auto w-full max-w-5xl px-4 py-6 md:px-12 md:py-10 lg:px-16">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                 <Link
                     href={backUrl}

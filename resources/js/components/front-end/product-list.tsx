@@ -32,7 +32,7 @@ const ProductList = ({ products, baseFilters, types = [], banners = [] }: Produc
 
     return (
         <div className="w-full">
-            <div className="mx-auto px-4 py-4 md:px-6 md:py-6">
+            <div className="mx-auto px-4 py-4 md:px-12 md:py-6 lg:px-16">
                 <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                     Your Style Pick <br />
                     {selectedTypeNames.length > 0 && <span className="text-[#A27163] text-base md:text-xl"> {selectedTypeNames.join(', ')}</span>}

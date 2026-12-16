@@ -40,7 +40,7 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
     };
 
     return (
-        <section aria-label="Kategori Pilihan" className="w-full px-4 pt-3 pb-2 md:pt-5">
+        <section aria-label="Kategori Pilihan" className="w-full px-4 pt-3 pb-2 md:px-12 md:pt-5 lg:px-16">
             <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
                 {cards.map((banner) => {
                     const primaryImage = banner.images?.[0];

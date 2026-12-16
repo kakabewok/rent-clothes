@@ -21,6 +21,6 @@
 - [x] Remove the *"showing 25 to 48 of 231 result"* text below product pagination.
 
 ## Milestone 4: Desktop Fit Layout, Typography & Final QA 
-- [ ] Tune container max-widths/grids so desktop screens fit cleanly with balanced side margins.
-- [ ] Increase requested font sizes, including product descriptions on the product detail page.
-- [ ] Run end-to-end QA on desktop and mobile viewports, check console/network errors, and prepare staging/deployment.
+- [x] Tune container max-widths/grids so desktop screens fit cleanly with balanced side margins.
+- [x] Increase requested font sizes, including product descriptions on the product detail page.
+- [x] Run end-to-end QA on desktop and mobile viewports, check console/network errors, and prepare staging/deployment.

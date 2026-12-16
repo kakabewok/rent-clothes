@@ -239,13 +239,12 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
 
     return (
         <div className="mt-10 flex items-center justify-center bg-[#FFFBF4] py-10">
-            <div className="w-full px-5 md:max-w-2xl md:px-3">
+            <div className="w-full px-5 md:max-w-2xl lg:max-w-3xl md:px-3">
                 {/* control button */}
                 <div className={`flex items-center justify-center gap-2`}>
                     <div
-                        className={`${
-                            isAvailActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
-                        } cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d]`}
+                        className={`${isAvailActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
+                            } cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d]`}
                     >
                         <div className="flex items-center justify-center gap-2 text-sm">
                             <input
@@ -264,9 +263,8 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                     <button
                         type="button"
                         onClick={() => setShowFilter((prev) => !prev)}
-                        className={`cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d] ${
-                            isFilterActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
-                        }`}
+                        className={`cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d] ${isFilterActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
+                            }`}
                     >
                         <span className="flex items-center justify-center gap-1 text-sm">
                             <Filter size={13} />
@@ -277,9 +275,8 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                     <button
                         type="button"
                         onClick={() => setShowSearch((prev) => !prev)}
-                        className={`${
-                            isSearchActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
-                        } cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d]`}
+                        className={`${isSearchActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
+                            } cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d]`}
                     >
                         <span className="flex items-center justify-center gap-1 text-sm">
                             <Search size={13} />
@@ -342,9 +339,8 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
 
                 {/* Filter panel */}
                 <div
-                    className={`grid grid-cols-2 gap-2 overflow-hidden transition-all duration-500 md:grid-cols-3 ${
-                        showFilter ? 'my-4 max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-                    }`}
+                    className={`grid grid-cols-2 gap-2 overflow-hidden transition-all duration-500 md:grid-cols-3 ${showFilter ? 'my-4 max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+                        }`}
                 >
                     {/* price mobile */}
                     <Input

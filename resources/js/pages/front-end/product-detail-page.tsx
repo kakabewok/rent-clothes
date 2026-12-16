@@ -68,7 +68,7 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
         <FrontEndLayout appSetting={appSetting} branchs={branchs} baseFilters={baseFilters}>
             <Head title={product ? product.name : 'Produk Tidak Ditemukan'} />
 
-            <div className="mx-auto w-full px-4 py-6 md:px-6 md:py-8">
+            <div className="mx-auto w-full px-4 py-6 md:px-12 md:py-8 lg:px-16">
                 <div className="mb-6 border-b border-slate-200 pb-4">
                     <Link
                         href={backUrl}
