@@ -238,7 +238,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
     const isSearchActive = !!(extraFilters?.search && extraFilters.search.trim() !== '');
 
     return (
-        <div className="mt-10 flex items-center justify-center bg-[#FFFBF4] py-10">
+        <div className="mt-5 md:mt-10 flex items-center justify-center bg-[#FFFBF4] py-5 md:py-10">
             <div className="w-full px-5 md:max-w-2xl lg:max-w-3xl md:px-3">
                 {/* control button */}
                 <div className={`flex items-center justify-center gap-2`}>

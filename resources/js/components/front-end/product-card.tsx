@@ -19,17 +19,17 @@ const ProductCard = ({ product, baseFilters }: ProductProps) => {
         ribbon === 'Promo' ? 'bg-rose-600' : ribbon === 'New arrival' ? 'bg-emerald-500' : 'bg-emerald-500';
 
     return (
-        <div key={product.id} className="group relative">
+        <div key={product.id} className="group relative border border-gray-100 shadow-xs rounded-sm">
             <Link href={detailUrl} onClick={() => saveCatalogQuery()} className="block cursor-pointer">
                 {/* Ribbon badge */}
                 {ribbon && !product.is_out_of_stock && (
-                    <div className={`absolute top-0 left-0 z-10 rounded-br-xs px-2 py-0.5 shadow-sm ${ribbonColorClass}`}>
-                        <p className="text-[11px] font-semibold tracking-wide text-white md:text-sm">{ribbon}</p>
+                    <div className={`absolute top-2 left-2 z-10 rounded-lg px-2 py-0.5 shadow-xs ${ribbonColorClass}`}>
+                        <p className="text-[11px] font-semibold tracking-wide text-white lg:text-sm">{ribbon}</p>
                     </div>
                 )}
 
                 {/* Product image */}
-                <div className="relative overflow-hidden">
+                <div className="relative overflow-hidden rounded-t-sm">
                     {/* Skeleton loading */}
                     {!isImageLoaded && <div className="absolute inset-0 animate-pulse bg-gray-400" />}
 

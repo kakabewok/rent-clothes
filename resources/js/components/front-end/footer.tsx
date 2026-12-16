@@ -22,7 +22,8 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
     };
 
     return (
-        <footer className="mt-24 bg-white py-4 text-slate-700">
+        <footer className="mt-10 bg-white py-4 text-slate-700">
+            <hr className="mb-7 mx-6 md:mx-10 border-t border-slate-200" />
             <div className="mx-auto w-full px-4 md:px-12 lg:px-16">
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
                     {/* general info */}

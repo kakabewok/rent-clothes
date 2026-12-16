@@ -31,16 +31,17 @@ const ProductCardContent = ({ product }: { product: Product }) => {
     }
 
     return (
-        <div className="mt-2 flex justify-between px-0 lg:px-1">
+        // <div className="mt-2 flex justify-between px-0 lg:px-1"></div>
+        <div className="mt-0 flex justify-between p-1.5 lg:px-4 lg:pb-3">
             {/* left */}
             <div className="min-w-0 flex-1">
                 <h2 className="line-clamp-1 text-md font-semibold text-slate-700 lg:line-clamp-2 lg:text-lg">
                     {productName}
                 </h2>
 
-                <h3 className="mb-1 truncate text-xs md:text-sm text-slate-400 lg:mb-1.5">By {brand?.name}</h3>
+                <h3 className="mb-1 truncate text-xs lg:text-sm text-slate-400 lg:mb-1.5">By {brand?.name}</h3>
 
-                <p className="text-[13px] font-semibold text-slate-700 lg:text-[16px]">
+                <p className="text-[12px] md:text-[13px] font-semibold text-slate-700 lg:text-[16px]">
                     {formatRupiah(price_detail?.price_after_discount)}
                     {rent_periode === 1 ? '/1 day' : `/1-${rent_periode} days`}
                 </p>
@@ -61,20 +62,20 @@ const ProductCardContent = ({ product }: { product: Product }) => {
                             </span>
                         ))}
                         {types.length > 2 && (
-                            <span className="rounded bg-green-50 px-1.5 py-0.5 text-xs font-medium text-green-700 md:text-sm">+{types.length - 2}</span>
+                            <span className="rounded bg-green-50 px-1.5 py-0.5 text-xs font-medium text-green-700 lg:text-[13.5px]">+{types.length - 2}</span>
                         )}
                     </div>
                 )}
             </div>
 
             {/* right - sizes */}
-            <div className="flex h-fit w-fit flex-col items-end">
+            {/* <div className="flex h-fit w-fit flex-col items-end">
                 <div className="flex flex-col flex-wrap items-end gap-1">
                     {(() => {
                         return renderSizes(product.sizes || []);
                     })()}
                 </div>
-            </div>
+            </div> */}
         </div>
     );
 };

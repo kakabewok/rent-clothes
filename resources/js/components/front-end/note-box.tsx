@@ -23,7 +23,7 @@ const NoteBox = ({ branchs }: { branchs: Branch[] }) => {
 
     return (
         <div className="my-9 flex w-full justify-center px-8 md:px-12 lg:px-16">
-            <div className="relative inline-block w-full max-w-sm md:max-w-md lg:max-w-xl">
+            <div className="relative inline-block w-full max-w-sm md:max-w-md lg:max-w-7xl">
                 {/* shadow effect */}
                 <div className="absolute top-1 left-1 h-full w-full rounded-xl bg-[#D8CFBC] md:top-2 md:left-2 md:rounded-2xl"></div>
 
