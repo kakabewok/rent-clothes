@@ -13,7 +13,7 @@ interface FooterProps {
 
 const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
     const { address, description, instagram, app_name, whatsapp_number, email } = setting;
-    const message = 'Hai Kak! Aku mau sewa dress. Boleh dibantu proses selanjutnya? Terima kasih.';
+    const message = 'Hai Kak! Aku mau sewa dress. Boleh dibantu proses selanjutnya? Terima kasih';
 
     const handleInfoNavigation = () => {
         if (typeof window !== 'undefined' && window.location.pathname === '/') {
