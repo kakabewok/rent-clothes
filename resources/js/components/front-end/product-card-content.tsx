@@ -40,15 +40,15 @@ const ProductCardContent = ({ product }: { product: Product }) => {
 
                 <h3 className="mb-1 truncate text-xs md:text-sm text-slate-400 lg:mb-1.5">By {brand?.name}</h3>
 
-                <p className="text-sm font-semibold text-slate-700 lg:text-[16px]">
+                <p className="text-[13px] font-semibold text-slate-700 lg:text-[16px]">
                     {formatRupiah(price_detail?.price_after_discount)}
                     {rent_periode === 1 ? '/1 day' : `/1-${rent_periode} days`}
                 </p>
 
                 {price_detail?.discount !== undefined && price_detail.discount > 0 && (
                     <p>
-                        <span className="animate-pulse text-sm text-slate-400 line-through lg:text-md">{formatRupiah(price_detail?.rent_price)}</span>
-                        <span className="ml-2 animate-pulse text-sm font-bold text-red-400 lg:text-md">-{price_detail?.discount}%</span>
+                        <span className="animate-pulse text-[13px] text-slate-400 line-through lg:text-md">{formatRupiah(price_detail?.rent_price)}</span>
+                        <span className="ml-2 animate-pulse text-[13px] font-bold text-red-400 lg:text-md">-{price_detail?.discount}%</span>
                     </p>
                 )}
 
