@@ -35,7 +35,7 @@ const ProductList = ({ products, baseFilters, types = [], banners = [] }: Produc
             <div className="mx-auto px-4 py-4 md:px-6 md:py-6">
                 <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                     Your Style Pick <br />
-                    {selectedTypeNames.length > 0 && <span className="text-[#A27163]"> {selectedTypeNames.join(', ')}</span>}
+                    {selectedTypeNames.length > 0 && <span className="text-[#A27163] text-base md:text-xl"> {selectedTypeNames.join(', ')}</span>}
                 </h2>
                 <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4 xl:gap-x-8">
                     {data.length > 0 ? (

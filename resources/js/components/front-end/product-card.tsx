@@ -16,7 +16,7 @@ const ProductCard = ({ product, baseFilters }: ProductProps) => {
     const detailUrl = buildProductDetailUrl(product.code || String(product.id), baseFilters);
 
     const ribbonColorClass =
-        ribbon === 'Promo' ? 'bg-rose-600' : ribbon === 'New arrival' ? 'bg-teal-400' : 'bg-teal-500';
+        ribbon === 'Promo' ? 'bg-rose-600' : ribbon === 'New arrival' ? 'bg-emerald-500' : 'bg-emerald-500';
 
     return (
         <div key={product.id} className="group relative">

@@ -41,22 +41,22 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 {/* Header info */}
                 <div className="mb-1 md:mt-0 md:mb-0">
                     <h2 className="mb-1 text-lg font-semibold text-slate-700 md:mb-2 md:text-xl">{productName}</h2>
-                    <p className="mb-1 text-xs text-slate-500 md:text-sm">by {brand?.name}</p>
-                    <p className="mb-1 text-xs text-slate-500 md:text-sm">code {code}</p>
+                    <p className="mb-1 text-sm text-slate-500 md:text-sm">by {brand?.name}</p>
+                    <p className="mb-1 text-sm text-slate-500 md:text-sm">code {code}</p>
                     <hr className="my-2 border-t border-slate-200" />
                     <div className="mt-0 flex items-center gap-2">
                         {price_detail?.discount ? (
                             <>
-                                <span className="md:text-md text-sm font-semibold text-slate-700">
+                                <span className="md:text-lg text-sm font-semibold text-slate-700">
                                     {formatRupiah(price_detail?.price_after_discount ?? 0)}
                                 </span>
-                                <span className="animate-pulse text-xs text-slate-300 line-through">{formatRupiah(price_detail?.rent_price)}</span>
-                                <span className="ml-2 animate-pulse bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
+                                <span className="animate-pulse text-sm text-slate-400 line-through">{formatRupiah(price_detail?.rent_price)}</span>
+                                <span className="ml-2 animate-pulse bg-red-600 px-2 py-0.5 text-sm font-bold text-white">
                                     -{price_detail?.discount}%
                                 </span>
                             </>
                         ) : (
-                            <span className="md:text-md text-sm font-semibold text-slate-700">{formatRupiah(price_detail?.rent_price)}</span>
+                            <span className="md:text-lg text-sm font-semibold text-slate-700">{formatRupiah(price_detail?.rent_price)}</span>
                         )}
                     </div>
                     <hr className="my-2 border-t border-slate-200" />
@@ -68,11 +68,11 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 <div className="border-b border-slate-200 pt-2 pb-4">
                     {product.stock_breakdown && product.stock_breakdown.length > 0 ? (
                         <>
-                            <h4 className="text-sm font-semibold text-slate-700">
+                            <h4 className="text-md font-semibold text-slate-700">
                                 <span>Stok Tersedia</span>
                             </h4>
 
-                            <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
+                            <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                                 {product.stock_breakdown.map((item) => (
                                     <React.Fragment key={item.size}>
                                         <span className="text-slate-500">{item.size}</span>
@@ -87,12 +87,12 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 </div>
 
                 {/* desc */}
-                <h2 className="mt-4 text-sm font-semibold text-slate-700">Deskripsi</h2>
-                <div className="prose mt-2 max-w-none text-xs text-slate-500" dangerouslySetInnerHTML={{ __html: description ?? '' }} />
+                <h2 className="mt-4 text-md font-semibold text-slate-700">Deskripsi</h2>
+                <div className="prose mt-2 max-w-none text-sm text-slate-500" dangerouslySetInnerHTML={{ __html: description ?? '' }} />
 
                 {/* additional desc */}
                 <div className="mt-3 border-b border-slate-200 pb-3">
-                    <table className="text-xs text-slate-500">
+                    <table className="text-sm text-slate-500">
                         <tbody>
                             {types && types.length > 0 && (
                                 <tr>
@@ -120,10 +120,10 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                                     {color?.hex_code ? (
                                         <div className="flex items-center gap-1 py-1">
                                             <span className="inline-block h-4 w-4 rounded-full" style={{ backgroundColor: color.hex_code }}></span>
-                                            <span className="text-xs text-slate-500">{color.name}</span>
+                                            <span className="text-sm text-slate-500">{color.name}</span>
                                         </div>
                                     ) : (
-                                        <span className="text-xs text-slate-500">{color?.name}</span>
+                                        <span className="text-sm text-slate-500">{color?.name}</span>
                                     )}
                                 </td>
                             </tr>
@@ -133,8 +133,8 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
 
                 {/* additional info */}
                 <div className="mt-3">
-                    <h2 className="mb-1 text-sm font-semibold text-slate-700">Informasi Tambahan</h2>
-                    <table className="text-xs text-slate-500">
+                    <h2 className="mb-1 text-md font-semibold text-slate-700">Informasi Tambahan</h2>
+                    <table className="text-sm text-slate-500">
                         <tbody>
                             <tr>
                                 <td className="pr-2">Deposit</td>
@@ -174,7 +174,7 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 </a>
             </div> */}
 
-            <div className="flex w-full flex-col gap-2 pt-3 md:flex-row">
+            <div className="flex w-full flex-col gap-2 pt-10 md:flex-row">
                 <a
                     href={
                         product.stock_breakdown && product.stock_breakdown.length > 0
@@ -186,11 +186,10 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                     className={`w-full ${product.stock_breakdown && product.stock_breakdown.length > 0 ? 'md:w-1/2' : ''}`}
                 >
                     <Button
-                        className={`w-full cursor-pointer rounded-none transition-all duration-500 ${
-                            product.stock_breakdown && product.stock_breakdown.length > 0
-                                ? 'bg-[#565449] text-white hover:bg-[#565449]'
-                                : 'cursor-not-allowed bg-slate-300 text-slate-500 hover:bg-slate-200'
-                        }`}
+                        className={`w-full cursor-pointer rounded-sm transition-all duration-500 ${product.stock_breakdown && product.stock_breakdown.length > 0
+                            ? 'bg-[#565449] text-white hover:bg-[#565449]'
+                            : 'cursor-not-allowed bg-slate-300 text-slate-500 hover:bg-slate-200'
+                            }`}
                     >
                         <MessageCircle className="h-6 w-6" />
                         {product.stock_breakdown && product.stock_breakdown.length > 0 ? 'Chat Admin' : 'Out of Stock'}
@@ -199,7 +198,7 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 {product.stock_breakdown && product.stock_breakdown.length > 0 && (
                     <a href="/form" target="_blank" rel="noopener noreferrer" className="w-full md:w-1/2">
                         <Button
-                            className={`w-full cursor-pointer rounded-none bg-[#A27163] text-white transition-all duration-300 hover:bg-[#976456]`}
+                            className={`w-full cursor-pointer rounded-sm bg-[#A27163] text-white transition-all duration-300 hover:bg-[#976456]`}
                         >
                             <ShoppingCart className="h-6 w-6" />
                             Rent Now
