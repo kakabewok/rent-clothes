@@ -47,7 +47,7 @@ export default function FrontEndLayout({
     }, [baseFilters]);
 
     return (
-        <div className="w-full bg-gray-50">
+        <div className="w-full bg-gray-50 [color-scheme:light]">
             <Toaster position="top-center" />
             {/* <div className="relative mx-auto flex min-h-screen max-w-screen-xl flex-col bg-white"></div> // before
             <div className="relative mx-auto flex min-h-screen w-full max-w-screen-2xl flex-col bg-white"></div> // after */}

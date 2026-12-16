@@ -90,15 +90,17 @@ export default function FilterWithChip<T extends string | number>({
                         type="button"
                         variant="outline"
                         className={`${
-                            value && value.length > 0 ? 'border-2 !border-[#A27163]' : 'border-2 border-white'
-                        } w-full cursor-pointer items-center justify-start overflow-x-auto rounded-none !bg-white px-2 text-sm whitespace-nowrap text-slate-800 shadow-none [scrollbar-width:none] hover:text-slate-800 md:mx-0 [&::-webkit-scrollbar]:hidden`}
+                            value && value.length > 0
+                                ? 'border-2 !border-[#A27163] dark:!border-[#A27163]'
+                                : 'border-2 !border-white dark:!border-white'
+                        } w-full cursor-pointer items-center justify-start overflow-x-auto rounded-none !bg-white px-2 text-sm font-normal whitespace-nowrap text-slate-800 shadow-none [scrollbar-width:none] hover:!bg-white hover:text-slate-800 dark:!bg-white dark:text-slate-800 dark:hover:!bg-white dark:hover:text-slate-800 md:mx-0 [&::-webkit-scrollbar]:hidden`}
                     >
                         <span>{buttonText}</span>
                     </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-[320px] !rounded-none md:max-w-[380px]">
-                    <DialogHeader>
-                        <DialogTitle>Choose {label}</DialogTitle>
+                <DialogContent className="max-w-[340px] !rounded-sm border border-[#E5DDD3] bg-white p-5 text-slate-800 shadow-xl [color-scheme:light] md:max-w-[400px] dark:border-[#E5DDD3] dark:bg-white dark:text-slate-800">
+                    <DialogHeader className="border-b border-slate-100 pb-3 text-left">
+                        <DialogTitle className="text-base font-semibold text-slate-800">Choose {label}</DialogTitle>
                     </DialogHeader>
 
                     <div className="relative">
@@ -108,7 +110,7 @@ export default function FilterWithChip<T extends string | number>({
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder={searchPlaceholder}
-                            className="rounded-none pr-8 pl-8 text-sm focus-visible:ring-[#A27163]"
+                            className="h-9 rounded-sm border border-slate-300 bg-white pr-8 pl-8 text-sm text-slate-800 shadow-none placeholder:text-slate-400 focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:border-slate-300 dark:bg-white dark:text-slate-800"
                         />
                         {searchQuery && (
                             <button
@@ -122,48 +124,67 @@ export default function FilterWithChip<T extends string | number>({
                         )}
                     </div>
 
-                    <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
+                    <div className="max-h-60 space-y-1 overflow-y-auto rounded-sm border border-slate-100 bg-[#FFFBF4]/50 p-1.5">
                         {filteredOptions.length > 0 ? (
-                            filteredOptions.map((opt) => (
-                                <label
-                                    key={String(opt.id)}
-                                    className="flex cursor-pointer items-center gap-2.5 rounded px-1 py-1 text-sm text-slate-700 hover:bg-slate-50"
-                                >
-                                    <Checkbox checked={tempValue.includes(opt.id)} onCheckedChange={() => toggleOption(opt.id)} />
-                                    {opt.hex_code && (
-                                        <span
-                                            className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-slate-300"
-                                            style={{ backgroundColor: opt.hex_code }}
+                            filteredOptions.map((opt) => {
+                                const isChecked = tempValue.includes(opt.id);
+
+                                return (
+                                    <label
+                                        key={String(opt.id)}
+                                        className={`flex cursor-pointer items-center gap-2.5 rounded-sm px-2.5 py-2 text-sm transition-colors ${
+                                            isChecked ? 'bg-[#FFFBF4] font-medium text-slate-900' : 'text-slate-700 hover:bg-white'
+                                        }`}
+                                    >
+                                        <Checkbox
+                                            checked={isChecked}
+                                            onCheckedChange={() => toggleOption(opt.id)}
+                                            className="border-slate-300 bg-white data-[state=checked]:border-[#A27163] data-[state=checked]:bg-[#A27163] data-[state=checked]:text-white dark:border-slate-300 dark:bg-white dark:data-[state=checked]:border-[#A27163] dark:data-[state=checked]:bg-[#A27163]"
                                         />
-                                    )}
-                                    <span className="truncate">{opt.name}</span>
-                                </label>
-                            ))
+                                        {opt.hex_code && (
+                                            <span
+                                                className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-slate-300"
+                                                style={{ backgroundColor: opt.hex_code }}
+                                            />
+                                        )}
+                                        <span className="truncate">{opt.name}</span>
+                                    </label>
+                                );
+                            })
                         ) : (
-                            <p className="py-4 text-center text-xs text-slate-500">Tidak ada pilihan yang cocok.</p>
+                            <p className="py-6 text-center text-xs text-slate-500">Tidak ada pilihan yang cocok.</p>
                         )}
                     </div>
 
-                    <div className="mt-1 flex items-center justify-between gap-2">
+                    <div className="mt-1 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                         <Button
                             type="button"
                             variant="ghost"
                             size="sm"
                             onClick={() => setTempValue([])}
                             disabled={tempValue.length === 0}
-                            className="rounded-none px-2 text-xs text-slate-500 hover:text-slate-800"
+                            className="cursor-pointer rounded-sm px-2.5 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-40 dark:text-slate-500 dark:hover:bg-slate-100 dark:hover:text-slate-800"
                         >
                             Clear ({tempValue.length})
                         </Button>
 
                         <div className="flex gap-2">
                             <DialogClose asChild>
-                                <Button type="button" variant="secondary" onClick={() => setTempValue(value)} className="rounded-none">
+                                <Button
+                                    type="button"
+                                    variant="secondary"
+                                    onClick={() => setTempValue(value)}
+                                    className="cursor-pointer rounded-sm border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-300 dark:bg-white dark:text-slate-700 dark:hover:bg-slate-100"
+                                >
                                     Cancel
                                 </Button>
                             </DialogClose>
                             <DialogClose asChild>
-                                <Button type="button" onClick={applyFilter} className="rounded-none bg-[#A27163] text-white hover:bg-[#8d5a4d]">
+                                <Button
+                                    type="button"
+                                    onClick={applyFilter}
+                                    className="cursor-pointer rounded-sm bg-[#A27163] text-white hover:bg-[#8d5a4d] dark:bg-[#A27163] dark:hover:bg-[#8d5a4d]"
+                                >
                                     Done
                                 </Button>
                             </DialogClose>
