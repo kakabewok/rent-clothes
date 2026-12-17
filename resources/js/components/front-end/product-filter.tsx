@@ -384,7 +384,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                                     value={extraFilters?.minPrice != null ? Math.max(extraFilters.minPrice, 0) : ''}
                                     onChange={(e) => handlePriceChange(e, 'minPrice')}
                                     className={`${extraFilters?.minPrice || extraFilters?.minPrice == 0 ? 'border-[#A27163]' : 'border-[#E6D9CE]'
-                                        } h-10 w-full rounded-xl border bg-white px-2 lg:px-3 text-sm text-[#2E2522] shadow-none [color-scheme:light] transition-colors placeholder:text-[#9A8E86] focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:bg-white dark:text-[#2E2522] lg:placeholder:text-sm placeholder:text-[13px]`}
+                                        } h-10 w-full rounded-xl border bg-white px-2 lg:px-3 text-[13px] text-[#2E2522] shadow-none [color-scheme:light] transition-colors placeholder:text-[#9A8E86] focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:bg-white dark:text-[#2E2522] lg:placeholder:text-sm placeholder:text-[13px]`}
                                 />
 
                                 <Input
@@ -393,7 +393,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                                     value={extraFilters?.maxPrice != null ? Math.max(extraFilters.maxPrice, 0) : ''}
                                     onChange={(e) => handlePriceChange(e, 'maxPrice')}
                                     className={`${extraFilters?.maxPrice || extraFilters?.maxPrice == 0 ? 'border-[#A27163]' : 'border-[#E6D9CE]'
-                                        } h-10 w-full rounded-xl border bg-white px-2 lg:px-3 text-sm text-[#2E2522] shadow-none [color-scheme:light] transition-colors placeholder:text-[#9A8E86] focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:bg-white dark:text-[#2E2522] lg:placeholder:text-sm placeholder:text-[13px]`}
+                                        } h-10 w-full rounded-xl border bg-white px-2 lg:px-3 text-[13px] text-[#2E2522] shadow-none [color-scheme:light] transition-colors placeholder:text-[#9A8E86] focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:bg-white dark:text-[#2E2522] lg:placeholder:text-sm placeholder:text-[13px]`}
                                 />
                             </div>
 
@@ -445,7 +445,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                                     });
                                 }}
                                 className={`${extraFilters?.sortBy ? 'border-[#A27163]' : 'border-[#E6D9CE]'
-                                    } scrollbar-hide col-span-2 h-10 w-full cursor-pointer overflow-x-auto rounded-xl border bg-white px-3 text-sm text-[#2E2522] shadow-none [color-scheme:light] transition-colors focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none md:col-span-1`}
+                                    } scrollbar-hide col-span-2 h-10 w-full cursor-pointer overflow-x-auto rounded-xl border bg-white px-3 text-[13px] text-[#2E2522] shadow-none [color-scheme:light] transition-colors focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none md:col-span-1`}
                             >
                                 <option value="">Sort By</option>
                                 <option value="price_after_discount:asc">Price: Low-High</option>

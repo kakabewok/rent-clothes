@@ -92,14 +92,14 @@ export default function FilterWithChip<T extends string | number>({
                         className={`${value && value.length > 0
                             ? '!border-[#A27163] dark:!border-[#A27163]'
                             : '!border-[#E6D9CE] dark:!border-[#E6D9CE]'
-                            } font-dm-sans h-10 w-full cursor-pointer items-center justify-start overflow-x-auto rounded-xl border !bg-white px-3 text-sm font-normal whitespace-nowrap text-[#2E2522] shadow-none [scrollbar-width:none] hover:!bg-white hover:text-[#2E2522] dark:!bg-white dark:text-[#2E2522] dark:hover:!bg-white dark:hover:text-[#2E2522] [&::-webkit-scrollbar]:hidden`}
+                            } font-dm-sans h-10 w-full cursor-pointer items-center justify-start overflow-x-auto rounded-xl border !bg-white px-3 text-sm font-normal whitespace-nowrap text-[#2E2522] shadow-none [scrollbar-width:none] hover:!bg-white hover:text-[#2E2522] dark:!bg-white dark:text-[#2E2522] dark:hover:!bg-white dark:hover:text-[#2E2522] [&::-webkit-scrollbar]:hidden text-[13px]`}
                     >
                         <span>{buttonText}</span>
                     </Button>
                 </DialogTrigger>
                 <DialogContent className="font-dm-sans max-w-[340px] !rounded-2xl border border-[#E5DDD3] bg-[#FDFBF9] p-5 text-[#2E2522] shadow-xl [color-scheme:light] md:max-w-[400px] dark:border-[#E5DDD3] dark:bg-[#FDFBF9] dark:text-[#2E2522]">
                     <DialogHeader className="border-b border-[#EFE7DF] pb-3 text-left">
-                        <DialogTitle className="font-display text-xl font-medium text-[#2E2522]">Choose {label}</DialogTitle>
+                        <DialogTitle className="font-display text-lg md:text-xl font-medium text-[#2E2522]">Choose {label}</DialogTitle>
                     </DialogHeader>
 
                     <div className="relative">
