@@ -30,3 +30,13 @@
 - [x] Apply **Cormorant Garamond** across the global/base font stack while refining font pairing rules as requested.
 - [x] Update **Product Card** typography: use **Cormorant Garamond** for headings and product titles, and **DM Sans** for body text.
 - [x] Verify touch swipe responsiveness, arrow controls, and font rendering/legibility across desktop and mobile viewports.
+
+## Milestone 6: Reference Screenshot Visual Redesign (Responsive)
+> **Agent Instruction:** Inspect every reference image in `docs/ref/` listed below before editing code. Focus on visual design alignment (layout, hierarchy, spacing, borders, colors, and component styling) while keeping existing working functionality intact, and ensure every component is fully responsive across desktop and mobile viewports.
+
+- [x] **Redesign Filter Box (`docs/ref/new-filter-box.png`):** Inspect the screenshot and update the filter box visual design (layout, spacing, borders/radius, search input, checkbox styling, and A–Z filter groups) while preserving existing multi-select and filtering behavior and ensuring responsive behavior across screen sizes.
+- [x] **Redesign Note Box (`docs/ref/new-note-box.png`):** Inspect the screenshot and update the note box visual styling, hierarchy, and spacing for desktop/non-mobile views without breaking existing content or functionality.
+- [x] **Redesign Note Box — Mobile Version (`docs/ref/new-note-box-mobile-ver.png`):** Inspect the mobile screenshot and adjust the note box layout, spacing, and typography specifically for mobile viewports so it stays responsive and cleanly aligned with the mobile reference.
+- [x] **Redesign Pop-Up Cek Jadwal (`docs/ref/new-pop-up-cek-jadwal.png`):** Inspect the screenshot and update the **Cek Jadwal Ketersediaan** pop-up/modal design (layout, spacing, header/controls, and visual polish) while maintaining responsive viewport fit and existing schedule-checking behavior.
+- [x] **Redesign Form Order (`docs/ref/new-form-order.png`):** Inspect the screenshot and update the order form visual design (field layout, spacing, labels, buttons, and container styling) while keeping form submission/validation intact and responsive on desktop and mobile.
+- [x] **Responsive & Visual Parity QA:** Compare all five updated components side-by-side against their `docs/ref/*.png` screenshots across desktop and mobile widths, checking for overflow, alignment drift, or regressions in existing features.

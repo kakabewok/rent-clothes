@@ -1,6 +1,7 @@
 import { Branch, Filter } from '@/types/models';
 import { addDays, format, isValid, parse, subDays } from 'date-fns';
 import { id } from 'date-fns/locale';
+import { CalendarDays, MapPin } from 'lucide-react';
 
 const NoteBox = ({ branchs }: { branchs: Branch[] }) => {
     const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
@@ -22,19 +23,48 @@ const NoteBox = ({ branchs }: { branchs: Branch[] }) => {
     const branchName = branchs.find((b) => b.id.toString() === filter.city)?.name || 'Bandung';
 
     return (
-        <div className="my-9 flex w-full justify-center px-8 md:px-12 lg:px-16">
-            <div className="relative inline-block w-full max-w-sm md:max-w-md lg:max-w-7xl">
-                {/* shadow effect */}
-                <div className="absolute top-1 left-1 h-full w-full rounded-xl bg-[#D8CFBC] md:top-2 md:left-2 md:rounded-2xl"></div>
+        <section aria-label="Jadwal Sewa" className="my-6 w-full px-4 md:my-8 md:px-12 lg:px-16">
+            <div className="mx-auto w-full rounded-2xl border border-[#EBE2DA] bg-white px-4 py-4 shadow-xs md:px-6 md:py-5">
+                <div className="flex flex-col gap-2 md:gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-5">
+                    {/* Header: Calendar icon + Rental Schedule */}
+                    <div className="flex items-center gap-3.5 lg:shrink-0">
+                        <CalendarDays className="h-7 w-7 shrink-0 text-[#8B5E4B] md:h-8 md:w-8" strokeWidth={1.6} />
+                        <div className="border-l border-[#D9C7B8] pl-3.5">
+                            <h3 className="font-display text-lg md:text-xl leading-tight font-medium text-[#2A221E] italic lg:text-2xl">
+                                Rental Schedule
+                            </h3>
+                            <p className="font-dm-sans mt-0.5 text-[11px] text-[#5C534E] md:text-[13px]">
+                                Menampilkan dress yang dapat dikirim pada jadwal berikut:
+                            </p>
+                        </div>
+                    </div>
 
-                <div className="font-display relative rounded-xl border border-[#D8CFBC] bg-white px-3 py-2 text-center text-sm leading-relaxed text-gray-700 md:rounded-2xl md:px-6 md:py-5 md:text-sm lg:text-base">
-                    Menampilkan dress yang dapat dikirim pada <span className="font-semibold">{formatDate(shipDate)}</span> dipakai pada{' '}
-                    <span className="font-semibold">{formatDate(useDate)}</span> dan perlu dikembalikan pada{' '}
-                    <span className="font-semibold">{formatDate(returnDate)}</span> dengan pengiriman dari area{' '}
-                    <span className="font-semibold">{branchName}</span>
+                    {/* Dates: Delivery / Usage / Return */}
+                    <div className="font-dm-sans grid grid-cols-3 divide-x divide-[#E5D8CE] border-y border-[#EFE7E0] py-3 text-center lg:flex-1 lg:border-x lg:border-y-0 lg:px-4 lg:py-0">
+                        <div className="px-1 sm:px-3">
+                            <p className="text-[11px] text-[#6B625D] sm:text-xs">Delivery</p>
+                            <p className="mt-0.5 text-[11px] font-semibold text-[#2A221E] sm:text-sm">{formatDate(shipDate)}</p>
+                        </div>
+                        <div className="px-1 sm:px-3">
+                            <p className="text-[11px] text-[#6B625D] sm:text-xs">Usage</p>
+                            <p className="mt-0.5 text-[11px] font-semibold text-[#2A221E] sm:text-sm">{formatDate(useDate)}</p>
+                        </div>
+                        <div className="px-1 sm:px-3">
+                            <p className="text-[11px] text-[#6B625D] sm:text-xs">Return</p>
+                            <p className="mt-0.5 text-[11px] font-semibold text-[#2A221E] sm:text-sm">{formatDate(returnDate)}</p>
+                        </div>
+                    </div>
+
+                    {/* Branch / Area */}
+                    <div className="font-dm-sans flex items-center justify-center gap-1.5 text-xs text-[#4A413D] sm:text-sm lg:shrink-0 lg:justify-start">
+                        <MapPin className="h-4 w-4 shrink-0 text-[#8B5E4B]" strokeWidth={1.8} />
+                        <span>
+                            Pengiriman dari area <span className="font-semibold text-[#2A221E]">{branchName}</span>
+                        </span>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };
 

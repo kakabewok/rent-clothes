@@ -18,10 +18,10 @@ interface OrderSummaryProps {
 
 const OrderSummary: React.FC<OrderSummaryProps> = ({ fields, watch, getSelectedProduct, addDays, subDays }) => {
     return (
-        <div className="mt-14 border border-slate-300 bg-slate-100 p-3 md:p-5">
-            <h3 className="border-b border-slate-300 pb-2 text-lg font-semibold text-slate-700">Detail Pesanan</h3>
+        <div className="font-dm-sans mt-10 rounded-2xl border border-[#E5DAD0] bg-[#FAF2EB]/60 p-4 md:p-6">
+            <h3 className="font-display border-b border-[#E2D6CC] pb-2 text-2xl font-medium text-[#2E2522] italic">Detail Pesanan</h3>
 
-            <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-slate-700">
+            <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm text-[#3D3430]">
                 <p className="font-semibold">Nama</p>
                 <p>: {watch('name') || '-'}</p>
 
@@ -54,11 +54,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ fields, watch, getSelectedP
             </div>
 
             {/* items */}
-            <div className="mt-4 rounded-none border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 md:p-5">
-                <h4 className="mb-2 font-semibold">Item yang Disewa</h4>
+            <div className="mt-5 rounded-xl border border-[#E5DAD0] bg-white/80 p-3.5 text-sm text-[#3D3430] md:p-5">
+                <h4 className="font-display mb-2 text-lg font-medium text-[#2E2522]">Item yang Disewa</h4>
 
                 {fields.length > 0 ? (
-                    <ul className="space-y-2 md:space-y-4">
+                    <ul className="space-y-3 md:space-y-4">
                         {fields.map((field, index) => {
                             const item = watch(`items.${index}`);
                             const product = getSelectedProduct(item, index);
@@ -68,8 +68,8 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({ fields, watch, getSelectedP
                                 item.use_by_date && item.shipping ? subDays(item.use_by_date, item.shipping === 'Same day' ? 1 : 2) : null;
 
                             return (
-                                <li key={field.id} className="rounded-none border border-slate-200 bg-white p-3">
-                                    <p className="mb-4 border-b border-slate-200 pb-3 font-semibold">Item {index + 1}</p>
+                                <li key={field.id} className="rounded-xl border border-[#EAE0D7] bg-white p-3.5">
+                                    <p className="mb-3 border-b border-[#EFE7DF] pb-2 font-semibold text-[#2E2522]">Item {index + 1}</p>
 
                                     <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-slate-700">
                                         <p className="font-semibold">Produk</p>

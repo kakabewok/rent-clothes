@@ -29,8 +29,8 @@ export function ProductSelect({
     const selectedProduct = availableProducts.find((p) => p.id === value);
 
     return (
-        <div className="w-full space-y-1">
-            <FieldLabel className="text-md font-semibold text-slate-700">
+        <div className="font-dm-sans w-full space-y-1">
+            <FieldLabel className="text-sm font-medium text-[#2E2522]">
                 {label} <span className="text-red-500">*</span>
             </FieldLabel>
 
@@ -40,20 +40,20 @@ export function ProductSelect({
                         variant="outline"
                         role="combobox"
                         aria-expanded={open}
-                        className="mt-2 w-full justify-between overflow-x-auto rounded-none !border !border-slate-300 !bg-white shadow-none hover:!border-slate-300 hover:!bg-white hover:!text-inherit focus-visible:!ring-0 active:!bg-white dark:hover:!bg-white dark:hover:!text-slate-700"
+                        className="mt-1.5 h-10.5 w-full justify-between overflow-x-auto rounded-xl !border !border-[#E2D6CC] !bg-white px-3.5 text-sm font-normal text-[#2E2522] shadow-none hover:!border-[#8B5E4B] hover:!bg-white hover:!text-[#2E2522] focus-visible:!ring-1 focus-visible:!ring-[#8B5E4B] active:!bg-white dark:!border-[#E2D6CC] dark:!bg-white dark:text-[#2E2522] dark:hover:!bg-white dark:hover:!text-[#2E2522]"
                     >
                         {selectedProduct ? (
                             <span>
                                 {selectedProduct.name} - {selectedProduct.brand?.name} ({selectedProduct.code ?? '-'})
                             </span>
                         ) : (
-                            <span className="text-gray-400">{placeholder}</span>
+                            <span className="text-[#B0A49C]">{placeholder}</span>
                         )}
                         <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                     </Button>
                 </PopoverTrigger>
 
-                <PopoverContent className="mt-1 w-[var(--radix-popover-trigger-width)] rounded-none p-0 shadow-none">
+                <PopoverContent className="mt-1 w-[var(--radix-popover-trigger-width)] rounded-xl border-[#E2D6CC] bg-white p-0 text-[#2E2522] shadow-lg [color-scheme:light]">
                     <Command>
                         <CommandInput placeholder="Cari produk..." />
                         <CommandList>

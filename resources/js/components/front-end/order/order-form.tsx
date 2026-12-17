@@ -124,7 +124,7 @@ interface OrderFormProps {
 }
 
 export default function OrderForm({ setting }: OrderFormProps) {
-    const [previewImage, setPreviewImage] = useState<string | null>(null);
+    // const [previewImage, setPreviewImage] = useState<string | null>(null);
     const [availableProductsMap, setAvailableProductsMap] = useState<Record<number, Product[]>>({});
 
     const [loading, setLoading] = useState<boolean>(false);
@@ -187,7 +187,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
     const clearForm = (type: string) => {
         form.reset();
         setAvailableProductsMap({});
-        setPreviewImage(null);
+        // setPreviewImage(null);
         const fileInput = document.getElementById('identity_image') as HTMLInputElement | null;
         if (fileInput) fileInput.value = '';
 
@@ -404,19 +404,19 @@ export default function OrderForm({ setting }: OrderFormProps) {
     };
 
     return (
-        <div className="w-full max-w-[100vw] py-10 md:w-xl lg:w-2xl">
+        <div className="font-dm-sans w-full max-w-[100vw] px-3 py-6 sm:px-4 md:w-xl md:py-10 lg:w-2xl">
             <Toaster richColors position="top-center" />
-            <Card className="rounded-sm border-none bg-white text-slate-800 shadow-none md:border md:border-slate-100 md:shadow-md">
-                <CardHeader>
+            <Card className="rounded-2xl border border-[#EAE0D7] bg-[#FDFBF9] text-[#2E2522] shadow-xs md:shadow-md">
+                <CardHeader className="pb-2">
                     <CardTitle>
                         <AppLogo setting={setting} logoSize={150} />
                     </CardTitle>
-                    <CardDescription className="text-md text-slate-600">Lengkapi informasi pengiriman, deposit dan detail pesanan</CardDescription>
+                    <CardDescription className="font-display text-lg text-[#4A413D]">Lengkapi informasi pengiriman, deposit dan detail pesanan</CardDescription>
                 </CardHeader>
                 <form id="order-form-rhf" onSubmit={handleSubmit(onSubmit)}>
-                    <CardContent className="space-y-4 md:my-5">
+                    <CardContent className="space-y-4 md:my-4">
                         {/* ## shipping info                 */}
-                        <h3 className="border-b border-slate-200 pb-2 text-lg font-semibold text-slate-700">Info Pengiriman</h3>
+                        <h3 className="font-display border-b border-[#E5DAD0] pb-2 text-2xl font-medium text-[#2E2522] italic">Info Pengiriman</h3>
                         <FieldGroup className="grid grid-cols-1 gap-4">
                             {/* name */}
                             <Controller
@@ -424,14 +424,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="name">
+                                        <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="name">
                                             Nama Sesuai KTP <span className="text-red-500">*</span>
                                         </FieldLabel>
                                         <Input
                                             {...field}
                                             id="name"
                                             placeholder="Yuri Chan"
-                                            className="rounded-none border border-slate-300 text-sm shadow-none"
+                                            className="h-10.5 rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none placeholder:text-[#B0A49C] focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                         />
                                         {fieldState.invalid && <FieldError className="text-red-500" errors={[fieldState.error]} />}
                                     </Field>
@@ -443,14 +443,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="recipient">
+                                        <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="recipient">
                                             Nama Penerima
                                         </FieldLabel>
                                         <Input
                                             {...field}
                                             id="recipient"
                                             placeholder="Yuri Chan"
-                                            className="rounded-none border border-slate-300 text-sm shadow-none"
+                                            className="h-10.5 rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none placeholder:text-[#B0A49C] focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                         />
                                         {fieldState.invalid && <FieldError className="text-red-500" errors={[fieldState.error]} />}
                                     </Field>
@@ -462,14 +462,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="social_media">
+                                        <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="social_media">
                                             Instagram <span className="text-red-500">*</span>
                                         </FieldLabel>
                                         <Input
                                             {...field}
                                             id="social_media"
                                             placeholder="@yuri_chan"
-                                            className="rounded-none border border-slate-300 text-sm shadow-none"
+                                            className="h-10.5 rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none placeholder:text-[#B0A49C] focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                         />
                                         {fieldState.invalid && <FieldError className="text-red-500" errors={[fieldState.error]} />}
                                     </Field>
@@ -481,14 +481,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="phone_number">
+                                        <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="phone_number">
                                             No. HP/Whatsapp <span className="text-red-500">*</span>
                                         </FieldLabel>
                                         <Input
                                             {...field}
                                             id="phone_number"
                                             placeholder="08129827378"
-                                            className="rounded-none border border-slate-300 text-sm shadow-none"
+                                            className="h-10.5 rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none placeholder:text-[#B0A49C] focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                         />
                                         {fieldState.invalid && <FieldError className="text-red-500" errors={[fieldState.error]} />}
                                     </Field>
@@ -500,17 +500,17 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="expedition">
+                                        <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="expedition">
                                             Ekspedisi
                                         </FieldLabel>
                                         <Select onValueChange={field.onChange} value={field.value} name={field.name}>
                                             <SelectTrigger
                                                 id="expedition"
-                                                className="cursor-pointer rounded-none border border-slate-300 shadow-none"
+                                                className="h-10.5 cursor-pointer rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none focus:border-[#8B5E4B] focus:ring-1 focus:ring-[#8B5E4B]"
                                             >
                                                 <SelectValue placeholder="PAXEL" />
                                             </SelectTrigger>
-                                            <SelectContent className="cursor-pointer rounded-none text-sm shadow-none">
+                                            <SelectContent className="cursor-pointer rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                                                 {EXPEDITION_OPTIONS.map((exp, i) => (
                                                     <SelectItem key={i} value={exp}>
                                                         {exp.toUpperCase()}
@@ -599,16 +599,16 @@ export default function OrderForm({ setting }: OrderFormProps) {
                             control={control}
                             render={({ field, fieldState }) => (
                                 <Field data-invalid={fieldState.invalid}>
-                                    <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="address">
+                                    <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="address">
                                         Alamat Kirim Lengkap <span className="text-red-500">*</span>
                                     </FieldLabel>
-                                    <InputGroup className="rounded-none border border-slate-300 shadow-none">
+                                    <InputGroup className="rounded-xl border border-[#E2D6CC] bg-white shadow-none focus-within:border-[#8B5E4B] focus-within:ring-1 focus-within:ring-[#8B5E4B]">
                                         <InputGroupTextarea
                                             {...field}
                                             id="address"
                                             placeholder="Jalan, Nomor Rumah, RT/RW, Kelurahan, Kecamatan, Kota..."
                                             rows={3}
-                                            className="min-h-24 resize-none !bg-white text-sm"
+                                            className="min-h-24 resize-none rounded-xl !bg-white px-3.5 py-2.5 text-sm text-[#2E2522] placeholder:text-[#B0A49C]"
                                         />
                                     </InputGroup>
                                     {fieldState.invalid && <FieldError className="text-red-500" errors={[fieldState.error]} />}
@@ -617,18 +617,18 @@ export default function OrderForm({ setting }: OrderFormProps) {
                         />
 
                         {/* ## items    */}
-                        <h3 className="mt-8 border-b border-slate-200 pb-2 text-lg font-semibold text-slate-700">Item Pesanan</h3>
-                        <div className="space-y-3 md:space-y-6">
+                        <h3 className="font-display mt-8 border-b border-[#E5DAD0] pb-2 text-2xl font-medium text-[#2E2522] italic">Item Pesanan</h3>
+                        <div className="space-y-3 md:space-y-5">
                             {fields.map((field, index) => {
                                 const item = items?.[index];
                                 return (
-                                    <Collapsible defaultOpen key={field.id} className="rounded-none border border-slate-300 bg-slate-50">
+                                    <Collapsible defaultOpen key={field.id} className="overflow-hidden rounded-2xl border border-[#E2D6CC] bg-[#FAF2EB]/60">
                                         <CollapsibleTrigger asChild>
-                                            <div className="group flex items-center justify-between p-2 md:p-4">
+                                            <div className="group flex cursor-pointer items-center justify-between p-3 md:p-4">
                                                 <div className="flex items-center gap-2">
                                                     <button type="button" className="group flex items-center gap-2">
-                                                        <ChevronRight className="h-4 w-4 transition-transform group-data-[state=open]:rotate-90" />
-                                                        <h4 className="font-semibold text-slate-700">Item {index + 1}</h4>
+                                                        <ChevronRight className="h-4 w-4 text-[#8B5E4B] transition-transform group-data-[state=open]:rotate-90" />
+                                                        <h4 className="font-display text-lg font-medium text-[#2E2522]">Item {index + 1}</h4>
                                                     </button>
                                                 </div>
 
@@ -638,7 +638,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                         variant="destructive"
                                                         size="sm"
                                                         onClick={() => remove(index)}
-                                                        className="cursor-pointer rounded-none !bg-red-500 text-xs"
+                                                        className="cursor-pointer rounded-lg !bg-red-500 text-xs"
                                                     >
                                                         <Trash2 className="h-4 w-4" />
                                                     </Button>
@@ -646,8 +646,8 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                             </div>
                                         </CollapsibleTrigger>
 
-                                        <CollapsibleContent className="space-y-6 border-t border-slate-200 bg-white p-4">
-                                            <div key={field.id} className="space-y-4 rounded-none border border-slate-300 bg-slate-50 p-4">
+                                        <CollapsibleContent className="space-y-6 border-t border-[#E5DAD0] bg-white p-4">
+                                            <div key={field.id} className="space-y-4 rounded-xl border border-[#EAE0D7] bg-[#FDFBF9] p-4">
                                                 <FieldGroup className="grid grid-cols-1 gap-4">
                                                     {/* Shipping */}
                                                     <Controller
@@ -655,7 +655,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                         control={control}
                                                         render={({ field, fieldState }) => (
                                                             <Field data-invalid={fieldState.invalid}>
-                                                                <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="shipping">
+                                                                <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="shipping">
                                                                     Jenis Pengiriman <span className="text-red-500">*</span>
                                                                 </FieldLabel>
                                                                 <Select
@@ -665,11 +665,11 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                 >
                                                                     <SelectTrigger
                                                                         id="shipping"
-                                                                        className="cursor-pointer rounded-none border border-slate-300 shadow-none"
+                                                                        className="h-10.5 cursor-pointer rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none"
                                                                     >
                                                                         <SelectValue placeholder="Pilih Jenis Pengiriman" />
                                                                     </SelectTrigger>
-                                                                    <SelectContent className="rounded-none text-sm shadow-none">
+                                                                    <SelectContent className="rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                                                                         {SHIPPING_OPTIONS.map((opt, i) => (
                                                                             <SelectItem key={i} value={opt.value}>
                                                                                 {opt.label}
@@ -690,7 +690,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                         control={control}
                                                         render={({ field, fieldState }) => (
                                                             <Field data-invalid={fieldState.invalid}>
-                                                                <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="use_by_date">
+                                                                <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="use_by_date">
                                                                     Tanggal digunakan <span className="text-red-500">*</span>
                                                                 </FieldLabel>
                                                                 <Input
@@ -700,7 +700,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                     onChange={(e) =>
                                                                         field.onChange(e.target.value ? new Date(e.target.value) : undefined)
                                                                     }
-                                                                    className="cursor-pointer rounded-none border border-slate-300 text-sm shadow-none"
+                                                                    className="h-10.5 cursor-pointer rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                                                 />
                                                                 {fieldState.invalid && (
                                                                     <FieldError className="text-red-500" errors={[fieldState.error]} />
@@ -715,7 +715,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                         control={control}
                                                         render={({ field: itemField, fieldState }) => (
                                                             <Field data-invalid={fieldState.invalid} className="col-span-1">
-                                                                <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="rent_periode">
+                                                                <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="rent_periode">
                                                                     Lama Sewa (Hari) <span className="text-red-500">*</span>
                                                                 </FieldLabel>
                                                                 <Input
@@ -724,7 +724,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                     min={1}
                                                                     onChange={(e) => itemField.onChange(e.target.valueAsNumber)}
                                                                     value={itemField.value}
-                                                                    className="cursor-pointer rounded-none border border-slate-300 text-sm shadow-none"
+                                                                    className="h-10.5 cursor-pointer rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                                                 />
                                                                 {fieldState.invalid && (
                                                                     <FieldError className="text-red-500" errors={[fieldState.error]} />
@@ -735,7 +735,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
 
                                                     {/* estimated delivery & return date */}
                                                     <div className="col-span-full w-full">
-                                                        <div className="grid w-full grid-cols-1 gap-4">
+                                                        <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
                                                             {/* estimated_delivery_date */}
                                                             <Controller
                                                                 name={`items.${index}.estimated_delivery_date`}
@@ -749,7 +749,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                     return (
                                                                         <Field data-invalid={fieldState.invalid}>
                                                                             <FieldLabel
-                                                                                className="text-md font-semibold text-slate-700"
+                                                                                className="text-sm font-medium text-[#2E2522]"
                                                                                 htmlFor="estimated_delivery_date"
                                                                             >
                                                                                 Estimasi Pengiriman
@@ -762,7 +762,8 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                                         ? formatDateForInput(estimatedDelivery as Date | undefined) // format yyyy-MM-dd
                                                                                         : ''
                                                                                 }
-                                                                                className="cursor-not-allowed rounded-none border border-slate-300 bg-slate-100 text-sm shadow-none"
+                                                                                readOnly
+                                                                                className="h-10.5 cursor-not-allowed rounded-xl border border-[#E2D6CC] bg-[#F5EFEA] px-3.5 text-sm text-[#5C534E] shadow-none"
                                                                             />
                                                                             {fieldState.invalid && (
                                                                                 <FieldError className="text-red-500" errors={[fieldState.error]} />
@@ -785,7 +786,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                     return (
                                                                         <Field data-invalid={fieldState.invalid}>
                                                                             <FieldLabel
-                                                                                className="text-md font-semibold text-slate-700"
+                                                                                className="text-sm font-medium text-[#2E2522]"
                                                                                 htmlFor="estimated_return_date"
                                                                             >
                                                                                 Estimasi Pengembalian
@@ -799,7 +800,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                                         : ''
                                                                                 }
                                                                                 readOnly
-                                                                                className="cursor-not-allowed rounded-none border border-slate-300 bg-slate-100 text-sm shadow-none"
+                                                                                className="h-10.5 cursor-not-allowed rounded-xl border border-[#E2D6CC] bg-[#F5EFEA] px-3.5 text-sm text-[#5C534E] shadow-none"
                                                                             />
                                                                             {fieldState.invalid && (
                                                                                 <FieldError className="text-red-500" errors={[fieldState.error]} />
@@ -815,13 +816,13 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                         type="button"
                                                         onClick={() => handleSearchProducts(item, index)}
                                                         disabled={loading}
-                                                        className="col-span-full cursor-pointer rounded-none bg-slate-700 text-white shadow-none hover:bg-slate-700"
+                                                        className="col-span-full h-10.5 cursor-pointer rounded-xl bg-[#545245] text-sm font-medium text-white shadow-none transition-colors hover:bg-[#434136]"
                                                     >
                                                         {loading ? (
                                                             <span>Mencari...</span>
                                                         ) : (
-                                                            <div className="flex items-center justify-center gap-3">
-                                                                <Eye className="h-10 w-10" /> <span>Pilih Koleksi</span>
+                                                            <div className="flex items-center justify-center gap-2.5">
+                                                                <Eye className="h-4.5 w-4.5" /> <span>Pilih Koleksi</span>
                                                             </div>
                                                         )}
                                                     </Button>
@@ -829,7 +830,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                     {availableProductsMap[index]?.length > 0 && item.shipping && loading === false && (
                                                         <div className="col-span-full">
                                                             <div
-                                                                className="rounded-none border-l-4 border-teal-400 bg-teal-100 px-4 py-3 text-xs text-teal-800 shadow-none md:text-sm"
+                                                                className="rounded-xl border-l-4 border-[#8B5E4B] bg-[#FAF2EB] px-4 py-3 text-xs text-[#4A413D] shadow-none md:text-sm"
                                                                 role="alert"
                                                             >
                                                                 <div className="flex">
@@ -885,7 +886,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                             control={control}
                                                             render={({ field: itemField, fieldState }) => (
                                                                 <Field data-invalid={fieldState.invalid}>
-                                                                    <FieldLabel htmlFor="ukuran" className="text-md font-semibold text-slate-700">
+                                                                    <FieldLabel htmlFor="ukuran" className="text-sm font-medium text-[#2E2522]">
                                                                         Ukuran <span className="text-red-500">*</span>
                                                                     </FieldLabel>
                                                                     <Select
@@ -908,11 +909,11 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                     >
                                                                         <SelectTrigger
                                                                             id="ukuran"
-                                                                            className="cursor-pointer rounded-none border border-slate-300 shadow-none"
+                                                                            className="h-10.5 cursor-pointer rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none"
                                                                         >
                                                                             <SelectValue placeholder="Pilih Ukuran" />
                                                                         </SelectTrigger>
-                                                                        <SelectContent className="rounded-none text-sm shadow-none">
+                                                                        <SelectContent className="rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                                                                             {getSelectedProduct(item, index) ? (
                                                                                 getSelectedProduct(item, index)?.sizes?.map((size) => (
                                                                                     <SelectItem key={size.id} value={size.id.toString()}>
@@ -938,7 +939,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                             control={control}
                                                             render={({ field, fieldState }) => (
                                                                 <Field data-invalid={fieldState.invalid}>
-                                                                    <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="type">
+                                                                    <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="type">
                                                                         Tipe
                                                                     </FieldLabel>
                                                                     <Select
@@ -948,11 +949,11 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                     >
                                                                         <SelectTrigger
                                                                             id="type"
-                                                                            className="cursor-pointer rounded-none border border-slate-300 shadow-none"
+                                                                            className="h-10.5 cursor-pointer rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none"
                                                                         >
                                                                             <SelectValue placeholder="Pilih Tipe" />
                                                                         </SelectTrigger>
-                                                                        <SelectContent className="rounded-none text-sm shadow-none">
+                                                                        <SelectContent className="rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                                                                             <SelectItem value="-">Pilih Tipe</SelectItem>
                                                                             <SelectItem value="Hijab">Hijab</SelectItem>
                                                                             <SelectItem value="Non Hijab">Non Hijab</SelectItem>
@@ -977,12 +978,12 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                     <Field data-invalid={fieldState.invalid}>
                                                                         <FieldLabel
                                                                             htmlFor={`qty-${index}`}
-                                                                            className="text-md font-semibold text-slate-700"
+                                                                            className="text-sm font-medium text-[#2E2522]"
                                                                         >
                                                                             Jumlah <span className="text-red-500">*</span>
                                                                         </FieldLabel>
                                                                         <Input
-                                                                            className="cursor-pointer rounded-none border border-slate-300 text-sm shadow-none"
+                                                                            className="h-10.5 cursor-pointer rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                                                             id={`qty-${index}`}
                                                                             type="number"
                                                                             min={1}
@@ -1032,9 +1033,9 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                     estimated_return_date: startOfDay(addDays(startOfDay(new Date()), 3)),
                                 })
                                     }
-                                    className="mt-4 w-full cursor-pointer rounded-none border-1 border-dashed border-slate-400 !bg-white text-sm text-slate-700 transition duration-500 hover:bg-slate-100 hover:text-slate-700"
+                                    className="mt-4 h-10.5 w-full cursor-pointer rounded-xl border border-dashed border-[#B9AAA0] !bg-white text-sm font-medium text-[#2E2522] transition duration-300 hover:!bg-[#FAF2EB] hover:text-[#2E2522]"
                                 >
-                                    <Plus /> Tambah Item
+                                    <Plus className="h-4 w-4" /> Tambah Item
                                 </Button>
                             )
                         }
@@ -1043,7 +1044,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                         {/* ## items    */}
 
                         {/* ## return info            */}
-                        <h3 className="mt-8 border-b border-slate-200 pb-2 text-lg font-semibold text-slate-700">Pengembalian Deposit</h3>
+                        <h3 className="font-display mt-8 border-b border-[#E5DAD0] pb-2 text-2xl font-medium text-[#2E2522] italic">Pengembalian Deposit</h3>
                         <FieldGroup className="grid grid-cols-1 gap-4">
                             {/* Provider */}
                             {/* <Controller
@@ -1075,7 +1076,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel className="text-md font-semibold text-slate-700">Bank/Provider</FieldLabel>
+                                        <FieldLabel className="text-sm font-medium text-[#2E2522]">Bank/Provider</FieldLabel>
                                         <ProviderAutocomplete value={field.value} onChange={field.onChange} error={fieldState.error?.message} />
                                     </Field>
                                 )}
@@ -1087,14 +1088,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="account_holder">
+                                        <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="account_holder">
                                             Nama Pemilik Rekening/E-Wallet
                                         </FieldLabel>
                                         <Input
                                             {...field}
                                             id="account_holder"
                                             placeholder="Coyuri"
-                                            className="rounded-none border border-slate-300 text-sm shadow-none"
+                                            className="h-10.5 rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none placeholder:text-[#B0A49C] focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                         />
                                         {fieldState.invalid && <FieldError className="text-red-500" errors={[fieldState.error]} />}
                                     </Field>
@@ -1107,14 +1108,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel className="text-md font-semibold text-slate-700" htmlFor="account_number">
+                                        <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="account_number">
                                             No. Rekening/E-Wallet
                                         </FieldLabel>
                                         <Input
                                             {...field}
                                             id="account_number"
                                             placeholder="23942477773"
-                                            className="rounded-none border border-slate-300 text-sm shadow-none"
+                                            className="h-10.5 rounded-xl border border-[#E2D6CC] bg-white px-3.5 text-sm text-[#2E2522] shadow-none placeholder:text-[#B0A49C] focus-visible:border-[#8B5E4B] focus-visible:ring-1 focus-visible:ring-[#8B5E4B]"
                                         />
                                         {fieldState.invalid && <FieldError className="text-red-500" errors={[fieldState.error]} />}
                                     </Field>
@@ -1128,11 +1129,11 @@ export default function OrderForm({ setting }: OrderFormProps) {
                             control={control}
                             render={({ field, fieldState }) => (
                                 <Field data-invalid={fieldState.invalid}>
-                                    <FieldLabel htmlFor="desc" className="text-md mt-3 leading-none font-semibold italic">
+                                    <FieldLabel htmlFor="desc" className="mt-3 text-sm leading-none font-medium text-[#2E2522] italic">
                                         Catatan
                                     </FieldLabel>
-                                    <InputGroup className="rounded-none border border-slate-300 shadow-none">
-                                        <InputGroupTextarea {...field} id="desc" rows={3} className="min-h-24 resize-none !bg-white text-sm" />
+                                    <InputGroup className="rounded-xl border border-[#E2D6CC] bg-white shadow-none focus-within:border-[#8B5E4B] focus-within:ring-1 focus-within:ring-[#8B5E4B]">
+                                        <InputGroupTextarea {...field} id="desc" rows={3} className="min-h-24 resize-none rounded-xl !bg-white px-3.5 py-2.5 text-sm text-[#2E2522]" />
                                     </InputGroup>
                                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                                 </Field>
@@ -1153,14 +1154,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                             name="agreement"
                             control={control}
                             render={({ field }) => (
-                                <div className="mt-10 flex items-start space-x-2">
-                                    <div className="relative">
+                                <div className="mt-8 flex items-start space-x-3">
+                                    <div className="relative mt-0.5 shrink-0">
                                         <input
                                             id="agreement"
                                             type="checkbox"
                                             checked={field.value || false}
                                             onChange={(e) => field.onChange(e.target.checked)}
-                                            className="peer h-4 w-4 cursor-pointer appearance-none rounded-sm border border-slate-400 transition-colors checked:border-slate-700 checked:bg-slate-700"
+                                            className="peer h-5 w-5 cursor-pointer appearance-none rounded-md border border-[#CBBFB4] bg-white transition-colors checked:border-[#7D5748] checked:bg-[#7D5748]"
                                         />
                                         <span className="pointer-events-none absolute top-0 left-0 hidden h-5 w-5 items-center justify-center peer-checked:flex">
                                             <svg
@@ -1171,14 +1172,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                 strokeWidth="3"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
-                                                className="h-5 w-5"
+                                                className="h-3.5 w-3.5"
                                             >
                                                 <path d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
                                     </div>
 
-                                    <label htmlFor="agreement" className="cursor-pointer text-sm leading-snug text-slate-700 md:text-sm">
+                                    <label htmlFor="agreement" className="cursor-pointer text-sm leading-snug text-[#3D3430]">
                                         Saya setuju dengan syarat dan ketentuan serta memastikan data di atas sudah benar
                                     </label>
                                 </div>
@@ -1186,18 +1187,18 @@ export default function OrderForm({ setting }: OrderFormProps) {
                         />
                     </CardContent>
 
-                    <CardFooter className="mt-5 w-full flex-col gap-2 md:flex-row">
+                    <CardFooter className="mt-4 w-full flex-col gap-3 md:flex-row">
                         <Button
                             type="button"
                             onClick={() => clearForm('reset')}
-                            className="w-full flex-1 cursor-pointer rounded-none border-none bg-slate-200 text-slate-800 transition-all duration-600 hover:bg-slate-300"
+                            className="h-11 w-full flex-1 cursor-pointer rounded-xl border-none bg-[#A9A197] text-sm font-semibold text-white transition-colors hover:bg-[#968E84]"
                         >
                             Reset Formulir
                         </Button>
                         <Button
                             type="submit"
                             form="order-form-rhf"
-                            className="w-full flex-1 cursor-pointer rounded-none bg-slate-800 text-slate-50 transition-all duration-400 hover:bg-slate-900"
+                            className="h-11 w-full flex-1 cursor-pointer rounded-xl bg-[#7D5748] text-sm font-semibold text-white transition-colors hover:bg-[#6A483B]"
                         >
                             {loading ? (
                                 <>

@@ -56,8 +56,8 @@ function ProviderAutocomplete({ value, onChange, error }: ProviderAutocompletePr
             <input
                 type="text"
                 value={value ?? ''}
-                placeholder="Ketik bank/provider"
-                className="w-full rounded-none border border-slate-300 px-3 py-2 text-sm"
+                placeholder="Ketuk bank/provider"
+                className="font-dm-sans h-10.5 w-full rounded-xl border border-[#E2D6CC] bg-white px-3.5 py-2 text-sm text-[#2E2522] placeholder:text-[#B0A49C] focus:border-[#8B5E4B] focus:ring-1 focus:ring-[#8B5E4B] focus:outline-none"
                 autoComplete="off"
                 onFocus={() => setIsOpen(true)}
                 onBlur={() => setTimeout(() => setIsOpen(false), 100)}
@@ -68,11 +68,11 @@ function ProviderAutocomplete({ value, onChange, error }: ProviderAutocompletePr
             />
 
             {isOpen && filteredProviders.length > 0 && (
-                <ul className="absolute z-10 mt-2 max-h-48 w-full overflow-auto border border-slate-300 bg-white text-sm shadow">
+                <ul className="font-dm-sans absolute z-20 mt-1.5 max-h-48 w-full overflow-auto rounded-xl border border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                     {filteredProviders.map((prov) => (
                         <li
                             key={prov}
-                            className="cursor-pointer px-3 py-2 hover:bg-slate-100"
+                            className="cursor-pointer px-3.5 py-2 hover:bg-[#FAF2EB]"
                             onMouseDown={() => {
                                 onChange(prov);
                                 setIsOpen(false);

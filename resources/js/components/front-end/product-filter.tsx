@@ -2,7 +2,7 @@ import { Input } from '@/components/ui/input';
 import { Brand, Color, ExtraFilter, Filter as filterType, Product, Type } from '@/types/models';
 import { router, usePage } from '@inertiajs/react';
 import axios from 'axios';
-import { Filter, Search, X } from 'lucide-react';
+import { Check, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import FilterWithChip from './filter-with-chip';
 
@@ -238,64 +238,74 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
     const isSearchActive = !!(extraFilters?.search && extraFilters.search.trim() !== '');
 
     return (
-        <div className="mt-5 md:mt-10 flex items-center justify-center bg-[#FFFBF4] py-5 md:py-10">
-            <div className="w-full px-5 md:max-w-2xl lg:max-w-3xl md:px-3">
-                {/* control button */}
-                <div className={`flex items-center justify-center gap-2`}>
-                    <div
-                        className={`${isAvailActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
-                            } cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d]`}
-                    >
-                        <div className="flex items-center justify-center gap-2 text-sm">
-                            <input
-                                type="checkbox"
-                                checked={extraFilters?.available || false}
-                                onChange={(e) => {
-                                    setExtraFilters({ ...extraFilters, available: e.target.checked });
-                                    toggleAvailableOnly(e.target.checked);
-                                }}
-                                className="h-3 w-3 cursor-pointer appearance-none bg-white transition-all checked:border-white checked:bg-white checked:before:block checked:before:text-center checked:before:leading-4 checked:before:text-slate-800 checked:before:content-['✔']"
-                            />
-                            <label>Available Only</label>
-                        </div>
-                    </div>
+        <section aria-label="Filter dan Pencarian Produk" className="mt-6 w-full px-4 md:px-12 lg:px-16">
+            <div className="mx-auto w-full max-w-5xl">
+                {/* Pill control bar matching reference */}
+                <div className="grid w-full grid-cols-3 divide-x divide-[#DFCFC4] rounded-full bg-[#FAF2EB] py-2.5 shadow-2xs md:py-3.5">
+                    <label className="flex cursor-pointer items-center justify-center gap-1.5 px-2 text-center select-none sm:gap-2.5 sm:px-4">
+                        <input
+                            type="checkbox"
+                            checked={isAvailActive}
+                            onChange={(e) => {
+                                setExtraFilters({ ...extraFilters, available: e.target.checked });
+                                toggleAvailableOnly(e.target.checked);
+                            }}
+                            className="sr-only"
+                        />
+                        <span
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border-[1.5px] transition-colors sm:h-[18px] sm:w-[18px] ${isAvailActive ? 'border-[#8B5E4B] bg-[#8B5E4B] text-white' : 'border-[#8B5E4B] bg-transparent text-transparent'
+                                }`}
+                        >
+                            <Check className="h-3 w-3 stroke-[3]" />
+                        </span>
+                        <span className="font-display truncate text-[13px] font-medium text-[#2E2522] sm:text-base lg:text-lg">
+                            Available Only
+                        </span>
+                    </label>
 
                     <button
                         type="button"
                         onClick={() => setShowFilter((prev) => !prev)}
-                        className={`cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d] ${isFilterActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
-                            }`}
+                        aria-expanded={showFilter}
+                        className="flex cursor-pointer items-center justify-center gap-1.5 px-2 transition-opacity hover:opacity-80 sm:gap-2.5 sm:px-4"
                     >
-                        <span className="flex items-center justify-center gap-1 text-sm">
-                            <Filter size={13} />
-                            Filter
-                        </span>
+                        <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#8B5E4B] sm:h-[18px] sm:w-[18px]" />
+                        <span className="font-display text-[13px] font-medium text-[#2E2522] sm:text-base lg:text-lg">Filter</span>
+                        {isFilterActive && <span className="h-2 w-2 shrink-0 rounded-full bg-[#8B5E4B]" aria-label="Filter aktif" />}
                     </button>
 
                     <button
                         type="button"
                         onClick={() => setShowSearch((prev) => !prev)}
-                        className={`${isSearchActive ? 'animate-slow-pulse bg-[#A27163]' : 'bg-[#A27163]'
-                            } cursor-pointer bg-[#A27163] px-3 py-1 text-white transition duration-300 hover:bg-[#8d5a4d]`}
+                        aria-expanded={showSearch}
+                        className="flex cursor-pointer items-center justify-center gap-1.5 px-2 transition-opacity hover:opacity-80 sm:gap-2.5 sm:px-4"
                     >
-                        <span className="flex items-center justify-center gap-1 text-sm">
-                            <Search size={13} />
-                            Search
-                        </span>
+                        <Search className="h-4 w-4 shrink-0 text-[#8B5E4B] sm:h-[18px] sm:w-[18px]" />
+                        <span className="font-display text-[13px] font-medium text-[#2E2522] sm:text-base lg:text-lg">Search</span>
+                        {isSearchActive && <span className="h-2 w-2 shrink-0 rounded-full bg-[#8B5E4B]" aria-label="Pencarian aktif" />}
                     </button>
                 </div>
 
-                {/* Search */}
+                {/* Search panel */}
                 <div
-                    className={`transition-all duration-500 ${showSearch ? 'pointer-events-auto my-4 max-h-20 opacity-100' : 'pointer-events-none max-h-0 opacity-0'}`}
+                    className={`transition-all duration-300 ${showSearch ? 'pointer-events-auto mt-3 max-h-24 opacity-100' : 'pointer-events-none max-h-0 overflow-hidden opacity-0'
+                        }`}
                 >
-                    <div className="relative w-full" ref={searchContainerRef}>
+                    <div className="relative mx-auto w-full" ref={searchContainerRef}>
                         <input
                             type="text"
-                            placeholder="Cari produk"
+                            placeholder="Cari produk..."
                             value={extraFilters?.search || ''}
                             onChange={handleInputChange}
-                            className={`${extraFilters?.search ? 'border-[#A27163]' : 'border-white'} w-full border-2 bg-white px-3 py-2 text-sm text-slate-800 transition-all duration-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none`}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                    e.preventDefault();
+                                    setSuggestions([]);
+                                    applyFilter();
+                                }
+                            }}
+                            className={`${extraFilters?.search ? 'border-[#A27163]' : 'border-[#E6D9CE]'
+                                } font-dm-sans w-full rounded-xl border bg-white py-2.5 pr-22 pl-4 text-sm text-[#2E2522] shadow-2xs transition-colors placeholder:text-[#9A8E86] focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none`}
                         />
 
                         {extraFilters?.search && (
@@ -305,29 +315,32 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                                     setExtraFilters({ ...extraFilters, search: '' });
                                     setSuggestions([]);
                                 }}
-                                className="absolute top-1/2 right-14 -translate-y-1/2 cursor-pointer text-slate-700 transition hover:text-slate-800"
+                                aria-label="Hapus pencarian"
+                                className="absolute top-1/2 right-13 -translate-y-1/2 cursor-pointer text-slate-500 transition hover:text-slate-800"
                             >
-                                <X size={18} />
+                                <X size={17} />
                             </button>
                         )}
 
                         <button
                             type="button"
                             onClick={() => {
+                                setSuggestions([]);
                                 applyFilter();
                             }}
-                            className={`absolute top-1.5 right-1.5 flex h-[27px] w-10 cursor-pointer items-center justify-center bg-[#A27163] text-sm text-white transition duration-300 hover:bg-[#8d5a4d]`}
+                            aria-label="Cari produk"
+                            className="absolute top-1/2 right-1.5 flex h-8 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-[#8B5E4B] text-white transition-colors hover:bg-[#744D3D]"
                         >
                             <Search size={15} />
                         </button>
 
                         {suggestions && suggestions.length > 0 && (
-                            <ul className="absolute top-full left-0 z-[9999] mt-3 max-h-60 w-full overflow-y-auto border border-slate-300 bg-white shadow-sm">
+                            <ul className="font-dm-sans absolute top-full left-0 z-[9999] mt-2 max-h-60 w-full overflow-y-auto rounded-xl border border-[#E6D9CE] bg-white shadow-md">
                                 {suggestions.map((product, i) => (
                                     <li
                                         key={i}
                                         onClick={() => handleSuggestionClick(product.name)}
-                                        className="cursor-pointer px-4 py-2 text-sm text-slate-700 hover:bg-[#A27163] hover:text-white"
+                                        className="cursor-pointer px-4 py-2 text-sm text-slate-700 hover:bg-[#FAF2EB] hover:text-[#2E2522]"
                                     >
                                         {product.name}
                                     </li>
@@ -339,120 +352,129 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
 
                 {/* Filter panel */}
                 <div
-                    className={`grid grid-cols-2 gap-2 overflow-hidden transition-all duration-500 md:grid-cols-3 ${showFilter ? 'my-4 max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+                    className={`overflow-hidden transition-all duration-300 ${showFilter ? 'mt-3 max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
                         }`}
                 >
-                    {/* price mobile */}
-                    <Input
-                        type="number"
-                        placeholder="Min. Price"
-                        value={extraFilters?.minPrice != null ? Math.max(extraFilters.minPrice, 0) : ''}
-                        onChange={(e) => handlePriceChange(e, 'minPrice')}
-                        className={`${extraFilters?.minPrice || extraFilters?.minPrice == 0 ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none [color-scheme:light] transition-all duration-400 placeholder:text-slate-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none dark:bg-white dark:text-slate-800 md:hidden`}
-                    />
+                    <div className="rounded-2xl border border-[#EADFD6] bg-[#FAF2EB]/70 p-3.5 sm:p-5">
+                        <div className="font-dm-sans grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
+                            {/* price mobile */}
+                            <Input
+                                type="number"
+                                placeholder="Min. Price"
+                                value={extraFilters?.minPrice != null ? Math.max(extraFilters.minPrice, 0) : ''}
+                                onChange={(e) => handlePriceChange(e, 'minPrice')}
+                                className={`${extraFilters?.minPrice || extraFilters?.minPrice == 0 ? 'border-[#A27163]' : 'border-[#E6D9CE]'
+                                    } h-10 w-full rounded-xl border bg-white px-3 text-[13px] text-[#2E2522] shadow-none [color-scheme:light] transition-colors placeholder:text-[#9A8E86] focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:bg-white dark:text-[#2E2522] md:hidden`}
+                            />
 
-                    <Input
-                        type="number"
-                        placeholder="Max. Price"
-                        value={extraFilters?.maxPrice != null ? Math.max(extraFilters.maxPrice, 0) : ''}
-                        onChange={(e) => handlePriceChange(e, 'maxPrice')}
-                        className={`${extraFilters?.maxPrice || extraFilters?.maxPrice == 0 ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none [color-scheme:light] transition-all duration-400 placeholder:text-slate-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none dark:bg-white dark:text-slate-800 md:hidden`}
-                    />
+                            <Input
+                                type="number"
+                                placeholder="Max. Price"
+                                value={extraFilters?.maxPrice != null ? Math.max(extraFilters.maxPrice, 0) : ''}
+                                onChange={(e) => handlePriceChange(e, 'maxPrice')}
+                                className={`${extraFilters?.maxPrice || extraFilters?.maxPrice == 0 ? 'border-[#A27163]' : 'border-[#E6D9CE]'
+                                    } h-10 w-full rounded-xl border bg-white px-3 text-[13px] text-[#2E2522] shadow-none [color-scheme:light] transition-colors placeholder:text-[#9A8E86] focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:bg-white dark:text-[#2E2522] md:hidden`}
+                            />
 
-                    {/* price desktop */}
-                    <div className="hidden grid-cols-1 gap-2 md:grid md:grid-cols-2">
-                        <Input
-                            type="number"
-                            placeholder="Min. Price"
-                            value={extraFilters?.minPrice != null ? Math.max(extraFilters.minPrice, 0) : ''}
-                            onChange={(e) => handlePriceChange(e, 'minPrice')}
-                            className={`${extraFilters?.minPrice || extraFilters?.minPrice == 0 ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none [color-scheme:light] transition-all duration-400 placeholder:text-slate-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none dark:bg-white dark:text-slate-800`}
-                        />
+                            {/* price desktop */}
+                            <div className="hidden grid-cols-2 gap-2.5 md:grid">
+                                <Input
+                                    type="number"
+                                    placeholder="Min. Price"
+                                    value={extraFilters?.minPrice != null ? Math.max(extraFilters.minPrice, 0) : ''}
+                                    onChange={(e) => handlePriceChange(e, 'minPrice')}
+                                    className={`${extraFilters?.minPrice || extraFilters?.minPrice == 0 ? 'border-[#A27163]' : 'border-[#E6D9CE]'
+                                        } h-10 w-full rounded-xl border bg-white px-2 lg:px-3 text-sm text-[#2E2522] shadow-none [color-scheme:light] transition-colors placeholder:text-[#9A8E86] focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:bg-white dark:text-[#2E2522] lg:placeholder:text-sm placeholder:text-[13px]`}
+                                />
 
-                        <Input
-                            type="number"
-                            placeholder="Max. Price"
-                            value={extraFilters?.maxPrice != null ? Math.max(extraFilters.maxPrice, 0) : ''}
-                            onChange={(e) => handlePriceChange(e, 'maxPrice')}
-                            className={`${extraFilters?.maxPrice || extraFilters?.maxPrice == 0 ? 'border-[#A27163]' : 'border-white'} w-full rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none [color-scheme:light] transition-all duration-400 placeholder:text-slate-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none dark:bg-white dark:text-slate-800`}
-                        />
-                    </div>
+                                <Input
+                                    type="number"
+                                    placeholder="Max. Price"
+                                    value={extraFilters?.maxPrice != null ? Math.max(extraFilters.maxPrice, 0) : ''}
+                                    onChange={(e) => handlePriceChange(e, 'maxPrice')}
+                                    className={`${extraFilters?.maxPrice || extraFilters?.maxPrice == 0 ? 'border-[#A27163]' : 'border-[#E6D9CE]'
+                                        } h-10 w-full rounded-xl border bg-white px-2 lg:px-3 text-sm text-[#2E2522] shadow-none [color-scheme:light] transition-colors placeholder:text-[#9A8E86] focus-visible:border-[#A27163] focus-visible:ring-1 focus-visible:ring-[#A27163] dark:bg-white dark:text-[#2E2522] lg:placeholder:text-sm placeholder:text-[13px]`}
+                                />
+                            </div>
 
-                    {/* Brands (Multi-select + Search + A-Z) */}
-                    <FilterWithChip<number>
-                        label="All Brands"
-                        searchPlaceholder="Cari brand..."
-                        options={brands}
-                        value={extraFilters?.brand ?? []}
-                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, brand: val }))}
-                    />
+                            {/* Brands (Multi-select + Search + A-Z) */}
+                            <FilterWithChip<number>
+                                label="All Brands"
+                                searchPlaceholder="Cari brand..."
+                                options={brands}
+                                value={extraFilters?.brand ?? []}
+                                onChange={(val) => setExtraFilters((prev) => ({ ...prev, brand: val }))}
+                            />
 
-                    {/* Colors (Multi-select + Search + A-Z) */}
-                    <FilterWithChip<number>
-                        label="All Colour"
-                        searchPlaceholder="Cari warna..."
-                        options={colors}
-                        value={extraFilters?.color ?? []}
-                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, color: val }))}
-                    />
+                            {/* Colors (Multi-select + Search + A-Z) */}
+                            <FilterWithChip<number>
+                                label="All Colour"
+                                searchPlaceholder="Cari warna..."
+                                options={colors}
+                                value={extraFilters?.color ?? []}
+                                onChange={(val) => setExtraFilters((prev) => ({ ...prev, color: val }))}
+                            />
 
-                    {/* Types (Multi-select + Search + A-Z) */}
-                    <FilterWithChip<number>
-                        label="All Types"
-                        searchPlaceholder="Cari tipe..."
-                        options={types}
-                        value={extraFilters?.type ?? []}
-                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, type: val }))}
-                    />
+                            {/* Types (Multi-select + Search + A-Z) */}
+                            <FilterWithChip<number>
+                                label="All Types"
+                                searchPlaceholder="Cari tipe..."
+                                options={types}
+                                value={extraFilters?.type ?? []}
+                                onChange={(val) => setExtraFilters((prev) => ({ ...prev, type: val }))}
+                            />
 
-                    {/* Sizes (Multi-select + Search + A-Z) */}
-                    <FilterWithChip<string>
-                        label="All Sizes"
-                        searchPlaceholder="Cari ukuran..."
-                        options={sizeOptions}
-                        value={extraFilters?.size ?? []}
-                        onChange={(val) => setExtraFilters((prev) => ({ ...prev, size: val }))}
-                    />
+                            {/* Sizes (Multi-select + Search + A-Z) */}
+                            <FilterWithChip<string>
+                                label="All Sizes"
+                                searchPlaceholder="Cari ukuran..."
+                                options={sizeOptions}
+                                value={extraFilters?.size ?? []}
+                                onChange={(val) => setExtraFilters((prev) => ({ ...prev, size: val }))}
+                            />
 
-                    {/* Sort */}
-                    <select
-                        value={extraFilters?.sortBy ? `${extraFilters.sortBy}:${extraFilters.direction || ''}` : ''}
-                        onChange={(e) => {
-                            const [sortBy, direction] = e.target.value.split(':');
-                            setExtraFilters({
-                                ...extraFilters,
-                                sortBy: sortBy || undefined,
-                                direction: direction === 'asc' || direction === 'desc' ? direction : undefined,
-                            });
-                        }}
-                        className={`${extraFilters?.sortBy ? 'border-[#A27163]' : 'border-white'} scrollbar-hide col-span-2 w-full overflow-x-auto rounded-none border-2 bg-white px-2 py-2 text-sm text-slate-800 shadow-none transition-all duration-400 focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none md:col-span-1`}
-                    >
-                        <option value="">Sort By</option>
-                        <option value="price_after_discount:asc">Price: Low-High</option>
-                        <option value="price_after_discount:desc">Price: High-Low</option>
-                        <option value="name:asc">Name: A-Z</option>
-                        <option value="stock:2">Stock: 2 Pcs (Available Only)</option>
-                    </select>
+                            {/* Sort */}
+                            <select
+                                value={extraFilters?.sortBy ? `${extraFilters.sortBy}:${extraFilters.direction || ''}` : ''}
+                                onChange={(e) => {
+                                    const [sortBy, direction] = e.target.value.split(':');
+                                    setExtraFilters({
+                                        ...extraFilters,
+                                        sortBy: sortBy || undefined,
+                                        direction: direction === 'asc' || direction === 'desc' ? direction : undefined,
+                                    });
+                                }}
+                                className={`${extraFilters?.sortBy ? 'border-[#A27163]' : 'border-[#E6D9CE]'
+                                    } scrollbar-hide col-span-2 h-10 w-full cursor-pointer overflow-x-auto rounded-xl border bg-white px-3 text-sm text-[#2E2522] shadow-none [color-scheme:light] transition-colors focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none md:col-span-1`}
+                            >
+                                <option value="">Sort By</option>
+                                <option value="price_after_discount:asc">Price: Low-High</option>
+                                <option value="price_after_discount:desc">Price: High-Low</option>
+                                <option value="name:asc">Name: A-Z</option>
+                                <option value="stock:2">Stock: 2 Pcs (Available Only)</option>
+                            </select>
 
-                    <div className={`col-span-full mt-3 flex w-full items-center justify-center gap-2 transition-all duration-500`}>
-                        <button
-                            type="button"
-                            onClick={applyFilter}
-                            className="w-full cursor-pointer bg-[#A27163] px-3 py-2 text-white transition duration-300 hover:bg-[#905e51]"
-                        >
-                            Apply
-                        </button>
-                        <button
-                            type="button"
-                            onClick={clearFilter}
-                            className="w-full cursor-pointer bg-[#bc8f83] px-3 py-2 text-white transition duration-300 hover:bg-[#c19386]"
-                        >
-                            Clear
-                        </button>
+                            <div className="col-span-full mt-1 flex w-full items-center justify-center gap-2.5">
+                                <button
+                                    type="button"
+                                    onClick={applyFilter}
+                                    className="w-full cursor-pointer rounded-xl bg-[#7D5748] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#6A483B]"
+                                >
+                                    Apply
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={clearFilter}
+                                    className="w-full cursor-pointer rounded-xl bg-[#DFD5CA] px-4 py-2.5 text-sm font-medium text-[#3D3430] transition-colors hover:bg-[#D2C6B8]"
+                                >
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };
 
