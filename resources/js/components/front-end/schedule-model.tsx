@@ -186,7 +186,7 @@ const ScheduleModal = ({ isUnclose, onClose, baseFilters, branchs, redirectPath 
                                 name="duration"
                                 value={form.duration}
                                 onChange={handleChange}
-                                className="font-display w-20 [appearance:textfield] bg-transparent text-center text-lg font-medium text-[#2A221E] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                className="font-dm-sans w-20 [appearance:textfield] bg-transparent text-center text-sm font-medium text-[#2A221E] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                             />
 
                             {/* plus */}

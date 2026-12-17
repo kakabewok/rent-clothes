@@ -171,7 +171,7 @@ class HomeController extends Controller
         $this->getExtraFilters($query, $extraFilters, $isAvailable, $startDate, $endDate);
 
         // Pagination
-        $products = $query->paginate(24);
+        $products = $query->paginate(config('constants.items_per_page'));
 
         // mark out of stock and add two field
         $products->getCollection()->transform(function ($product) {

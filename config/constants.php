@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'items_per_page' => 24,
     'providers' => [
             'BCA',
             'Mandiri',

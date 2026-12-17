@@ -51,7 +51,7 @@ const PaginationView = ({ meta }: { meta: PaginationMeta }) => {
                                             <PaginationLink
                                                 isActive={meta.current_page === page}
                                                 size={undefined}
-                                                className={`w-full rounded-none border-none bg-[#A27163] px-3 py-2 text-xs text-white hover:bg-[#8d5f54] md:text-sm ${meta.current_page === page
+                                                className={`w-full rounded-none border-none bg-[#A27163] px-3 py-2 text-lg text-white hover:bg-[#8d5f54] md:text-xl ${meta.current_page === page
                                                     ? 'pointer-events-none bg-[#A27163] text-white opacity-70'
                                                     : 'bg-[#A27163] text-white hover:bg-[#8d5f54]'
                                                     }`}
