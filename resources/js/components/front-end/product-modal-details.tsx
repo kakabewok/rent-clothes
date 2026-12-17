@@ -44,7 +44,7 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                     <p className="mb-1 font-dm-sans text-xs text-slate-500 md:text-md lg:text-[14px]">by {brand?.name}</p>
                     <p className="mb-1 font-dm-sans text-xs text-slate-500 md:text-md lg:text-[14px]">code {code}</p>
                     <hr className="my-2 border-t border-slate-200" />
-                    <div className="mt-0 flex items-center gap-2">
+                    <div className="font-dm-sans mt-0 flex items-center gap-2">
                         {price_detail?.discount ? (
                             <>
                                 <span className="font-dm-sans md:text-lg text-sm font-semibold text-slate-700">
