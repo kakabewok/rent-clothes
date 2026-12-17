@@ -24,7 +24,7 @@ export default function CalendarToggle({ allSizesUnavailable, product }: Calenda
             >
                 <div className="flex items-center justify-center gap-2">
                     <Calendar size={17} />
-                    <span className="text-sm">
+                    <span className="text-sm md:text-md font-semibold">
                         {showCalendar ? 'Tutup ' : 'Lihat '}
                         Ketersediaan
                     </span>

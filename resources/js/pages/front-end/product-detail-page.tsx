@@ -2,13 +2,13 @@ import FullPreviewImage from '@/components/front-end/full-preview-image';
 import ImageThumbnail from '@/components/front-end/image-thumbnail';
 import ProductModalDetails from '@/components/front-end/product-modal-details';
 import { Button } from '@/components/ui/button';
-import { CarouselApi } from '@/components/ui/carousel';
+import { Carousel, CarouselApi, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import FrontEndLayout from '@/layouts/front-end-layout';
 import { getBackToCatalogUrl } from '@/lib/catalog-navigation';
 import { AppSetting, Branch, Filter, Product } from '@/types/models';
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, PackageX } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ArrowLeft, ChevronLeft, ChevronRight, PackageX } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 
 interface ProductDetailPageProps {
     product: Product | null;
@@ -17,21 +17,27 @@ interface ProductDetailPageProps {
     baseFilters: Filter;
 }
 
+const FALLBACK_IMAGE = 'https://plus.unsplash.com/premium_photo-1675186049409-f9f8f60ebb5e?q=80&w=687&auto=format&fit=crop';
+
 export default function ProductDetailPage({ product, appSetting, branchs, baseFilters }: ProductDetailPageProps) {
-    const [selectedImage, setSelectedImage] = useState<string>(product?.cover_image ?? '');
+    const [selectedIndex, setSelectedIndex] = useState<number>(0);
     const [previewImage, setPreviewImage] = useState<string | null>(null);
-    const [api, setApi] = useState<CarouselApi>();
+    const [mainApi, setMainApi] = useState<CarouselApi>();
+    const [previewApi, setPreviewApi] = useState<CarouselApi>();
     const [showHint, setShowHint] = useState<boolean>(true);
     const [showGalleryHint, setShowGalleryHint] = useState<boolean>(true);
     const [backUrl, setBackUrl] = useState<string>('/');
 
-    const images = product ? [product.cover_image, ...(product.images ?? [])].filter((img): img is string => Boolean(img)) : [];
-    const fallbackImage = images[0] ?? '';
-    const selectedIndex = images.findIndex((img) => img === previewImage || img === selectedImage);
+    const images = useMemo(
+        () => (product ? [product.cover_image, ...(product.images ?? [])].filter((img): img is string => Boolean(img)) : []),
+        [product],
+    );
+    const selectedImage = images[selectedIndex] ?? '';
 
     useEffect(() => {
-        setSelectedImage(product?.cover_image ?? fallbackImage);
-    }, [product?.id, product?.cover_image, fallbackImage]);
+        setSelectedIndex(0);
+        mainApi?.scrollTo(0, true);
+    }, [product?.id, mainApi]);
 
     useEffect(() => {
         setBackUrl(getBackToCatalogUrl(baseFilters));
@@ -43,10 +49,25 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
     }, []);
 
     useEffect(() => {
-        if (api && selectedIndex >= 0) {
-            api.scrollTo(selectedIndex, true);
+        if (!mainApi) return;
+
+        const handleSelect = () => {
+            setSelectedIndex(mainApi.selectedScrollSnap());
+        };
+
+        handleSelect();
+        mainApi.on('select', handleSelect);
+        return () => {
+            mainApi.off('select', handleSelect);
+        };
+    }, [mainApi]);
+
+    useEffect(() => {
+        if (previewApi && previewImage) {
+            const idx = images.findIndex((img) => img === previewImage);
+            previewApi.scrollTo(idx >= 0 ? idx : selectedIndex, true);
         }
-    }, [api, selectedIndex]);
+    }, [previewApi, previewImage, selectedIndex, images]);
 
     useEffect(() => {
         if (previewImage) {
@@ -55,6 +76,11 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
             return () => clearTimeout(timer);
         }
     }, [previewImage]);
+
+    const handleThumbnailSelect = (index: number) => {
+        setSelectedIndex(index);
+        mainApi?.scrollTo(index);
+    };
 
     const handlePreview = (image: string) => {
         if (!image) return;
@@ -68,7 +94,7 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
         <FrontEndLayout appSetting={appSetting} branchs={branchs} baseFilters={baseFilters}>
             <Head title={product ? product.name : 'Produk Tidak Ditemukan'} />
 
-            <div className="mx-auto w-full px-4 py-6 md:px-12 md:py-8 lg:px-16">
+            <div className="mx-auto w-full px-4 py-6 md:px-6 md:py-8 lg:px-8">
                 <div className="mb-6 border-b border-slate-200 pb-4">
                     <Link
                         href={backUrl}
@@ -94,7 +120,7 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
-                        {/* Left: Gallery */}
+                        {/* Left: Swipeable Gallery */}
                         <div className="flex items-start gap-2 md:gap-4">
                             {images.length > 0 && (
                                 <div className="scrollbar-hide max-h-[540px] w-17 flex-shrink-0 overflow-y-auto lg:w-20">
@@ -105,32 +131,80 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                                                 img={img}
                                                 i={i}
                                                 selectedImage={selectedImage}
-                                                setSelectedImage={setSelectedImage}
+                                                setSelectedImage={() => handleThumbnailSelect(i)}
                                             />
                                         ))}
                                     </div>
                                 </div>
                             )}
 
-                            <div
-                                role="button"
-                                tabIndex={0}
-                                onClick={() => handlePreview(selectedImage)}
-                                onKeyDown={(e) => e.key === 'Enter' && handlePreview(selectedImage)}
-                                className="relative flex aspect-[2/3] w-full flex-1 cursor-zoom-in items-center justify-center overflow-hidden bg-slate-100"
-                            >
-                                <img
-                                    src={
-                                        selectedImage
-                                            ? `/storage/${selectedImage}`
-                                            : 'https://plus.unsplash.com/premium_photo-1675186049409-f9f8f60ebb5e?q=80&w=687&auto=format&fit=crop'
-                                    }
-                                    alt={product.name}
-                                    className="h-full w-full object-cover"
-                                />
+                            <div className="relative flex-1 overflow-hidden bg-slate-100">
+                                {images.length > 0 ? (
+                                    <Carousel
+                                        setApi={setMainApi}
+                                        opts={{ loop: images.length > 1, watchDrag: images.length > 1 }}
+                                        className="w-full"
+                                    >
+                                        <CarouselContent className="ml-0">
+                                            {images.map((img, i) => (
+                                                <CarouselItem key={`${img}-${i}`} className="pl-0">
+                                                    <div
+                                                        role="button"
+                                                        tabIndex={0}
+                                                        onClick={() => handlePreview(img)}
+                                                        onKeyDown={(e) => e.key === 'Enter' && handlePreview(img)}
+                                                        className="relative aspect-[2/3] w-full cursor-zoom-in overflow-hidden bg-slate-100"
+                                                    >
+                                                        <img
+                                                            src={`/storage/${img}`}
+                                                            alt={`${product.name} ${i + 1}`}
+                                                            className="h-full w-full object-cover select-none"
+                                                            draggable={false}
+                                                        />
+                                                    </div>
+                                                </CarouselItem>
+                                            ))}
+                                        </CarouselContent>
+                                    </Carousel>
+                                ) : (
+                                    <div className="aspect-[2/3] w-full overflow-hidden bg-slate-100">
+                                        <img src={FALLBACK_IMAGE} alt={product.name} className="h-full w-full object-cover" />
+                                    </div>
+                                )}
 
-                                {showGalleryHint && (
-                                    <div className="animate-fade-out pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25">
+                                {images.length > 1 && (
+                                    <>
+                                        <button
+                                            type="button"
+                                            aria-label="Gambar sebelumnya"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                mainApi?.scrollPrev();
+                                            }}
+                                            className="absolute top-1/2 left-2 z-10 flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-slate-800 shadow-sm backdrop-blur-xs transition hover:bg-white md:h-5 md:w-5 lg:h-8 lg:w-8"
+                                        >
+                                            <ChevronLeft className="h-3 w-3 md:h-3 md:w-3 lg:h-4 lg:w-4" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            aria-label="Gambar berikutnya"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                mainApi?.scrollNext();
+                                            }}
+                                            className="absolute top-1/2 right-2 z-10 flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-slate-800 shadow-sm backdrop-blur-xs transition hover:bg-white md:h-5 md:w-5 lg:h-8 lg:w-8"
+                                        >
+                                            <ChevronRight className="h-3 w-3 md:h-3 md:w-3 lg:h-4 lg:w-4" />
+                                        </button>
+
+                                        <span className="pointer-events-none absolute right-2 bottom-2 z-10 rounded-full bg-black/55 px-2.5 py-0.5 font-dm-sans text-[9px] font-medium text-white">
+                                            {selectedIndex + 1} / {images.length}
+                                        </span>
+                                    </>
+                                )}
+
+                                {showGalleryHint && images.length > 0 && (
+                                    <div className="animate-fade-out pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/25">
                                         <span className="text-md font-semibold text-white md:text-lg">Click to View Larger</span>
                                     </div>
                                 )}
@@ -149,7 +223,7 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
             </div>
 
             {previewImage && images.length > 0 && (
-                <FullPreviewImage setPreviewImage={setPreviewImage} setApi={setApi} images={images} showHint={showHint} />
+                <FullPreviewImage setPreviewImage={setPreviewImage} setApi={setPreviewApi} images={images} showHint={showHint} />
             )}
         </FrontEndLayout>
     );

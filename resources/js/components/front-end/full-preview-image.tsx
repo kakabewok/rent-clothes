@@ -41,11 +41,11 @@ const FullPreviewImage = ({ setPreviewImage, setApi, images, showHint }: FullPre
                     images.length > 1 && (
                         <>
                             <CarouselPrevious
-                                className="absolute top-1/2 z-[80] hidden h-14 w-14 -translate-y-1/2 cursor-pointer bg-second text-black hover:bg-first md:left-5 md:flex"
+                                className="absolute top-1/2 left-2 z-[80] flex h-9 w-9 -translate-y-1/2 cursor-pointer bg-white/85 text-slate-800 hover:bg-white/70 md:left-5 md:h-12 md:w-12 transition duration-300"
                                 variant="default"
                             />
                             <CarouselNext
-                                className="absolute top-1/2 z-[80] hidden h-14 w-14 -translate-y-1/2 cursor-pointer bg-second text-black hover:bg-first md:right-5 md:flex"
+                                className="absolute top-1/2 right-2 z-[80] flex h-9 w-9 -translate-y-1/2 cursor-pointer bg-white/85 text-slate-800 hover:bg-white/70 md:right-5 md:h-12 md:w-12 transition duration-300"
                                 variant="default"
                             />
                         </>

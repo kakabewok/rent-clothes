@@ -33,7 +33,7 @@ const ProductList = ({ products, baseFilters, types = [], banners = [] }: Produc
     return (
         <div className="w-full">
             <div className="mx-auto px-4 py-4 md:px-12 md:py-6 lg:px-16">
-                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
                     Your Style Pick <br />
                     {selectedTypeNames.length > 0 && <span className="text-[#A27163] text-base md:text-xl"> {selectedTypeNames.join(', ')}</span>}
                 </h2>
@@ -42,7 +42,7 @@ const ProductList = ({ products, baseFilters, types = [], banners = [] }: Produc
                         data.map((product: Product) => <ProductCard key={product.id} product={product} baseFilters={baseFilters} />)
                     ) : (
                         <div className="col-span-full grid h-100 place-items-center">
-                            <p className="text-center text-sm text-slate-700">No products available at the moment.</p>
+                            <p className="font-dm-sans text-center text-sm text-slate-700">No products available at the moment.</p>
                         </div>
                     )}
                 </div>

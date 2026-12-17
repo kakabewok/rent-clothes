@@ -53,7 +53,7 @@ const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProp
                         href={`/form`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
+                        className="text-sm md:text-md lg:text-[16px] font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Order Form
                     </a>
@@ -61,14 +61,14 @@ const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProp
                     <Link
                         href="/cara-pemesanan"
                         onClick={handleInfoNavigation}
-                        className="cursor-pointer text-sm font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
+                        className="cursor-pointer text-sm md:text-md lg:text-[16px] font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Cara Pemesanan
                     </Link>
                     <Link
                         href="/syarat-ketentuan"
                         onClick={handleInfoNavigation}
-                        className="cursor-pointer text-sm font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
+                        className="cursor-pointer text-sm md:text-md lg:text-[16px] font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Syarat & Ketentuan
                     </Link>
@@ -76,7 +76,7 @@ const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProp
                         href={`https://wa.me/${formatWhatsAppNumber(whatsapp_number ?? '628877935678')}?text=${encodeURIComponent(message)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
+                        className="text-sm md:text-md lg:text-[16px] font-medium whitespace-nowrap text-slate-700 transition-colors duration-300 hover:text-first"
                     >
                         Kontak
                     </a>
@@ -88,7 +88,7 @@ const NavBar = ({ setting, setShowScheduleModal, catalogHref = '/' }: navBarProp
                         onClick={() => {
                             setShowScheduleModal(true);
                         }}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#A27163] px-4 py-1.5 text-sm font-semibold whitespace-nowrap text-white shadow-xs transition-all duration-300 hover:bg-[#8d5a4d]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#A27163] px-4 py-1.5 text-sm md:text-md lg:text-[15px] font-semibold whitespace-nowrap text-white shadow-xs transition-all duration-300 hover:bg-[#8d5a4d]"
                     >
                         <CalendarCheck className="h-4 w-4" />
                         <span>Cek Jadwal</span>

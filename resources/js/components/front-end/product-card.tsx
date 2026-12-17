@@ -24,7 +24,7 @@ const ProductCard = ({ product, baseFilters }: ProductProps) => {
                 {/* Ribbon badge */}
                 {ribbon && !product.is_out_of_stock && (
                     <div className={`absolute top-2 left-2 z-10 rounded-lg px-2 py-0.5 shadow-xs ${ribbonColorClass}`}>
-                        <p className="text-[11px] font-semibold tracking-wide text-white lg:text-sm">{ribbon}</p>
+                        <p className="text-[12px] font-bold tracking-wide text-white lg:text-sm">{ribbon}</p>
                     </div>
                 )}
 
