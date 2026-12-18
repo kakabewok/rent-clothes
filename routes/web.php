@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ImageController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Mail\OrderFormSubmitted;
@@ -33,6 +34,20 @@ Route::get('/generate-sitemap', function () {
     return 'Sitemap generated!';
 });
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
+Route::get('/media/{width}/{path}', [ImageController::class, 'show'])
+    ->withoutMiddleware([
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
+        \App\Http\Middleware\HandleAppearance::class,
+        \App\Http\Middleware\HandleInertiaRequests::class,
+        \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
+    ])
+    ->where('width', '240|400|640|960|1280')
+    ->where('path', '.*')
+    ->name('media.show');
 Route::get('/detail/{code}', [ProductController::class, 'detail'])->name('products.detail');
 Route::get('/cara-pemesanan', [HomeController::class, 'howToOrder'])->name('how-to-order');
 Route::get('/syarat-ketentuan', [HomeController::class, 'termsAndConditions'])->name('terms-and-conditions');

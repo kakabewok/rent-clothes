@@ -1,11 +1,11 @@
 import FloatingWhatsapp from '@/components/front-end/floating-whatsapp';
 import Footer from '@/components/front-end/footer';
 import NavBar from '@/components/front-end/nav-bar';
-import ScheduleModal from '@/components/front-end/schedule-model';
 import { getBackToCatalogUrl } from '@/lib/catalog-navigation';
 import { AppSetting, Branch, Filter } from '@/types/models';
-import { ReactNode, useEffect, useState } from 'react';
-import { Toaster } from 'sonner';
+import { lazy, ReactNode, Suspense, useEffect, useState } from 'react';
+
+const ScheduleModal = lazy(() => import('@/components/front-end/schedule-model'));
 
 interface FrontEndLayoutProps {
     appSetting: AppSetting | null;
@@ -48,9 +48,7 @@ export default function FrontEndLayout({
 
     return (
         <div className="w-full bg-gray-50 [color-scheme:light]">
-            <Toaster position="top-center" />
-            {/* <div className="relative mx-auto flex min-h-screen max-w-screen-xl flex-col bg-white"></div> // before
-            <div className="relative mx-auto flex min-h-screen w-full max-w-screen-2xl flex-col bg-white"></div> // after */}
+            {/* <Toaster position="top-center" /> */}
             <div className="relative mx-auto flex min-h-screen w-full max-w-[1400px] flex-col bg-white">
                 <NavBar setting={safeSetting} setShowScheduleModal={setShowScheduleModal} catalogHref={catalogHref} />
 
@@ -60,13 +58,15 @@ export default function FrontEndLayout({
                 <FloatingWhatsapp whatsapp_number={safeSetting.whatsapp_number} />
 
                 {showScheduleModal && (
-                    <ScheduleModal
-                        branchs={branchs}
-                        baseFilters={baseFilters}
-                        isUnclose={forceScheduleModal}
-                        redirectPath={scheduleRedirectPath}
-                        onClose={() => setShowScheduleModal(false)}
-                    />
+                    <Suspense fallback={null}>
+                        <ScheduleModal
+                            branchs={branchs}
+                            baseFilters={baseFilters}
+                            isUnclose={forceScheduleModal}
+                            redirectPath={scheduleRedirectPath}
+                            onClose={() => setShowScheduleModal(false)}
+                        />
+                    </Suspense>
                 )}
             </div>
         </div>

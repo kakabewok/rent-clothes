@@ -14,17 +14,22 @@
     <meta name="apple-mobile-web-app-title" content="Qatiarent">
     <link rel="apple-touch-icon" href="/android-chrome-512x512.png">
 
-    <!-- Google tag (gtag.js) for google analitycs-->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YSV2T775CJ"></script>
+    <!-- Google tag (gtag.js) deferred until after page load to protect FCP/LCP -->
     <script>
         window.dataLayer = window.dataLayer || [];
-
         function gtag() {
             dataLayer.push(arguments);
         }
-        gtag('js', new Date());
-
-        gtag('config', 'G-YSV2T775CJ');
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YSV2T775CJ';
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', 'G-YSV2T775CJ');
+            }, 0);
+        }, { once: true });
     </script>
 
 
@@ -65,7 +70,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
 
     @routes
     @viteReactRefresh

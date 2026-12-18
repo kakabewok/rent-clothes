@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { FieldLabel } from '@/components/ui/field';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { getMediaUrl } from '@/lib/media';
 import { cn } from '@/lib/utils';
 import { Product } from '@/types/models';
 import { Check, ChevronsUpDown } from 'lucide-react';
@@ -73,8 +74,10 @@ export function ProductSelect({
                                         >
                                             {/* cover image */}
                                             <img
-                                                src={`/storage/${p.cover_image}`}
+                                                src={getMediaUrl(p.cover_image, 240)}
                                                 alt={p.name}
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="h-27 w-15 rounded-none border border-slate-100 object-cover"
                                             />
 

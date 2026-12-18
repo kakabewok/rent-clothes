@@ -40,7 +40,9 @@ const ProductList = ({ products, baseFilters, types = [], banners = [] }: Produc
                 {/* <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4 xl:gap-x-8"> */}
                 <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-3 md:grid-cols-4 xl:gap-x-5 xl:gap-y-5 lg:gap-x-5 lg:gap-y-5">
                     {data.length > 0 ? (
-                        data.map((product: Product) => <ProductCard key={product.id} product={product} baseFilters={baseFilters} />)
+                        data.map((product: Product, index: number) => (
+                            <ProductCard key={product.id} product={product} baseFilters={baseFilters} priority={index < 4} />
+                        ))
                     ) : (
                         <div className="col-span-full grid h-100 place-items-center">
                             <p className="font-dm-sans text-center text-sm text-slate-700">No products available at the moment.</p>

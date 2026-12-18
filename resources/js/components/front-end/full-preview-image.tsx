@@ -1,3 +1,4 @@
+import { getMediaUrl } from '@/lib/media';
 import { Carousel, CarouselApi, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '../ui/carousel';
 import SwipeHandIcon from './swipe-hand-icon';
 
@@ -28,8 +29,9 @@ const FullPreviewImage = ({ setPreviewImage, setApi, images, showHint }: FullPre
                         <CarouselItem key={i}>
                             <div className="flex h-full w-full flex-shrink-0 items-center justify-center">
                                 <img
-                                    src={`/storage/${slide}`}
+                                    src={getMediaUrl(slide, 1280)}
                                     loading="lazy"
+                                    decoding="async"
                                     alt={`Image gallery ${i}`}
                                     className="max-h-[95vh] max-w-[95vw] object-contain"
                                 />

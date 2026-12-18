@@ -45,3 +45,17 @@
 - [ ] Fix calendar grid date generation on the **Product Detail** availability calendar so full months (including 6-week months like December 2026 and all dates through the end of the month) render completely without missing or truncated days.
 - [ ] Fix low-contrast / washed-out text colors on calendar day numbers and weekday headers (`Sen`–`Min`) so dates and availability states (`Available` vs. `Full Booked`) remain clearly legible.
 - [ ] Verify date formatting/timezone consistency and test across multiple months (28/30/31-day months and 5- vs. 6-row layouts) on both desktop and mobile viewports.
+
+## Milestone 8: Web Performance Optimization
+> **Strict Rule:** Do **NOT** alter the visual design, layout, spacing, colors, or typography at all if avoidable. All optimizations must be strictly under-the-hood (loading strategy, asset delivery, bundling, and caching) while keeping exact visual parity.
+>
+> **Baseline Audit (`staging-qatiarent.shop`, 2026-12-18):**
+> - **Mobile Score:** 66/100 (measured `2026-12-18 13:50:17`) — Speed Index: **8.1s**, Largest Contentful Paint (LCP): **5.0s**, First Contentful Paint (FCP): **3.4s**, Total Blocking Time (TBT): **110ms**, Cumulative Layout Shift (CLS): **0.049**.
+> - **Desktop Score:** 85/100 (measured `2026-12-18 13:49:26`).
+> - **Target:** Push Mobile score and Desktop score into the green zone (90+) where feasible, prioritizing LCP, Speed Index, and FCP reductions with **zero visual changes**.
+
+- [x] **LCP & Hero/Catalog Image Optimization:** Audit above-the-fold media (category banner cards, product detail preview, catalog cards), apply proper responsive sizing (`srcset`/dimensions), modern formats/compression, `fetchPriority="high"` on LCP image, and lazy-loading below-the-fold assets without changing rendered image dimensions or crop.
+- [x] **Font Loading Optimization (Cormorant Garamond & DM Sans):** Preload critical font weights, use `font-display: swap`, and trim unused weights/subsets to reduce FCP and Speed Index bottlenecks while keeping the exact same rendered fonts.
+- [x] **JS/CSS Bundle & Hydration Trim:** Code-split heavy modals/calendars/gallery components, defer non-critical scripts, and eliminate render-blocking assets while keeping TBT low (`<= 150ms`).
+- [x] **Layout Stability & Caching:** Preserve CLS (`<= 0.05` / green), reserve explicit aspect ratios matching current UI dimensions, and verify HTTP cache/compression headers on staging.
+- [ ] **Re-Benchmark & Visual/Regression QA:** Re-run mobile and desktop performance tests on `staging-qatiarent.shop`, record before/after metrics, and confirm zero visual changes plus all routes, filters, swipe gallery, and availability calendar still work properly.

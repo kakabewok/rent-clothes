@@ -1,27 +1,25 @@
-const CACHE_NAME = 'qatia-rent-v1';
-const urlsToCache = ['/', '/css/app.css', '/js/app.js'];
+const CACHE_NAME = 'qatia-rent-v2';
 
-// Install Service Worker
-self.addEventListener('install', (event) => {
-    event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)));
+// Install Service Worker without failing on missing legacy asset paths
+self.addEventListener('install', () => {
+    self.skipWaiting();
 });
 
-// Fetch - Network First Strategy
+// Fetch - Network First without intercepting cross-origin or media requests
 self.addEventListener('fetch', (event) => {
+    if (event.request.method !== 'GET') return;
+    const url = new URL(event.request.url);
+    if (url.origin !== self.location.origin) return;
+    if (event.request.mode !== 'navigate') return;
+
     event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
 });
 
 // Activate - Clean old caches
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
-                cacheNames.map((cache) => {
-                    if (cache !== CACHE_NAME) {
-                        return caches.delete(cache);
-                    }
-                }),
-            );
-        }),
+        caches.keys().then((cacheNames) =>
+            Promise.all(cacheNames.filter((cache) => cache !== CACHE_NAME).map((cache) => caches.delete(cache))),
+        ),
     );
 });

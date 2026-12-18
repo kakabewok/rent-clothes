@@ -1,10 +1,12 @@
-import FullPreviewImage from '@/components/front-end/full-preview-image';
 import { CarouselApi } from '@/components/ui/carousel';
 import { getBackToCatalogUrl } from '@/lib/catalog-navigation';
+import { getMediaSrcSet, getMediaUrl } from '@/lib/media';
 import { Filter } from '@/types/models';
 import { Link } from '@inertiajs/react';
 import { ArrowLeft, ImageOff } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+
+const FullPreviewImage = lazy(() => import('@/components/front-end/full-preview-image'));
 
 interface InfoImageGalleryProps {
     title: string;
@@ -13,19 +15,30 @@ interface InfoImageGalleryProps {
     emptyMessage: string;
 }
 
-function VerticalInfoImage({ src, alt, loading }: { src: string; alt: string; loading: 'eager' | 'lazy' }) {
-    const [loaded, setLoaded] = useState(false);
-
+function VerticalInfoImage({
+    src,
+    srcSet,
+    alt,
+    loading,
+    fetchPriority,
+}: {
+    src: string;
+    srcSet?: string;
+    alt: string;
+    loading: 'eager' | 'lazy';
+    fetchPriority: 'high' | 'auto';
+}) {
     return (
         <div className="relative w-full overflow-hidden">
-            {!loaded && <div className="h-64 md:w-2/3 w-full md:mx-auto animate-pulse bg-slate-100 md:h-96" />}
             <img
                 src={src}
+                srcSet={srcSet}
+                sizes="(max-width: 767px) 96vw, 640px"
                 alt={alt}
                 loading={loading}
-                onLoad={() => setLoaded(true)}
-                onError={() => setLoaded(true)}
-                className={`md:mx-auto h-auto md:w-2/3 w-full object-contain transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+                fetchPriority={fetchPriority}
+                decoding={loading === 'eager' ? 'sync' : 'async'}
+                className="h-auto w-full object-contain md:mx-auto md:w-2/3"
             />
         </div>
     );
@@ -86,9 +99,11 @@ export default function InfoImageGallery({ title, images, baseFilters, emptyMess
                             className="w-full cursor-zoom-in overflow-hidden"
                         >
                             <VerticalInfoImage
-                                src={`/storage/${image}`}
+                                src={getMediaUrl(image, 960)}
+                                srcSet={getMediaSrcSet(image, [640, 960])}
                                 alt={`${title} ${index + 1}`}
                                 loading={index === 0 ? 'eager' : 'lazy'}
+                                fetchPriority={index === 0 ? 'high' : 'auto'}
                             />
                         </div>
                     ))}
@@ -101,7 +116,9 @@ export default function InfoImageGallery({ title, images, baseFilters, emptyMess
             )}
 
             {previewImage && (
-                <FullPreviewImage setPreviewImage={setPreviewImage} setApi={setApi} images={validImages} showHint={showHint} />
+                <Suspense fallback={null}>
+                    <FullPreviewImage setPreviewImage={setPreviewImage} setApi={setApi} images={validImages} showHint={showHint} />
+                </Suspense>
             )}
         </div>
     );

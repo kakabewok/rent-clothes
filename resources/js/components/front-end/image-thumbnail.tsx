@@ -1,3 +1,4 @@
+import { getMediaUrl } from '@/lib/media';
 import { useState } from 'react';
 
 interface ImageThumbnailProps {
@@ -19,8 +20,10 @@ const ImageThumbnail = ({ img, i, selectedImage, setSelectedImage }: ImageThumbn
             {!isImageLoaded && <div className="absolute inset-0 z-10 h-25 w-full animate-pulse bg-slate-100" />}
 
             <img
-                src={`/storage/${img}`}
+                src={getMediaUrl(img, 240)}
                 alt={`Thumbnail ${i + 1}`}
+                loading="lazy"
+                decoding="async"
                 className={`h-25 w-full object-cover transition-opacity duration-300 ${isImageLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onLoad={() => setIsImageLoaded(true)}
             />

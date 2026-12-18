@@ -1,3 +1,4 @@
+import { getMediaSrcSet, getMediaUrl } from '@/lib/media';
 import { Banner } from '@/types/models';
 import { router, usePage } from '@inertiajs/react';
 import { Check } from 'lucide-react';
@@ -42,7 +43,7 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
     return (
         <section aria-label="Kategori Pilihan" className="w-full px-4 pt-3 pb-2 md:px-12 md:pt-5 lg:px-16">
             <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-                {cards.map((banner) => {
+                {cards.map((banner, index) => {
                     const primaryImage = banner.images?.[0];
                     const label = banner.title?.trim() || banner.type?.name || 'Kategori';
                     const isActive = Boolean(banner.type_id) && activeTypeIds.includes(String(banner.type_id));
@@ -59,11 +60,17 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
                             <div className="aspect-[4/3] w-full overflow-hidden">
                                 {primaryImage ? (
                                     <BannerImage
-                                        src={`/storage/${primaryImage}`}
+                                        src={getMediaUrl(primaryImage, 640)}
+                                        srcSet={getMediaSrcSet(primaryImage, [400, 640])}
+                                        sizes="(max-width: 767px) 46vw, 24vw"
                                         alt={label}
                                         className="h-full w-full"
                                         imageClassName="object-cover transition-transform duration-500 group-hover:scale-105"
                                         loading="eager"
+                                        fetchPriority={index < 2 ? 'high' : 'auto'}
+                                        decoding={index < 2 ? 'sync' : 'async'}
+                                        width={640}
+                                        height={480}
                                     />
                                 ) : (
                                     <div className="flex h-full w-full items-center justify-center bg-slate-200 text-xs text-slate-500">

@@ -37,6 +37,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
     const [suggestions, setSuggestions] = useState<Product[]>([]);
     const searchContainerRef = useRef<HTMLDivElement>(null);
     const [allProductsAvailable, setAllProductsAvailable] = useState<Product[]>([]);
+    const hasFetchedProductsRef = useRef<boolean>(false);
 
     const sizeOptions = useMemo(
         () => [...SIZE_LIST].sort((a, b) => a.localeCompare(b)).map((size) => ({ id: size, name: size })),
@@ -44,19 +45,22 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
     );
 
     useEffect(() => {
+        if (!showSearch || hasFetchedProductsRef.current) return;
+
         const fetchProductsAvail = async () => {
             try {
                 const res = await axios.get(`/api/products`, {
                     params: baseFilters,
                 });
                 setAllProductsAvailable(res.data as Product[]);
+                hasFetchedProductsRef.current = true;
             } catch (error) {
                 console.error('Error fetching products available:', error);
             }
         };
 
         fetchProductsAvail();
-    }, [baseFilters]);
+    }, [showSearch, baseFilters]);
 
     useEffect(() => {
         const queryString = url.includes('?') ? url.split('?')[1] : typeof window !== 'undefined' ? window.location.search : '';

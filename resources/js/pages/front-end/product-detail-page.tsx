@@ -1,14 +1,16 @@
-import FullPreviewImage from '@/components/front-end/full-preview-image';
 import ImageThumbnail from '@/components/front-end/image-thumbnail';
 import ProductModalDetails from '@/components/front-end/product-modal-details';
 import { Button } from '@/components/ui/button';
 import { Carousel, CarouselApi, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import FrontEndLayout from '@/layouts/front-end-layout';
 import { getBackToCatalogUrl } from '@/lib/catalog-navigation';
+import { getMediaSrcSet, getMediaUrl } from '@/lib/media';
 import { AppSetting, Branch, Filter, Product } from '@/types/models';
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, ChevronLeft, ChevronRight, PackageX } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+
+const FullPreviewImage = lazy(() => import('@/components/front-end/full-preview-image'));
 
 interface ProductDetailPageProps {
     product: Product | null;
@@ -156,8 +158,15 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                                                         className="relative aspect-[2/3] w-full cursor-zoom-in overflow-hidden bg-slate-100"
                                                     >
                                                         <img
-                                                            src={`/storage/${img}`}
+                                                            src={getMediaUrl(img, 960)}
+                                                            srcSet={getMediaSrcSet(img, [640, 960])}
+                                                            sizes="(max-width: 767px) 84vw, 45vw"
                                                             alt={`${product.name} ${i + 1}`}
+                                                            width={640}
+                                                            height={960}
+                                                            loading={i === 0 ? 'eager' : 'lazy'}
+                                                            decoding={i === 0 ? 'sync' : 'async'}
+                                                            fetchPriority={i === 0 ? 'high' : 'auto'}
                                                             className="h-full w-full object-cover select-none"
                                                             draggable={false}
                                                         />
@@ -223,7 +232,9 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
             </div>
 
             {previewImage && images.length > 0 && (
-                <FullPreviewImage setPreviewImage={setPreviewImage} setApi={setPreviewApi} images={images} showHint={showHint} />
+                <Suspense fallback={null}>
+                    <FullPreviewImage setPreviewImage={setPreviewImage} setApi={setPreviewApi} images={images} showHint={showHint} />
+                </Suspense>
             )}
         </FrontEndLayout>
     );

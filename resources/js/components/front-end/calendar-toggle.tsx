@@ -2,8 +2,9 @@
 import { Product } from '@/types/models';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar } from 'lucide-react';
-import { useState } from 'react';
-import AvailabilityCalendar from './availability-calendar';
+import { lazy, Suspense, useState } from 'react';
+
+const AvailabilityCalendar = lazy(() => import('./availability-calendar'));
 
 interface CalendarToggleProps {
     allSizesUnavailable: boolean;
@@ -41,7 +42,9 @@ export default function CalendarToggle({ allSizesUnavailable, product }: Calenda
                         transition={{ duration: 0.3, ease: 'easeInOut' }}
                         className="overflow-hidden"
                     >
-                        <AvailabilityCalendar bookedDates={product.booked_dates ?? []} />
+                        <Suspense fallback={<div className="py-6 text-center text-xs text-slate-500">Memuat kalender...</div>}>
+                            <AvailabilityCalendar bookedDates={product.booked_dates ?? []} />
+                        </Suspense>
                     </motion.div>
                 )}
             </AnimatePresence>
