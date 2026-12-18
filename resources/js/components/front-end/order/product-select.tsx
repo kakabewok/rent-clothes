@@ -55,7 +55,7 @@ export function ProductSelect({
 
                 <PopoverContent className="mt-1 w-[var(--radix-popover-trigger-width)] rounded-xl border-[#E2D6CC] bg-white p-0 text-[#2E2522] shadow-lg [color-scheme:light]">
                     <Command>
-                        <CommandInput placeholder="Cari produk..." />
+                        <CommandInput placeholder="Cari produk..." className='font-dm-sans' />
                         <CommandList>
                             <CommandEmpty>{loading ? 'Memuat produk...' : 'Tidak ada produk tersedia'}</CommandEmpty>
 
@@ -69,7 +69,7 @@ export function ProductSelect({
                                                 onChange(p.id);
                                                 setOpen(false);
                                             }}
-                                            className="flex items-center gap-3 py-2"
+                                            className="flex items-center gap-3 py-2 cursor-pointer"
                                         >
                                             {/* cover image */}
                                             <img
@@ -79,7 +79,7 @@ export function ProductSelect({
                                             />
 
                                             {/* Info */}
-                                            <div className="flex flex-col">
+                                            <div className="flex flex-col font-dm-sans">
                                                 <span className="text-sm font-medium text-gray-900 dark:text-white">{p.name}</span>
                                                 <span className="text-xs text-slate-500 dark:text-slate-400">{p.code ?? '-'}</span>
                                                 <span className="text-xs text-slate-800 dark:text-white">{p.brand?.name ?? '-'}</span>
@@ -88,7 +88,7 @@ export function ProductSelect({
                                             {/* Check Icon */}
                                             <Check
                                                 className={cn(
-                                                    'ml-auto h-4 w-4 text-primary dark:text-white',
+                                                    'ml-auto h-4 w-4 md:h-6 md:w-6 text-primary dark:text-white font-bold',
                                                     value === p.id ? 'opacity-100' : 'opacity-0',
                                                 )}
                                             />

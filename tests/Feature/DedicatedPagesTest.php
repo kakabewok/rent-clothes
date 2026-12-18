@@ -4,6 +4,8 @@ use App\Models\AppSetting;
 use App\Models\Branch;
 use App\Models\Brand;
 use App\Models\Color;
+use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\PriceDetail;
 use App\Models\Product;
 use App\Models\Size;
@@ -117,5 +119,44 @@ it('renders dedicated cara pemesanan and syarat ketentuan pages', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('front-end/terms-and-conditions-page')
             ->has('appSetting.tnc_image', 1)
+        );
+});
+
+it('returns complete Y-m-d booked_dates across month boundaries on product detail page', function () {
+    $branch = Branch::factory()->create();
+    AppSetting::create(['app_name' => 'Qatia Rent']);
+
+    $product = Product::factory()->create([
+        'code' => 'QT-CAL-01',
+        'branch_id' => $branch->id,
+    ]);
+    $size = Size::create([
+        'product_id' => $product->id,
+        'size' => 'Fit M',
+        'quantity' => 1,
+        'availability' => true,
+    ]);
+
+    $order = Order::factory()->create(['status' => 'process']);
+    OrderItem::factory()->create([
+        'order_id' => $order->id,
+        'product_id' => $product->id,
+        'size_id' => $size->id,
+        'quantity' => 1,
+        'use_by_date' => '2026-12-31',
+        'estimated_delivery_date' => '2026-12-29',
+        'estimated_return_date' => '2027-01-02',
+    ]);
+
+    $this->get('/detail/QT-CAL-01?useByDate=31-12-2026&duration=1&city=' . $branch->id . '&shippingType=Next+day')
+        ->assertStatus(200)
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('product.booked_dates', [
+                '2026-12-29',
+                '2026-12-30',
+                '2026-12-31',
+                '2027-01-01',
+                '2027-01-02',
+            ])
         );
 });

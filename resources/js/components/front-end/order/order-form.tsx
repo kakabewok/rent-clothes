@@ -228,32 +228,32 @@ export default function OrderForm({ setting }: OrderFormProps) {
 
         const message = encodeURIComponent(
             `Halo! Aku udah isi form order, berikut detail pesanannya:\n\n` +
-                `DATA DIRI\n` +
-                `Nama: ${payload.name}\n` +
-                `Nama Penerima: ${payload.recipient}\n` +
-                `Instagram: ${payload.social_media}\n` +
-                `No. HP: ${payload.phone_number}\n` +
-                `Foto KTP: ${payload.identity_image ? 'Sudah diupload' : 'Belum diupload'}\n\n` +
-                `Alamat: ${payload.address}\n\n` +
-                `Expedisi: ${payload.expedition}\n\n` +
-                `Catatan: ${payload.desc ?? '-'}\n\n` +
-                payload.items
-                    .map(
-                        (item: OrderItemData, i: number) =>
-                            `ORDER ${i + 1}\n` +
-                            `Produk: ${item.product_name}\n` +
-                            `Tipe: ${item.type ?? '-'}\n` +
-                            `Jumlah: ${item.quantity}\n` +
-                            `Tanggal Kirim: ${format(item.estimated_delivery_date, 'EEEE, dd MMM yyyy', { locale: id })}\n` +
-                            `Tanggal Pakai: ${format(item.use_by_date, 'EEEE, dd MMM yyyy', { locale: id })}\n` +
-                            `Tanggal Kembali: ${format(item.estimated_return_date, 'EEEE, dd MMM yyyy', { locale: id })}`,
-                    )
-                    .join('\n\n') +
-                `\n\nPENGEMBALIAN DEPOSIT\n` +
-                `Nama Bank: ${payload.provider_name}\n` +
-                `Nama Pemilik Akun: ${payload.account_holder}\n` +
-                `No. Rekening: ${payload.account_number}\n\n` +
-                `Mohon konfirmasinya ya, terima kasih.`,
+            `DATA DIRI\n` +
+            `Nama: ${payload.name}\n` +
+            `Nama Penerima: ${payload.recipient}\n` +
+            `Instagram: ${payload.social_media}\n` +
+            `No. HP: ${payload.phone_number}\n` +
+            `Foto KTP: ${payload.identity_image ? 'Sudah diupload' : 'Belum diupload'}\n\n` +
+            `Alamat: ${payload.address}\n\n` +
+            `Expedisi: ${payload.expedition}\n\n` +
+            `Catatan: ${payload.desc ?? '-'}\n\n` +
+            payload.items
+                .map(
+                    (item: OrderItemData, i: number) =>
+                        `ORDER ${i + 1}\n` +
+                        `Produk: ${item.product_name}\n` +
+                        `Tipe: ${item.type ?? '-'}\n` +
+                        `Jumlah: ${item.quantity}\n` +
+                        `Tanggal Kirim: ${format(item.estimated_delivery_date, 'EEEE, dd MMM yyyy', { locale: id })}\n` +
+                        `Tanggal Pakai: ${format(item.use_by_date, 'EEEE, dd MMM yyyy', { locale: id })}\n` +
+                        `Tanggal Kembali: ${format(item.estimated_return_date, 'EEEE, dd MMM yyyy', { locale: id })}`,
+                )
+                .join('\n\n') +
+            `\n\nPENGEMBALIAN DEPOSIT\n` +
+            `Nama Bank: ${payload.provider_name}\n` +
+            `Nama Pemilik Akun: ${payload.account_holder}\n` +
+            `No. Rekening: ${payload.account_number}\n\n` +
+            `Mohon konfirmasinya ya, terima kasih.`,
         );
 
         return `https://wa.me/${formatWhatsAppNumber(setting.whatsapp_number ?? '628877935678')}?text=${message}`;
@@ -510,9 +510,9 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                             >
                                                 <SelectValue placeholder="PAXEL" />
                                             </SelectTrigger>
-                                            <SelectContent className="cursor-pointer rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
+                                            <SelectContent className="font-dm-sans cursor-pointer rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                                                 {EXPEDITION_OPTIONS.map((exp, i) => (
-                                                    <SelectItem key={i} value={exp}>
+                                                    <SelectItem key={i} value={exp} className='cursor-pointer'>
                                                         {exp.toUpperCase()}
                                                     </SelectItem>
                                                 ))}
@@ -669,9 +669,9 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                     >
                                                                         <SelectValue placeholder="Pilih Jenis Pengiriman" />
                                                                     </SelectTrigger>
-                                                                    <SelectContent className="rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
+                                                                    <SelectContent className="font-dm-sans rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                                                                         {SHIPPING_OPTIONS.map((opt, i) => (
-                                                                            <SelectItem key={i} value={opt.value}>
+                                                                            <SelectItem key={i} value={opt.value} className='cursor-pointer'>
                                                                                 {opt.label}
                                                                             </SelectItem>
                                                                         ))}
@@ -913,7 +913,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                         >
                                                                             <SelectValue placeholder="Pilih Ukuran" />
                                                                         </SelectTrigger>
-                                                                        <SelectContent className="rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
+                                                                        <SelectContent className="font-dm-sans rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                                                                             {getSelectedProduct(item, index) ? (
                                                                                 getSelectedProduct(item, index)?.sizes?.map((size) => (
                                                                                     <SelectItem key={size.id} value={size.id.toString()}>
@@ -953,7 +953,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                         >
                                                                             <SelectValue placeholder="Pilih Tipe" />
                                                                         </SelectTrigger>
-                                                                        <SelectContent className="rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
+                                                                        <SelectContent className="font-dm-sans rounded-xl border-[#E2D6CC] bg-white text-sm text-[#2E2522] shadow-md">
                                                                             <SelectItem value="-">Pilih Tipe</SelectItem>
                                                                             <SelectItem value="Hijab">Hijab</SelectItem>
                                                                             <SelectItem value="Non Hijab">Non Hijab</SelectItem>
@@ -1006,7 +1006,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                             }}
                                                         />
                                                     </FieldGroup>
-                                                )} 
+                                                )}
                                             </div>
                                         </CollapsibleContent>
                                     </Collapsible>
@@ -1024,14 +1024,14 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                         append({
                                             product_id: 0,
                                             size_id: 0,
-                                    type: '',
-                                    quantity: 1,
-                                    rent_periode: 1,
-                                    shipping: SHIPPING_OPTIONS[1].value,
-                                    use_by_date: startOfDay(addDays(startOfDay(new Date()), 2)),
-                                    estimated_delivery_date: startOfDay(new Date()),
-                                    estimated_return_date: startOfDay(addDays(startOfDay(new Date()), 3)),
-                                })
+                                            type: '',
+                                            quantity: 1,
+                                            rent_periode: 1,
+                                            shipping: SHIPPING_OPTIONS[1].value,
+                                            use_by_date: startOfDay(addDays(startOfDay(new Date()), 2)),
+                                            estimated_delivery_date: startOfDay(new Date()),
+                                            estimated_return_date: startOfDay(addDays(startOfDay(new Date()), 3)),
+                                        })
                                     }
                                     className="mt-4 h-10.5 w-full cursor-pointer rounded-xl border border-dashed border-[#B9AAA0] !bg-white text-sm font-medium text-[#2E2522] transition duration-300 hover:!bg-[#FAF2EB] hover:text-[#2E2522]"
                                 >
@@ -1040,7 +1040,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                             )
                         }
                         {/* button add item */}
-                        
+
                         {/* ## items    */}
 
                         {/* ## return info            */}

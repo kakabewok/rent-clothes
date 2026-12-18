@@ -40,3 +40,8 @@
 - [x] **Redesign Pop-Up Cek Jadwal (`docs/ref/new-pop-up-cek-jadwal.png`):** Inspect the screenshot and update the **Cek Jadwal Ketersediaan** pop-up/modal design (layout, spacing, header/controls, and visual polish) while maintaining responsive viewport fit and existing schedule-checking behavior.
 - [x] **Redesign Form Order (`docs/ref/new-form-order.png`):** Inspect the screenshot and update the order form visual design (field layout, spacing, labels, buttons, and container styling) while keeping form submission/validation intact and responsive on desktop and mobile.
 - [x] **Responsive & Visual Parity QA:** Compare all five updated components side-by-side against their `docs/ref/*.png` screenshots across desktop and mobile widths, checking for overflow, alignment drift, or regressions in existing features.
+
+## Milestone 7: Product Detail Availability Calendar Bug Fix
+- [ ] Fix calendar grid date generation on the **Product Detail** availability calendar so full months (including 6-week months like December 2026 and all dates through the end of the month) render completely without missing or truncated days.
+- [ ] Fix low-contrast / washed-out text colors on calendar day numbers and weekday headers (`Sen`–`Min`) so dates and availability states (`Available` vs. `Full Booked`) remain clearly legible.
+- [ ] Verify date formatting/timezone consistency and test across multiple months (28/30/31-day months and 5- vs. 6-row layouts) on both desktop and mobile viewports.
