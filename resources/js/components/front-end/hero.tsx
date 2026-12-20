@@ -42,7 +42,7 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
 
     return (
         <section aria-label="Kategori Pilihan" className="w-full px-4 pt-3 pb-2 md:px-12 md:pt-5 lg:px-16">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
                 {cards.map((banner, index) => {
                     const primaryImage = banner.images?.[0];
                     const label = banner.title?.trim() || banner.type?.name || 'Kategori';
@@ -54,7 +54,7 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
                             type="button"
                             onClick={() => handleBannerClick(banner.type_id)}
                             aria-pressed={isActive}
-                            className={`rounded-md group relative cursor-pointer overflow-hidden border-2 bg-slate-100 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A27163] ${isActive ? 'border-[#43be1a] ring-2 ring-[#43be1a]/10' : 'border-transparent hover:shadow-md'
+                            className={`rounded-md group relative cursor-pointer overflow-hidden bg-slate-100 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A27163] ${isActive ? 'border-[#43be1a] ring-2 ring-[#43be1a]/10' : 'border-transparent hover:shadow-md'
                                 }`}
                         >
                             <div className="aspect-[4/3] w-full overflow-hidden">
@@ -89,7 +89,7 @@ const Hero = ({ banners }: { banners: Banner[] }) => {
                             )}
 
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 pt-8 pb-3">
-                                <p className="truncate text-sm font-semibold tracking-wide text-white md:text-base">{label}</p>
+                                <p className="truncate text-sm font-semibold tracking-wide text-white lg:text-xl md:text-base">{label}</p>
                             </div>
                         </button>
                     );

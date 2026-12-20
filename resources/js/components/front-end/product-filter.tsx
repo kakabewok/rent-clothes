@@ -242,7 +242,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
     const isSearchActive = !!(extraFilters?.search && extraFilters.search.trim() !== '');
 
     return (
-        <section aria-label="Filter dan Pencarian Produk" className="mt-6 w-full px-4 md:px-12 lg:px-16">
+        <section aria-label="Filter dan Pencarian Produk" className="mt-1 lg:mt-1 w-full px-4 md:px-12 lg:px-16">
             <div className="mx-auto w-full max-w-5xl">
                 {/* Pill control bar matching reference */}
                 <div className="grid w-full grid-cols-3 divide-x divide-[#DFCFC4] rounded-full bg-[#FAF2EB] py-2.5 shadow-2xs md:py-3.5">
@@ -309,7 +309,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                                 }
                             }}
                             className={`${extraFilters?.search ? 'border-[#A27163]' : 'border-[#E6D9CE]'
-                                } font-dm-sans w-full rounded-xl border bg-[#FAF2EB]/70 py-2.5 pr-22 pl-4 text-sm text-[#2E2522] shadow-2xs transition-colors placeholder:text-[#9A8E86] focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none`}
+                                } font-dm-sans w-full rounded-xl border bg-[#FAF2EB]/70 py-2.5 pr-22 pl-4 text-sm text-[#2E2522] shadow-none transition-colors placeholder:text-[#9A8E86] focus:border-[#A27163] focus:ring-1 focus:ring-[#A27163] focus:outline-none`}
                         />
 
                         {extraFilters?.search && (

@@ -18,7 +18,7 @@ const ProductCard = ({ product, baseFilters, priority = false }: ProductProps) =
     const detailUrl = buildProductDetailUrl(product.code || String(product.id), baseFilters);
 
     const ribbonColorClass =
-        ribbon === 'Promo' ? 'bg-rose-600' : ribbon === 'New arrival' ? 'bg-emerald-500' : 'bg-emerald-500';
+        ribbon === 'Promo' ? 'bg-[#067A52]' : ribbon === 'New arrival' ? 'bg-[#D45B32]' : 'bg-[#D45B32]';
 
     const imageSrc = product.cover_image ? getMediaUrl(product.cover_image, 400) : FALLBACK_CARD_IMAGE;
     const imageSrcSet = product.cover_image ? getMediaSrcSet(product.cover_image, [240, 400, 640]) : undefined;
@@ -29,7 +29,7 @@ const ProductCard = ({ product, baseFilters, priority = false }: ProductProps) =
                 {/* Ribbon badge */}
                 {ribbon && !product.is_out_of_stock && (
                     <div className={`absolute top-2 left-2 z-10 rounded-lg px-2 py-0.5 shadow-xs ${ribbonColorClass}`}>
-                        <p className="text-[12px] font-bold tracking-wide text-white lg:text-sm">{ribbon}</p>
+                        <p className="font-dm-sans text-[12px] font-bold tracking-wide text-white lg:text-sm">{ribbon}</p>
                     </div>
                 )}
 

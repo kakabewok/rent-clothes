@@ -41,17 +41,17 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 {/* Header info */}
                 <div className="mb-1 md:mt-0 md:mb-0">
                     <h2 className="mb-1 text-2xl font-semibold text-slate-700 md:mb-2 md:text-3xl lg:text-4xl">{productName}</h2>
-                    <p className="mb-1 font-dm-sans text-xs text-slate-500 md:text-md lg:text-[14px]">by {brand?.name}</p>
-                    <p className="mb-1 font-dm-sans text-xs text-slate-500 md:text-md lg:text-[14px]">code {code}</p>
+                    <p className="mb-1 font-dm-sans text-xs text-slate-500 md:text-[14px] lg:text-lg">by {brand?.name}</p>
+                    <p className="mb-1 font-dm-sans text-xs text-slate-500 md:text-[14px] lg:text-lg">code {code}</p>
                     <hr className="my-2 border-t border-slate-200" />
                     <div className="font-dm-sans mt-0 flex items-center gap-2">
                         {price_detail?.discount ? (
                             <>
-                                <span className="font-dm-sans md:text-lg text-sm font-semibold text-slate-700">
+                                <span className="font-dm-sans md:text-lg lg:text-xl text-sm font-semibold text-slate-700">
                                     {formatRupiah(price_detail?.price_after_discount ?? 0)}
                                 </span>
-                                <span className="font-dm-sans animate-pulse text-xs md:text-sm text-slate-400 line-through">{formatRupiah(price_detail?.rent_price)}</span>
-                                <span className="font-dm-sans ml-2 animate-pulse bg-red-600 px-2 py-0.5 text-xs md:text-sm font-bold text-white">
+                                <span className="font-dm-sans animate-pulse text-xs md:text-md lg:text-lg text-slate-400 line-through">{formatRupiah(price_detail?.rent_price)}</span>
+                                <span className="font-dm-sans ml-2 animate-pulse bg-red-600 px-2 py-0.5 text-xs md:text-md lg:text-lg font-bold text-white">
                                     -{price_detail?.discount}%
                                 </span>
                             </>
@@ -68,11 +68,11 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 <div className="border-b border-slate-200 pt-2 pb-4">
                     {product.stock_breakdown && product.stock_breakdown.length > 0 ? (
                         <>
-                            <h4 className="text-lg lg:text-xl font-semibold text-slate-700">
+                            <h4 className="text-lg lg:text-xl font-bold text-slate-700">
                                 <span>Stok Tersedia</span>
                             </h4>
 
-                            <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-dm-sans text-xs lg:text-xs">
+                            <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-dm-sans text-xs lg:text-[16px]">
                                 {product.stock_breakdown.map((item) => (
                                     <React.Fragment key={item.size}>
                                         <span className="text-slate-500">{item.size}</span>
@@ -87,12 +87,12 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 </div>
 
                 {/* desc */}
-                <h2 className="mt-4 text-lg lg:text-xl font-semibold text-slate-700">Deskripsi</h2>
-                <div className="font-dm-sans prose mt-2 max-w-none text-[13px] text-slate-500" dangerouslySetInnerHTML={{ __html: description ?? '' }} />
+                <h2 className="mt-4 text-lg lg:text-xl font-bold text-slate-700">Deskripsi</h2>
+                <div className="font-dm-sans prose mt-2 max-w-none text-[13px] lg:text-[16px] text-slate-500" dangerouslySetInnerHTML={{ __html: description ?? '' }} />
 
                 {/* additional desc*/}
                 <div className="mt-3 border-b border-slate-200 pb-3">
-                    <table className="font-dm-sans text-[13px] text-slate-500">
+                    <table className="font-dm-sans text-[13px] lg:text-[16px] text-slate-500">
                         <tbody>
                             {types && types.length > 0 && (
                                 <tr>
@@ -133,8 +133,8 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
 
                 {/* additional info */}
                 <div className="mt-3">
-                    <h2 className="mb-1 text-lg lg:text-xl font-semibold text-slate-700">Informasi Tambahan</h2>
-                    <table className="font-dm-sans text-xs text-slate-500">
+                    <h2 className="mb-1 text-lg lg:text-xl font-bold text-slate-700">Informasi Tambahan</h2>
+                    <table className="font-dm-sans text-xs lg:text-[16px] text-slate-500">
                         <tbody>
                             <tr>
                                 <td className="pr-2">Deposit</td>
@@ -186,7 +186,7 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                     className={`w-full ${product.stock_breakdown && product.stock_breakdown.length > 0 ? 'md:w-1/2' : ''}`}
                 >
                     <Button
-                        className={`text-sm lg:text-[16px] w-full cursor-pointer rounded-sm transition-all duration-500 ${product.stock_breakdown && product.stock_breakdown.length > 0
+                        className={`text-sm lg:text-lg w-full cursor-pointer rounded-sm transition-all duration-500 ${product.stock_breakdown && product.stock_breakdown.length > 0
                             ? 'bg-[#565449] text-white hover:bg-[#565449]'
                             : 'cursor-not-allowed bg-slate-300 text-slate-500 hover:bg-slate-200'
                             }`}
@@ -198,7 +198,7 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 {product.stock_breakdown && product.stock_breakdown.length > 0 && (
                     <a href="/form" target="_blank" rel="noopener noreferrer" className="w-full md:w-1/2">
                         <Button
-                            className={`text-sm lg:text-[16px] w-full cursor-pointer rounded-sm bg-[#A27163] text-white transition-all duration-300 hover:bg-[#976456]`}
+                            className={`text-sm lg:text-lg w-full cursor-pointer rounded-sm bg-[#A27163] text-white transition-all duration-300 hover:bg-[#976456]`}
                         >
                             <ShoppingCart className="h-6 w-6" />
                             Rent Now

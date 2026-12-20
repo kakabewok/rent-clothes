@@ -92,8 +92,8 @@
 <meta property="og:title" content="Qatia Rent - Sewa Pakaian Mudah & Cepat" />
 <meta property="og:description"
     content="Koleksi pakaian eksklusif untuk setiap acara. Nikmati pengalaman sewa yang nyaman, cepat, dan berkualitas tinggi." />
-<meta property="og:image" content="https://qatiarent-development.site/storage/android-chrome-512x512.png" />
-<meta property="og:url" content="https://qatiarent-development.site" />
+<meta property="og:image" content="https://qatiarent.com/storage/android-chrome-512x512.png" />
+<meta property="og:url" content="https://qatiarent.com" />
 <meta property="og:type" content="website" />
 {{-- custom --}}
 

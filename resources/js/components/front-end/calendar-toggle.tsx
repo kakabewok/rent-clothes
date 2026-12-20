@@ -21,11 +21,11 @@ export default function CalendarToggle({ allSizesUnavailable, product }: Calenda
             <button
                 type="button"
                 onClick={() => setShowCalendar((prev) => !prev)}
-                className="cursor-pointer rounded-sm bg-green-600 px-3 py-2 text-sm font-medium text-white transition-all md:text-sm"
+                className="cursor-pointer rounded-sm bg-[#C6416A] px-3 py-2 text-sm font-medium text-white transition-all md:text-sm"
             >
                 <div className="flex items-center justify-center gap-2">
                     <Calendar size={17} />
-                    <span className="text-sm md:text-md font-semibold">
+                    <span className="text-sm md:text-md lg:text-lg font-semibold">
                         {showCalendar ? 'Tutup ' : 'Lihat '}
                         Ketersediaan
                     </span>

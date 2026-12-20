@@ -42,7 +42,7 @@ const ProductCardContent = ({ product }: { product: Product }) => {
                 </h2>
 
                 <div className="font-dm-sans">
-                    <h3 className="font-dm-sans mb-1 truncate text-xs lg:text-sm text-slate-500 lg:mb-1.5">By {brand?.name}</h3>
+                    <p className="mb-1 truncate text-xs lg:text-sm text-slate-400 lg:mb-1.5">By {brand?.name}</p>
 
                     <p className="text-[12px] md:text-[13px] font-semibold text-slate-700 lg:text-[15px]">
                         {formatRupiah(price_detail?.price_after_discount)}

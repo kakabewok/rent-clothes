@@ -96,13 +96,13 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
         <FrontEndLayout appSetting={appSetting} branchs={branchs} baseFilters={baseFilters}>
             <Head title={product ? product.name : 'Produk Tidak Ditemukan'} />
 
-            <div className="mx-auto w-full px-4 py-6 md:px-6 md:py-8 lg:px-8">
+            <div className="mx-auto w-full px-4 pt-6 pb-3 md:px-6 md:pt-8 md:pb-2 lg:px-8">
                 <div className="mb-6 border-b border-slate-200 pb-4">
                     <Link
                         href={backUrl}
-                        className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-first"
+                        className="inline-flex items-center gap-2 text-sm lg:text-xl font-medium text-slate-600 transition-colors hover:text-first"
                     >
-                        <ArrowLeft className="h-4 w-4" />
+                        <ArrowLeft className="h-4 w-4 lg:h-6 lg:w-6" />
                         <span>Kembali</span>
                     </Link>
                 </div>

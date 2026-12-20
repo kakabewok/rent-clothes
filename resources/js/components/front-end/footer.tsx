@@ -29,26 +29,26 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
                     {/* general info */}
                     <div className="">
                         <AppLogo setting={setting} logoSize={160} />
-                        <p className="my-3 text-left text-sm text-slate-500 md:my-5 md:text-sm">
+                        <p className="font-dm-sans mb-3 text-left text-sm text-slate-400 md:mb-3 md:text-md">
                             {description ??
                                 'Koleksi pakaian eksklusif untuk setiap acara. Nikmati pengalaman sewa yang nyaman, cepat, dan berkualitas tinggi.'}
                         </p>
                         <div className="flex items-center space-x-1">
                             <MapPin className="h-4 w-4 text-first md:h-5 md:w-5" />
-                            <span className="text-sm text-slate-500 md:text-sm">{address ?? 'Bandung, Indonesia'}</span>
+                            <span className="font-dm-sans text-sm text-slate-400 md:text-md">{address ?? 'Bandung, Indonesia'}</span>
                         </div>
                     </div>
 
                     {/* service info */}
                     <div className="pl-0 md:pl-11">
-                        <h4 className="md:text-md lg:text-[16px] mb-2 text-sm font-bold md:mb-3">Informasi</h4>
-                        <ul className="space-y-1 text-sm md:text-sm">
+                        <h4 className="md:text-lg lg:text-lg mb-1 text-md font-bold md:mb-1">Informasi</h4>
+                        <ul className="space-y-1 text-sm md:text-sm lg:text-md font-dm-sans">
                             <li>
                                 <button
                                     onClick={() => {
                                         setShowScheduleModal(true);
                                     }}
-                                    className="cursor-pointer text-slate-500 transition duration-300 hover:text-first"
+                                    className="cursor-pointer text-slate-400 transition duration-300 hover:text-first"
                                 >
                                     Cek Jadwal
                                 </button>
@@ -57,7 +57,7 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
                                 <Link
                                     href="/cara-pemesanan"
                                     onClick={handleInfoNavigation}
-                                    className="cursor-pointer text-slate-500 transition duration-300 hover:text-first"
+                                    className="cursor-pointer text-slate-400 transition duration-300 hover:text-first"
                                 >
                                     Cara Pemesanan
                                 </Link>
@@ -66,7 +66,7 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
                                 <Link
                                     href="/syarat-ketentuan"
                                     onClick={handleInfoNavigation}
-                                    className="cursor-pointer text-slate-500 transition duration-300 hover:text-first"
+                                    className="cursor-pointer text-slate-400 transition duration-300 hover:text-first"
                                 >
                                     Syarat & Ketentuan
                                 </Link>
@@ -79,7 +79,7 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
                                     href={`/form`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="cursor-pointer text-slate-500 transition duration-300 hover:text-first"
+                                    className="cursor-pointer text-slate-400 transition duration-300 hover:text-first"
                                 >
                                     <ShoppingBag className="-mt-1 mr-0.5 inline-block h-4 w-4" /> Form Order
                                 </a>
@@ -89,13 +89,13 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
 
                     {/* medsos */}
                     <div>
-                        <h4 className="md:text-md lg:text-[16px] mb-2 text-sm font-semibold md:mb-3">Media Sosial</h4>
-                        <ul className="space-y-1">
+                        <h4 className="md:text-lg lg:text-lg mb-1 text-md font-semibold md:mb-1">Media Sosial</h4>
+                        <ul className="space-y-1 font-dm-sans">
                             <li>
                                 <a
                                     href={`https://www.instagram.com/${instagram ?? 'qatia.rent'}`}
                                     target="_blank"
-                                    className="flex items-center text-sm text-slate-500 transition duration-300 hover:text-first md:text-sm"
+                                    className="flex items-center text-sm text-slate-400 transition duration-300 hover:text-first md:text-md"
                                 >
                                     <Instagram className="mr-1 inline h-4 w-4 text-first" />
                                     {instagram ?? 'qatia.rent'}
@@ -106,8 +106,8 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
 
                     {/* kontak */}
                     <div>
-                        <h4 className="md:text-md lg:text-[16px] mb-2 text-sm font-semibold md:mb-3">Kontak</h4>
-                        <div className="space-y-1 md:space-y-2">
+                        <h4 className="md:text-lg lg:text-lg mb-1 text-md font-semibold md:mb-1">Kontak</h4>
+                        <div className="space-y-1 md:space-y-2 font-dm-sans">
                             <div className="flex items-center space-x-1">
                                 <MessageCircle className="h-4 w-4 text-first" />
                                 <a
@@ -115,7 +115,7 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    <span className="text-sm text-slate-500 transition duration-300 hover:text-first md:text-sm">
+                                    <span className="text-sm text-slate-400 transition duration-300 hover:text-first md:text-sm lg:text-md">
                                         {whatsapp_number?.trim() ?? '08877935678'}
                                     </span>
                                 </a>
@@ -123,7 +123,7 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
                             {email && (
                                 <div className="flex items-center space-x-1">
                                     <Mail className="h-4 w-4 text-first" />
-                                    <span className="text-sm text-slate-500 md:text-sm">{email}</span>
+                                    <span className="text-sm text-slate-400 md:text-sm lg:text-md">{email}</span>
                                 </div>
                             )}
                         </div>
@@ -131,7 +131,7 @@ const Footer = ({ setting, setShowScheduleModal }: FooterProps) => {
                 </div>
 
                 <div className="mt-16 text-center">
-                    <p className="text-sm font-semibold text-slate-500">&copy; 2025 {app_name ?? 'Qatiarent'}. All rights reserved.</p>
+                    <p className="font-dm-sans text-sm md:text-md font-normal text-slate-400">&copy; 2025 {app_name ?? 'Qatiarent'}. All rights reserved.</p>
                 </div>
             </div>
         </footer>

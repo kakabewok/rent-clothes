@@ -23,7 +23,7 @@ const NoteBox = ({ branchs }: { branchs: Branch[] }) => {
     const branchName = branchs.find((b) => b.id.toString() === filter.city)?.name || 'Bandung';
 
     return (
-        <section aria-label="Jadwal Sewa" className="my-6 w-full px-4 md:my-8 md:px-12 lg:px-16">
+        <section aria-label="Jadwal Sewa" className="my-3 w-full px-4 md:my-3.5 md:px-12 lg:px-16">
             <div className="mx-auto w-full rounded-2xl border border-[#EBE2DA] bg-white px-4 py-4 shadow-xs md:px-6 md:py-5">
                 <div className="flex flex-col gap-2 md:gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-5">
                     {/* Header: Calendar icon + Rental Schedule */}
