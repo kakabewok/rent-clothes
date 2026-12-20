@@ -125,7 +125,7 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                         {/* Left: Swipeable Gallery */}
                         <div className="flex items-start gap-2 md:gap-4">
                             {images.length > 0 && (
-                                <div className="scrollbar-hide max-h-[540px] w-17 flex-shrink-0 overflow-y-auto lg:w-20">
+                                <div className="hidden md:flex scrollbar-hide max-h-[540px] w-17 flex-shrink-0 overflow-y-auto lg:w-20">
                                     <div className="flex flex-col gap-1 md:gap-2">
                                         {images.map((img, i) => (
                                             <ImageThumbnail
@@ -206,7 +206,32 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                                             <ChevronRight className="h-3 w-3 md:h-3 md:w-3 lg:h-4 lg:w-4" />
                                         </button>
 
-                                        <span className="pointer-events-none absolute right-2 bottom-2 z-10 rounded-full bg-black/55 px-2.5 py-0.5 font-dm-sans text-[9px] font-medium text-white">
+                                        <div
+                                            className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-2 md:hidden"
+                                            role="tablist"
+                                            aria-label="Indikator gambar"
+                                        >
+                                            {images.map((_, i) => {
+                                                const isActive = i === selectedIndex;
+                                                return (
+                                                    <button
+                                                        key={`dot-${i}`}
+                                                        type="button"
+                                                        role="tab"
+                                                        aria-selected={isActive}
+                                                        aria-label={`Gambar ${i + 1} dari ${images.length}`}
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            handleThumbnailSelect(i);
+                                                        }}
+                                                        className={`h-2.5 w-2.5 cursor-pointer rounded-full border-[1.5px] border-white shadow-xs transition-all duration-200 ${isActive ? 'bg-white' : 'bg-transparent hover:bg-white/30'
+                                                            }`}
+                                                    />
+                                                );
+                                            })}
+                                        </div>
+
+                                        <span className="hidden md:flex pointer-events-none absolute right-2 bottom-2 z-10 rounded-full bg-black/55 px-2.5 py-0.5 font-dm-sans text-[9px] font-medium text-white">
                                             {selectedIndex + 1} / {images.length}
                                         </span>
                                     </>
