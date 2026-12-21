@@ -648,7 +648,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
 
                                         <CollapsibleContent className="space-y-6 border-t border-[#E5DAD0] bg-white p-4">
                                             <div key={field.id} className="space-y-4 rounded-xl border border-[#EAE0D7] bg-[#FDFBF9] p-4">
-                                                <FieldGroup className="grid grid-cols-1 gap-4">
+                                                <FieldGroup className="grid grid-cols-1 gap-4 min-w-0">
                                                     {/* Shipping */}
                                                     <Controller
                                                         name={`items.${index}.shipping`}
@@ -689,7 +689,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                         name={`items.${index}.use_by_date`}
                                                         control={control}
                                                         render={({ field, fieldState }) => (
-                                                            <Field data-invalid={fieldState.invalid}>
+                                                            <Field data-invalid={fieldState.invalid} className="min-w-0">
                                                                 <FieldLabel className="text-sm font-medium text-[#2E2522]" htmlFor="use_by_date">
                                                                     Tanggal digunakan <span className="text-red-500">*</span>
                                                                 </FieldLabel>
@@ -734,8 +734,10 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                     />
 
                                                     {/* estimated delivery & return date */}
-                                                    <div className="col-span-full w-full">
-                                                        <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+                                                    {/* <div className="col-span-full w-full">
+                                                        <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2"> */}
+                                                    <div className="col-span-full w-full min-w-0">
+                                                        <div className="grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
                                                             {/* estimated_delivery_date */}
                                                             <Controller
                                                                 name={`items.${index}.estimated_delivery_date`}
@@ -747,7 +749,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                             : null;
 
                                                                     return (
-                                                                        <Field data-invalid={fieldState.invalid}>
+                                                                        <Field data-invalid={fieldState.invalid} className="min-w-0">
                                                                             <FieldLabel
                                                                                 className="text-sm font-medium text-[#2E2522]"
                                                                                 htmlFor="estimated_delivery_date"
@@ -784,7 +786,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                                                                             : null;
 
                                                                     return (
-                                                                        <Field data-invalid={fieldState.invalid}>
+                                                                        <Field data-invalid={fieldState.invalid} className="min-w-0">
                                                                             <FieldLabel
                                                                                 className="text-sm font-medium text-[#2E2522]"
                                                                                 htmlFor="estimated_return_date"
@@ -1210,7 +1212,7 @@ export default function OrderForm({ setting }: OrderFormProps) {
                         </Button>
                     </CardFooter>
                 </form>
-            </Card>
-        </div>
+            </Card >
+        </div >
     );
 }
