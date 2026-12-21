@@ -49,7 +49,8 @@ export default function FrontEndLayout({
     return (
         <div className="w-full bg-gray-50 [color-scheme:light]">
             {/* <Toaster position="top-center" /> */}
-            <div className="relative mx-auto flex min-h-screen w-full max-w-[1450px] flex-col bg-white">
+            {/* <div className="relative mx-auto flex min-h-screen w-full max-w-[1450px] flex-col bg-white"> */}
+            <div className="relative flex min-h-screen w-full flex-col bg-white">
                 <NavBar setting={safeSetting} setShowScheduleModal={setShowScheduleModal} catalogHref={catalogHref} />
 
                 <main className="flex-1">{children}</main>
