@@ -60,12 +60,12 @@ const ProductCardContent = ({ product }: { product: Product }) => {
                         <div className="mt-1.5 flex flex-wrap items-center gap-1 lg:mt-3">
                             <Tag className="h-3.5 w-3.5 text-green-700 md:h-4 md:w-4" />
                             {types.slice(0, 2).map((t) => (
-                                <span key={t.id} className="rounded bg-green-50 px-1.5 py-0.5 text-xs font-medium text-green-700 lg:text-[13.5px]">
+                                <span key={t.id} className="rounded bg-green-50 px-1.5 py-0.5 text-[11px] font-medium text-green-700 lg:text-[13.5px]">
                                     {t.name}
                                 </span>
                             ))}
                             {types.length > 2 && (
-                                <span className="rounded bg-green-50 px-1.5 py-0.5 text-xs font-medium text-green-700 lg:text-[13.5px]">+{types.length - 2}</span>
+                                <span className="rounded bg-green-50 px-1.5 py-0.5 text-[11px] font-medium text-green-700 lg:text-[13.5px]">+{types.length - 2}</span>
                             )}
                         </div>
                     )}

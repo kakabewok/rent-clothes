@@ -16,7 +16,7 @@ It allows customers to browse, book, and manage rental clothing easily, while ad
 
 ### 🛠️ Admin Panel
 
-- Manage products, sizes, stock and galleries.
+- Manage products, categories, sizes, types, stock and galleries.
 - Customer & order management (pending, process, shipping, returned and cancel).
 - Analytics & reports:
     - Total orders
@@ -37,3 +37,5 @@ It allows customers to browse, book, and manage rental clothing easily, while ad
 - Database: MySQL
 
 created by \_kkbwk
+
+updated 22 des 2026
