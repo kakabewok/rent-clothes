@@ -124,9 +124,9 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
                         {/* Left: Swipeable Gallery */}
                         <div className="flex items-start gap-2 md:gap-4">
-                            {images.length > 0 && (
+                            {/* {images.length > 0 && (
                                 <div className="hidden md:flex scrollbar-hide max-h-[540px] w-17 flex-shrink-0 overflow-y-auto lg:w-20">
-                                    <div className="flex flex-col gap-1 md:gap-2">
+                                    <div className="flex flex-col gap-1 md:gap-2 [&>*]:shrink-0">
                                         {images.map((img, i) => (
                                             <ImageThumbnail
                                                 key={`${img}-${i}`}
@@ -136,6 +136,23 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                                                 setSelectedImage={() => handleThumbnailSelect(i)}
                                             />
                                         ))}
+                                    </div>
+                                </div>
+                            )} */}
+                            {images.length > 0 && (
+                                <div className="relative hidden w-17 flex-shrink-0 self-stretch md:block lg:w-20">
+                                    <div className="scrollbar-hide absolute inset-0 overflow-y-auto">
+                                        <div className="flex flex-col gap-1 md:gap-2 [&>*]:shrink-0">
+                                            {images.map((img, i) => (
+                                                <ImageThumbnail
+                                                    key={`${img}-${i}`}
+                                                    img={img}
+                                                    i={i}
+                                                    selectedImage={selectedImage}
+                                                    setSelectedImage={() => handleThumbnailSelect(i)}
+                                                />
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
                             )}
@@ -246,12 +263,24 @@ export default function ProductDetailPage({ product, appSetting, branchs, baseFi
                         </div>
 
                         {/* Right: Product Info & Booking Actions */}
-                        <ProductModalDetails
+                        {/* <ProductModalDetails
                             product={product}
                             contact={appSetting?.whatsapp_number ?? ''}
                             useByDate={baseFilters.useByDate}
                             isPage
-                        />
+                        /> */}
+
+                        {/* Right: Product Info & Booking Actions */}
+                        <div className="relative">
+                            <div className="md:absolute md:inset-0">
+                                <ProductModalDetails
+                                    product={product}
+                                    contact={appSetting?.whatsapp_number ?? ''}
+                                    useByDate={baseFilters.useByDate}
+                                    isPage
+                                />
+                            </div>
+                        </div>
                     </div>
                 )}
             </div>

@@ -35,9 +35,11 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
     const message = createMessage();
 
     return (
-        <div className={isPage ? 'flex w-full flex-col' : 'mt-auto flex h-1/2 w-full flex-col pl-0 md:mt-0 md:h-full md:w-1/2 md:pl-8'}>
+        // <div className={isPage ? 'flex w-full flex-col' : 'mt-auto flex h-1/2 w-full flex-col pl-0 md:mt-0 md:h-full md:w-1/2 md:pl-8'}>
+        <div className={isPage ? 'flex w-full flex-col md:h-full' : 'mt-auto flex h-1/2 w-full flex-col pl-0 md:mt-0 md:h-full md:w-1/2 md:pl-8'}>
             {/* Scrollable content */}
-            <div className={isPage ? 'flex-1' : 'mt-3 flex-1 overflow-y-auto pr-1'}>
+            {/* <div className={isPage ? 'flex-1' : 'mt-3 flex-1 overflow-y-auto pr-1'}> */}
+            <div className={isPage ? 'flex-1 md:min-h-0 md:overflow-y-auto md:pr-3' : 'mt-3 flex-1 overflow-y-auto pr-1'}>
                 {/* Header info */}
                 <div className="mb-1 md:mt-0 md:mb-0">
                     <h2 className="mb-1 text-2xl font-semibold text-slate-700 md:mb-2 md:text-3xl lg:text-4xl">{productName}</h2>
@@ -174,7 +176,8 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 </a>
             </div> */}
 
-            <div className="flex w-full flex-col gap-2 pt-10 md:flex-row">
+            {/* <div className="flex w-full flex-col gap-2 pt-10 md:flex-row"> */}
+            <div className="flex w-full shrink-0 flex-col gap-2 border-none border-slate-200 bg-white pt-10 md:flex-row md:pt-4">
                 <a
                     href={
                         product.stock_breakdown && product.stock_breakdown.length > 0
