@@ -68,7 +68,7 @@
 // }
 
 import { cn } from '@/lib/utils';
-import { isBefore, parseISO, startOfDay } from 'date-fns';
+import { format, isBefore, startOfDay } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { DayPicker, getDefaultClassNames } from 'react-day-picker';
 import 'react-day-picker/style.css';
@@ -81,11 +81,11 @@ export default function AvailabilityCalendar({ bookedDates }: AvailabilityCalend
     const today = startOfDay(new Date());
     const defaultClassNames = getDefaultClassNames();
 
-    const bookedDays = bookedDates.map((d) => startOfDay(parseISO(d)));
-    const isBooked = (day: Date) => bookedDays.some((b) => b.getTime() === startOfDay(day).getTime());
+    const bookedSet = new Set((bookedDates ?? []).map((d) => String(d).slice(0, 10)));
+    const isBooked = (day: Date) => bookedSet.has(format(day, 'yyyy-MM-dd'));
 
     const modifiers = {
-        booked: bookedDays,
+        booked: (day: Date) => isBooked(day),
         past: (day: Date) => isBefore(day, today) && !isBooked(day),
     };
 
@@ -95,8 +95,8 @@ export default function AvailabilityCalendar({ bookedDates }: AvailabilityCalend
                 locale={id}
                 modifiers={modifiers}
                 modifiersClassNames={{
-                    booked: '[&_button]:!bg-red-500 [&_button]:!text-white [&_button]:font-bold',
-                    past: '[&_button]:!text-slate-300',
+                    booked: 'is-booked',
+                    past: 'is-past',
                 }}
                 showOutsideDays
                 captionLayout="label"
@@ -111,10 +111,16 @@ export default function AvailabilityCalendar({ bookedDates }: AvailabilityCalend
                 className={cn(
                     '[&_table]:w-full [&_td]:border [&_td]:border-slate-200 [&_td]:bg-slate-50 [&_td]:text-xs',
                     '[&_.rdp-day]:size-7 sm:[&_.rdp-day]:size-8 [&_td]:text-center [&_td]:align-middle',
+                    // warna dasar
+                    '[&_.rdp-day_button]:!text-slate-800',
+                    // tanggal lampau
+                    '[&_.is-past_button]:!text-slate-300',
+                    // tanggal booked (td + button)
+                    '[&_td.is-booked]:!bg-red-500',
+                    '[&_.is-booked_button]:!bg-red-500 [&_.is-booked_button]:!text-white [&_.is-booked_button]:!font-bold',
                 )}
                 classNames={{
                     caption_label: `${defaultClassNames.caption_label} font-semibold text-slate-900 text-sm`,
-                    day_button: `${defaultClassNames.day_button} !text-slate-800`,
                     weekday: `${defaultClassNames.weekday} !text-slate-500`,
                 }}
             />
