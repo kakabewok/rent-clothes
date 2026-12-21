@@ -28,8 +28,8 @@ const ProductCard = ({ product, baseFilters, priority = false }: ProductProps) =
             <Link href={detailUrl} onClick={() => saveCatalogQuery()} className="block cursor-pointer">
                 {/* Ribbon badge */}
                 {ribbon && !product.is_out_of_stock && (
-                    <div className={`absolute top-2 left-2 z-10 rounded-lg px-2 py-0.5 shadow-xs ${ribbonColorClass}`}>
-                        <p className="font-dm-sans text-[12px] font-bold tracking-wide text-white lg:text-sm">{ribbon}</p>
+                    <div className={`absolute top-2 left-2 z-10 rounded-lg px-[8px] py-0.5 lg:px-2 lg:py-0.5 shadow-xs ${ribbonColorClass}`}>
+                        <p className="font-dm-sans text-[10px] font-normal tracking-wide text-white lg:text-sm">{ribbon}</p>
                     </div>
                 )}
 

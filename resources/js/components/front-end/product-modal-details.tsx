@@ -47,11 +47,11 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                     <div className="font-dm-sans mt-0 flex items-center gap-2">
                         {price_detail?.discount ? (
                             <>
-                                <span className="font-dm-sans md:text-lg lg:text-xl text-sm font-semibold text-slate-700">
+                                <span className="font-dm-sans md:text-[20px] lg:text-[25px] text-[18px] font-semibold text-slate-700">
                                     {formatRupiah(price_detail?.price_after_discount ?? 0)}
                                 </span>
-                                <span className="font-dm-sans animate-pulse text-xs md:text-md lg:text-lg text-slate-400 line-through">{formatRupiah(price_detail?.rent_price)}</span>
-                                <span className="font-dm-sans ml-2 animate-pulse bg-red-600 px-2 py-0.5 text-xs md:text-md lg:text-lg font-bold text-white">
+                                <span className="font-dm-sans animate-pulse text-sm md:text-md lg:text-lg text-slate-400 line-through">{formatRupiah(price_detail?.rent_price)}</span>
+                                <span className="font-dm-sans ml-2 animate-pulse bg-red-600 px-2 py-0.5 text-sm md:text-md lg:text-lg font-bold text-white">
                                     -{price_detail?.discount}%
                                 </span>
                             </>
@@ -68,7 +68,7 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 <div className="border-b border-slate-200 pt-2 pb-4">
                     {product.stock_breakdown && product.stock_breakdown.length > 0 ? (
                         <>
-                            <h4 className="text-lg lg:text-xl font-bold text-slate-700">
+                            <h4 className="text-[20px] lg:text-[25px] font-bold text-slate-700">
                                 <span>Stok Tersedia</span>
                             </h4>
 
@@ -87,7 +87,7 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
                 </div>
 
                 {/* desc */}
-                <h2 className="mt-4 text-lg lg:text-xl font-bold text-slate-700">Deskripsi</h2>
+                <h2 className="mt-4 text-[20px] lg:text-[25px] font-bold text-slate-700">Deskripsi</h2>
                 <div className="font-dm-sans prose mt-2 max-w-none text-[13px] lg:text-[16px] text-slate-500" dangerouslySetInnerHTML={{ __html: description ?? '' }} />
 
                 {/* additional desc*/}
@@ -133,7 +133,7 @@ const ProductModalDetails = ({ product, contact, useByDate, isPage = false }: Pr
 
                 {/* additional info */}
                 <div className="mt-3">
-                    <h2 className="mb-1 text-lg lg:text-xl font-bold text-slate-700">Informasi Tambahan</h2>
+                    <h2 className="mb-1 text-[20px] lg:text-[25px] font-bold text-slate-700">Informasi Tambahan</h2>
                     <table className="font-dm-sans text-xs lg:text-[16px] text-slate-500">
                         <tbody>
                             <tr>
