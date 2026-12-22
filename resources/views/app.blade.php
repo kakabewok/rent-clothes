@@ -14,24 +14,20 @@
     <meta name="apple-mobile-web-app-title" content="Qatiarent">
     <link rel="apple-touch-icon" href="/android-chrome-512x512.png">
 
-    <!-- Google tag (gtag.js) deferred until after page load to protect FCP/LCP -->
+    <!-- Google Tag Manager -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YSV2T775CJ';
-                document.head.appendChild(s);
-                gtag('js', new Date());
-                gtag('config', 'G-YSV2T775CJ');
-            }, 0);
-        }, { once: true });
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WVRKPCR2');
     </script>
-
+    <!-- End Google Tag Manager -->
 
     {{-- Inline script to detect system dark mode preference and apply it immediately --}}
     <script>
@@ -61,13 +57,6 @@
 
     <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
-    {{-- custom --}}
-    <meta name="google-site-verification" content="usf6qRe9Cgqox7Fr8GstqorVqOeUfQg5hZvilNa6bys" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    {{-- custom --}}
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -75,29 +64,43 @@
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     </noscript>
 
+    {{-- custom --}}
+        <title>Qatia Rent - Sewa Pakaian Mudah & Cepat</title>
+        <meta name="google-site-verification" content="usf6qRe9Cgqox7Fr8GstqorVqOeUfQg5hZvilNa6bys" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+        <meta name="description"
+            content='Koleksi pakaian eksklusif untuk setiap acara. Nikmati pengalaman sewa yang nyaman, cepat dan berkualitas tinggi.'>
+        <meta name="keywords"
+            content="qatia rent, qatiarent, sewa pakaian, rental baju, booking online, dress, sewa dress murah, rental dress murah">
+        <meta name="author" content="Qatiarent">
+
+        <meta property="og:title" content="Qatiarent - Sewa Pakaian Mudah & Cepat" />
+        <meta property="og:description"
+            content="Koleksi pakaian eksklusif untuk setiap acara. Nikmati pengalaman sewa yang nyaman, cepat, dan berkualitas tinggi." />
+        <meta property="og:image" content="https://qatiarent.com/storage/android-chrome-512x512.png" />
+        <meta property="og:url" content="https://qatiarent.com" />
+        <meta property="og:type" content="website" />
+    {{-- custom --}}
+
     @routes
     @viteReactRefresh
     @vite(['resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
     @inertiaHead
 </head>
-
-{{-- custom --}}
-<title>Qatia Rent - Sewa Pakaian Mudah & Cepat</title>
-<meta name="description"
-    content='Koleksi pakaian eksklusif untuk setiap acara. Nikmati pengalaman sewa yang nyaman, cepat, dan berkualitas tinggi.'>
-<meta name="keywords"
-    content="qatia rent, qatiarent, sewa pakaian, rental baju, booking online, dress, sewa dress murah, rental dress murah">
-<meta name="author" content="Qatia Rent">
-
-<meta property="og:title" content="Qatia Rent - Sewa Pakaian Mudah & Cepat" />
-<meta property="og:description"
-    content="Koleksi pakaian eksklusif untuk setiap acara. Nikmati pengalaman sewa yang nyaman, cepat, dan berkualitas tinggi." />
-<meta property="og:image" content="https://qatiarent.com/storage/android-chrome-512x512.png" />
-<meta property="og:url" content="https://qatiarent.com" />
-<meta property="og:type" content="website" />
-{{-- custom --}}
-
 <body class="antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-WVRKPCR2"
+            height="0"
+            width="0"
+            style="display: none; visibility: hidden"
+        ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
     @inertia
 </body>
 
