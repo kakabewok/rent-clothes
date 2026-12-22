@@ -1,0 +1,92 @@
+# Jalankan dengan:
+#   docker compose --env-file .env.docker up -d --build
+name: qatiarent
+
+services:
+  app:
+    build:
+      context: .
+      target: app
+    image: qatiarent/app:latest
+    restart: unless-stopped
+    init: true
+    ports:
+      - "8080:80"
+    env_file: .env.docker
+    environment:
+      RUN_SETUP: "true"
+      RUN_MIGRATIONS: "true" # set "false" bila migrasi dijalankan manual / lewat Job
+    volumes:
+      - storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Queue worker (aktifkan: docker compose --profile worker up -d)
+  queue:
+    image: qatiarent/app:latest
+    profiles: [ "worker" ]
+    restart: unless-stopped
+    init: true
+    env_file: .env.docker
+    environment:
+      RUN_SETUP: "false"
+    command: [ "su-exec", "www-data", "php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600" ]
+    volumes:
+      - storage:/var/www/html/storage
+    depends_on:
+      - app
+
+  # Scheduler (aktifkan bersama profile worker)
+  scheduler:
+    image: qatiarent/app:latest
+    profiles: [ "worker" ]
+    restart: unless-stopped
+    init: true
+    env_file: .env.docker
+    environment:
+      RUN_SETUP: "false"
+    command: [ "su-exec", "www-data", "php", "artisan", "schedule:work" ]
+    volumes:
+      - storage:/var/www/html/storage
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Asia/Jakarta
+    command: [ "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci" ]
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  # ---- Alternatif PostgreSQL: hapus service `db` di atas, pakai ini,
+  # ---- lalu di .env.docker: DB_CONNECTION=pgsql, DB_PORT=5432
+  # db:
+  #   image: postgres:16-alpine
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: ${DB_DATABASE}
+  #     POSTGRES_USER: ${DB_USERNAME}
+  #     POSTGRES_PASSWORD: ${DB_PASSWORD}
+  #   volumes:
+  #     - dbdata:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 10
+
+volumes:
+  dbdata:
+  storage:
