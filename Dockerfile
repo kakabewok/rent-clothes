@@ -13,20 +13,32 @@ RUN composer dump-autoload --optimize --classmap-authoritative --no-dev --no-scr
 
 # ---------- Stage 2: build aset frontend (Vite + React + Wayfinder) ----------
 FROM php:${PHP_VERSION}-cli-alpine AS assets
-ARG NODE_VERSION=22
 WORKDIR /app
 
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 RUN apk add --no-cache nodejs npm \
-    && install-php-extensions pdo_sqlite mbstring xml tokenizer dom fileinfo
+    && install-php-extensions pdo_sqlite mbstring xml tokenizer dom fileinfo gd zip intl bcmath exif
+
+# Env khusus saat build (hanya ada di stage ini, tidak masuk image akhir)
+ENV APP_ENV=production \
+    APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+    DB_CONNECTION=sqlite \
+    CACHE_STORE=array \
+    SESSION_DRIVER=array \
+    QUEUE_CONNECTION=sync
 
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 COPY --from=vendor /app/vendor ./vendor
 
-# Pastikan ada .env minimal untuk artisan saat wayfinder:generate
-RUN cp -n .env.example .env 2>/dev/null || true
+# Folder yang hilang karena .dockerignore
+RUN mkdir -p bootstrap/cache storage/logs \
+    storage/framework/cache/data storage/framework/sessions storage/framework/views
+
+# Jalankan langsung agar error PHP asli terlihat (kalau gagal)
+RUN php artisan wayfinder:generate --with-form
+
 RUN npm run build
 
 # ---------- Stage 3: runtime (nginx + php-fpm) ----------
