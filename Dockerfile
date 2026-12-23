@@ -11,17 +11,22 @@ RUN composer install --no-dev --no-interaction --no-progress --prefer-dist \
 COPY . .
 RUN composer dump-autoload --optimize --classmap-authoritative --no-dev --no-scripts
 
-# ---------- Stage 2: build aset frontend (Vite + React) ----------
-FROM node:${NODE_VERSION}-alpine AS assets
+# ---------- Stage 2: build aset frontend (Vite + React + Wayfinder) ----------
+FROM php:${PHP_VERSION}-cli-alpine AS assets
+ARG NODE_VERSION=22
 WORKDIR /app
-# Tambahan untuk @laravel/vite-plugin-wayfinder
-RUN apk add --no-cache php83 php83-phar php83-mbstring php83-openssl php83-pdo php83-pdo_sqlite php83-tokenizer php83-xml php83-ctype php83-dom php83-session php83-fileinfo \
-    && ln -sf /usr/bin/php83 /usr/bin/php
+
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+RUN apk add --no-cache nodejs npm \
+    && install-php-extensions pdo_sqlite mbstring xml tokenizer dom fileinfo
+
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-# vendor dibutuhkan jika vite.config.ts mereferensikan ziggy-js dari vendor/
 COPY --from=vendor /app/vendor ./vendor
+
+# Pastikan ada .env minimal untuk artisan saat wayfinder:generate
+RUN cp -n .env.example .env 2>/dev/null || true
 RUN npm run build
 
 # ---------- Stage 3: runtime (nginx + php-fpm) ----------
