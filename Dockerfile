@@ -24,7 +24,7 @@ RUN npm run build
 # ---------- Stage 3: runtime (nginx + php-fpm) ----------
 FROM php:${PHP_VERSION}-fpm-alpine AS app
 
-COPY --from=mlocati/docker-php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
 RUN apk add --no-cache nginx supervisor curl su-exec \
     && install-php-extensions pdo_mysql pdo_pgsql gd zip intl bcmath exif opcache pcntl \
