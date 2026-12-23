@@ -23,6 +23,7 @@ RUN apk add --no-cache nodejs npm \
 ENV APP_ENV=production \
     APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
     DB_CONNECTION=sqlite \
+    DB_DATABASE=/app/database/database.sqlite \
     CACHE_STORE=array \
     SESSION_DRIVER=array \
     QUEUE_CONNECTION=sync
@@ -32,9 +33,10 @@ RUN npm ci
 COPY . .
 COPY --from=vendor /app/vendor ./vendor
 
-# Folder yang hilang karena .dockerignore
-RUN mkdir -p bootstrap/cache storage/logs \
-    storage/framework/cache/data storage/framework/sessions storage/framework/views
+# Folder yang hilang karena .dockerignore + file SQLite kosong untuk build
+RUN mkdir -p bootstrap/cache storage/logs database \
+    storage/framework/cache/data storage/framework/sessions storage/framework/views \
+    && touch database/database.sqlite
 
 # Jalankan langsung agar error PHP asli terlihat (kalau gagal)
 RUN php artisan wayfinder:generate --with-form
