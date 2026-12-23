@@ -14,6 +14,9 @@ RUN composer dump-autoload --optimize --classmap-authoritative --no-dev --no-scr
 # ---------- Stage 2: build aset frontend (Vite + React) ----------
 FROM node:${NODE_VERSION}-alpine AS assets
 WORKDIR /app
+# Tambahan untuk @laravel/vite-plugin-wayfinder
+RUN apk add --no-cache php83 php83-phar php83-mbstring php83-openssl php83-pdo php83-pdo_sqlite php83-tokenizer php83-xml php83-ctype php83-dom php83-session php83-fileinfo \
+    && ln -sf /usr/bin/php83 /usr/bin/php
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
