@@ -209,5 +209,5 @@ export interface ExtraFilter {
     maxPrice?: number | null;
 
     sortBy?: string;
-    direction?: 'asc' | 'desc';
+    direction?: string;
 }

@@ -109,7 +109,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
 
         if (params.has('direction')) {
             const dir = params.get('direction');
-            if (dir === 'asc' || dir === 'desc') {
+            if (dir === 'asc' || dir === 'desc' || dir === '2') {
                 filters.direction = dir;
             }
         }
@@ -445,7 +445,7 @@ const ProductFilter = ({ baseFilters, brands, colors, types }: ProductFilterProp
                                     setExtraFilters({
                                         ...extraFilters,
                                         sortBy: sortBy || undefined,
-                                        direction: direction === 'asc' || direction === 'desc' ? direction : undefined,
+                                        direction: ['asc', 'desc', '2'].includes(direction) ? direction : undefined,
                                     });
                                 }}
                                 className={`${extraFilters?.sortBy ? 'border-[#A27163]' : 'border-[#E6D9CE]'
